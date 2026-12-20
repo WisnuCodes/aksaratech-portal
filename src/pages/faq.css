@@ -1,0 +1,116 @@
+﻿.flow-intro .container > div:has(.help-search) {flex: 1; min-width: 0}
+.help-search, .help-tools, .help-toolbar,
+.help-layout :is(button,a), .help-note {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.help-search {
+  background: #fff;
+  border: 1px solid #b8cbea;
+  border-radius: 12px;
+  padding-inline: 17px 5px;
+  max-width: 640px;
+  margin-top: 22px;
+  color: #4c6182;
+}
+.help-search:focus-within {border-color: #1655e6; box-shadow: 0 0 0 3px #1655e61a}
+.help-search input {
+  flex: 1;
+  min-width: 0;
+  min-height: 56px;
+  border: none;
+  font: inherit;
+  color: var(--ink);
+}
+.help-search input:focus-visible {outline: none}
+.help-search input::placeholder {color: #607393}
+.help-search input::-webkit-search-cancel-button {display: none}
+.help-search button {width: 44px; height: 44px; display: grid; place-items: center}
+.help-layout {
+  display: grid;
+  grid-template-columns: minmax(238px, 25%) minmax(0,1fr);
+  gap: clamp(32px,6vw,88px);
+  align-items: start;
+  padding-block: clamp(30px,4vw,60px) var(--space);
+}
+.help-layout svg {flex-shrink: 0}
+.help-layout :is(a,button) {min-height: 44px; color: var(--prussian-blue); font-size: .94rem; font-weight: 600}
+.help-layout h2 {font-size: 1.25rem; letter-spacing: -.025em}
+.help-topics {position: sticky; top: 96px}
+.help-topics h2 {line-height: 44px; margin-bottom: 14px}
+.help-topics div {display: grid; gap: 4px}
+.help-topics button {
+  min-height: 50px;
+  padding: 10px 14px;
+  gap: 13px;
+  text-align: left;
+  border-radius: 9px;
+  color: var(--muted);
+  font-weight: 500;
+  transition: background-color .16s, color .16s;
+}
+.help-topics button:hover {background: #f0f5ff; color: var(--prussian-blue)}
+.help-topics button[aria-pressed=true] {background: #1655e6; color: #fcfdff; font-weight: 600}
+.help-topics select {display: none}
+.help-toolbar {justify-content: space-between; padding-bottom: 14px; border-bottom: 1px solid var(--line); min-height: 59px}
+.help-results article {border-bottom: 1px solid var(--line)}
+.help-results h3 button {
+  width: 100%;
+  justify-content: space-between;
+  gap: 22px;
+  padding-block: 24px;
+  text-align: left;
+  color: var(--ink);
+  font-size: clamp(1.02rem,1.42vw,1.18rem);
+  line-height: 1.45;
+  letter-spacing: -.015em;
+}
+.help-results h3 button svg {color: #5a7198; transition: transform .2s}
+.help-results h3 button[aria-expanded=true] svg {transform: rotate(180deg); color: inherit}
+.help-results h3 button:is(:hover,[aria-expanded=true]) {color: var(--prussian-blue)}
+.help-answer {padding: 0 38px 18px 0}
+.help-answer p {max-width: 72ch}
+.help-answer .help-note {
+  align-items: flex-start;
+  padding: 14px 16px;
+  background: #edf4ff;
+  color: #294776;
+  margin-block: 16px 8px;
+  font-size: .93rem;
+  border-radius: 10px;
+}
+.help-note svg {margin-top: 3px; color: var(--prussian-blue)}
+.help-tools {flex-wrap: wrap; gap: 0 24px}
+.help-tools :is(a,button) {font-size: .88rem; gap: 7px}
+.help-tools button {color: var(--muted)}
+.help-tools :is(a,button):hover,.help-toolbar button:hover,.help-empty button:hover {text-decoration: underline; text-underline-offset: 4px}
+.help-empty {padding-block: 36px}
+.help-empty p {margin-block: 10px}
+.flow-close .help-hours {color: #d4e1f9; margin-top: 10px}
+@media(max-height: 660px) {.help-topics {position: static}}
+@media(max-width: 800px) {
+  .help-layout {grid-template-columns: minmax(0,1fr); gap: 14px; padding-top: 22px}
+  .help-topics {position: static}
+  .help-topics div, .help-topics h2 {display: none}
+  .help-topics select {
+    display: block;
+    width: 100%;
+    min-height: 50px;
+    padding-inline: 14px;
+    border-radius: 10px;
+    background: #fff;
+    color: var(--ink);
+    border: 1px solid #bdd0ed;
+    font: 550 1rem var(--font-body);
+  }
+  .help-toolbar {padding-bottom: 6px; min-height: 51px}
+  .help-layout h2 {font-size: 1.08rem}
+  .help-results h3 button {padding-block: 19px; gap: 12px}
+  .help-answer {padding: 0 0 12px}
+  .help-search {margin-top: 16px; padding-left: 12px}
+  .help-search input {min-height: 50px}
+}
+@media(prefers-reduced-motion: reduce) {
+  .help-layout button, .help-results h3 button svg {transition: none}
+}

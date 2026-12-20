@@ -1,0 +1,94 @@
+﻿.error-page {
+  --ink: #102043;
+  --blue: #1655e6;
+  --muted: #4b607f;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 100svh;
+  color: var(--ink);
+  background: radial-gradient(ellipse at 50% 34%, #e8f2ff, transparent 65%), #fbfcff;
+}
+.error-page header {
+  width: 100%;
+  max-width: 1296px;
+  margin-inline: auto;
+  padding: 16px clamp(18px,3.5vw,48px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.error-page :is(button,a,summary) {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+  color: inherit;
+  font: 600 .94rem/1.4 var(--font-body);
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  border-radius: 10px;
+  transition: background-color .18s, color .18s, border-color .18s;
+}
+.error-page :focus-visible {outline: 3px solid #e99d00; outline-offset: 3px}
+.error-page .error-brand {font-weight: 800; font-size: 1.16rem; letter-spacing: -.045em; gap: 11px}
+.error-brand b {color: var(--blue); font-weight: inherit}
+.error-brand img {height: auto}
+.error-page .error-support {gap: 4px; font-size: .9rem; color: #354a6a}
+.error-support svg {margin-right: 4px; color: #087e52}
+.error-page .error-support:hover {color: #087e52}
+.error-content {
+  width: min(640px,100%);
+  margin: auto;
+  padding: 28px 20px clamp(60px,12vh,140px);
+  text-align: center;
+}
+.error-art {display: block; width: min(100%,440px); margin: 0 auto 26px}
+.error-content h1 {font-size: clamp(2rem,3.6vw,3rem); line-height: 1.1; letter-spacing: -.048em}
+.error-content > p {
+  margin: 16px auto 0;
+  max-width: 50ch;
+  color: var(--muted);
+  font-size: clamp(1rem,1.35vw,1.12rem);
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+.error-content .error-offline {display: flex; align-items: center; justify-content: center; gap: 8px; color: #964009}
+.error-actions {display: flex; justify-content: center; gap: 12px; margin-block: 30px 16px}
+.error-actions :is(button,a) {padding: 13px 20px; min-height: 50px; border: 1px solid #bfcee4; background: #fcfdff}
+.error-actions a {color: #fff; background: var(--blue); border-color: transparent}
+.error-actions a:hover {background: #1045c5}
+.error-actions button:hover {border-color: var(--blue); color: var(--blue)}
+.error-details summary {font-size: .9rem; color: var(--muted); font-weight: 500; list-style: none}
+.error-details summary::-webkit-details-marker {display: none}
+.error-details[open] summary svg {transform: rotate(180deg)}
+.error-details summary:hover, .error-details button {color: var(--blue)}
+.error-details > div {
+  padding: 20px 24px 10px;
+  text-align: left;
+  border: 1px solid #dae4f2;
+  background: #fcfdff;
+  border-radius: 14px;
+  overflow-wrap: anywhere;
+  font-size: .9rem;
+}
+.error-details p, .error-details dt {color: var(--muted)}
+.error-details dl {display: grid; grid-template-columns: auto minmax(0,1fr); gap: 6px 20px; margin: 16px 0 6px}
+.error-details dd {font-weight: 550}
+@media(max-width: 520px) {
+  .error-page header {padding-block: 10px}
+  .error-page .error-brand {font-size: .97rem; gap: 7px}
+  .error-brand img {width: 38px}
+  .error-support span {display: none}
+  .error-content {padding-block: 24px 48px}
+  .error-art {max-width: 310px; margin-bottom: 22px}
+  .error-actions {flex-direction: column; margin: 24px auto 8px; max-width: 320px}
+  .error-details > div {padding: 16px 14px 8px}
+  .error-details dl {gap: 8px 12px}
+}
+@media(max-height: 650px) and (min-width: 521px) {
+  .error-content {padding-block: 10px 28px}
+  .error-art {max-width: 270px; margin-bottom: 16px}
+}

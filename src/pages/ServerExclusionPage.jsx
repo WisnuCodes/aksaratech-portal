@@ -1,552 +1,116 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
-import PageHeader from '../components/molecules/PageHeader';
-import { 
-  ShieldAlert, XCircle, CheckCircle2, AlertTriangle, 
-  Globe, Server, UploadCloud, Activity,
-  FileCode2, Database, Shield, Wrench, Sparkles, Check
-} from 'lucide-react';
+﻿import { Link } from "react-router-dom";
+import { Activity, ArrowUpRight, Check, ChevronDown, CloudUpload, Globe, Minus, Server } from "lucide-react";
+import { BUSINESS_INFO } from "../data/catalogData";
+import { formatRupiah } from "../utils/documentEngine";
+import ServiceGuide from "./ServiceGuide";
+import "./server-exclusion.css";
+
+const scope = [
+  {
+    title: "Termasuk dalam paket",
+    icon: Check,
+    items: [
+      "Kode sumber aplikasi dalam berkas ZIP",
+      "Skema basis data SQL untuk paket dengan basis data",
+      "Dokumentasi SRS, SDD, dan UML sesuai paket",
+      "Panduan menjalankan aplikasi di komputer lokal",
+      "Garansi perbaikan bug kode selama 7 hari kalender"
+    ]
+  },
+  {
+    title: "Anda kelola sendiri",
+    icon: Minus,
+    items: [
+      "Pembelian dan perpanjangan domain",
+      "Sewa hosting, VPS, atau server cloud",
+      "Pengunggahan aplikasi ke server publik",
+      "Pengaturan DNS, nameserver, dan sertifikat SSL",
+      "Pemeliharaan server dan penanganan gangguan hosting"
+    ]
+  }
+];
+
+const topics = [
+  [Globe, "Domain dan DNS", "Daftarkan domain atas nama Anda. Anda atau penyedia domain mengatur perpanjangan, nameserver, dan catatan DNS agar alamat situs mengarah ke server yang tepat."],
+  [Server, "Hosting dan VPS", "Pilih penyedia dan bayar biaya langganan bulanan atau tahunan langsung kepada mereka. Anda memegang akses penuh ke akun hosting. Aksara Tech tidak menambahkan biaya sewa server."],
+  [CloudUpload, "Publikasi aplikasi", "Kami menyerahkan berkas proyek dan panduan untuk menjalankannya secara lokal. Anda atau tim pengelola server mengunggah berkas melalui cPanel atau SSH, mengimpor data, dan memasang sertifikat SSL."],
+  [Activity, "Gangguan server", "Jika server tidak dapat diakses karena gangguan pusat data, kerusakan server, atau serangan DDoS, hubungi penyedia hosting. Garansi Aksara Tech mencakup kesalahan pada kode aplikasi."]
+];
+
+function ServerArtwork() {
+  return (
+    <svg className="flow-art" viewBox="0 0 340 196" fill="none" aria-hidden="true">
+      <pattern id="server-grid" width="14" height="14" patternUnits="userSpaceOnUse">
+        <circle cx="7" cy="7" r="1.2" fill="#abc5fa"/>
+      </pattern>
+      <rect width="340" height="196" fill="url(#server-grid)"/>
+      <path d="M24 118h46v-14h40m103-26h58V51h40" stroke="#81a9f4" strokeWidth="2" strokeDasharray="5 4"/>
+      <circle cx="24" cy="118" r="5" fill="#2464eb"/>
+      <circle cx="311" cy="51" r="5" fill="#2464eb"/>
+      {[100,59,18].map((y,i) => (
+        <g key={y} transform={`translate(68 ${y})`}>
+          <path d="M0 30 49 0H193Q202 0 202 8V38L155 69H0Z" fill="#123785"/>
+          <path d="M4 27 49 0H193Q199 0 201 4L154 33H4Z" fill={i===2?"#6197ff":"#91b8ff"}/>
+          <rect y="26" width="158" height="43" rx="9" fill={i===2?"#1759e8":"#fcfdff"} stroke="#90b4fb"/>
+          {[18,31].map(x => <circle key={x} cx={x} cy="47" r="4" fill={x===18?"#ffca32":"#96b8ff"}/>)}
+          {[92,101,110,119,128,137].map(x => <path key={x} d={`M${x} 41v12`} stroke={i===2?"#e4efff":"#679aff"} strokeWidth="4" strokeLinecap="round"/>)}
+        </g>
+      ))}
+      <circle cx="252" cy="142" r="35" fill="#ffca32" stroke="#eff5ff" strokeWidth="5"/>
+      <g stroke="#123274" strokeWidth="2.5">
+        <circle cx="252" cy="142" r="19"/>
+        <ellipse cx="252" cy="142" rx="9" ry="19"/>
+        <path d="M233 142h38"/>
+      </g>
+    </svg>
+  );
+}
 
 export default function ServerExclusionPage() {
-  const exclusions = [
-    {
-      icon: Globe,
-      number: "1",
-      title: "Domain & DNS",
-      shortSummary: "Pendaftaran, perpanjangan, dan pengelolaan DNS record (.com, .id, dll).",
-      boundary: "Domain dibeli mandiri atas nama Klien",
-      tag: "Akun Mandiri"
-    },
-    {
-      icon: Server,
-      number: "2",
-      title: "Sewa Hosting / VPS",
-      shortSummary: "Biaya langganan bulanan/tahunan server, cPanel, atau infrastruktur cloud.",
-      boundary: "Klien pegang kendali 100% server sendiri",
-      tag: "Bebas Biaya Bulanan"
-    },
-    {
-      icon: UploadCloud,
-      number: "3",
-      title: "Deployment Publik",
-      shortSummary: "Proses login cPanel/SSH pihak ketiga untuk upload berkas atau konfigurasi SSL.",
-      boundary: "Deliverable berupa master file bersih (.zip & .sql)",
-      tag: "Master Source Code"
-    },
-    {
-      icon: Activity,
-      number: "4",
-      title: "Downtime Server",
-      shortSummary: "Kendala koneksi data center, server crash pihak ketiga, atau serangan DDoS.",
-      boundary: "Tanggung jawab murni pada integritas kode program",
-      tag: "Garansi Kode 7 Hari"
-    }
-  ];
-
-  const inScope = [
-    "Master Source Code bersih, modular & siap run (.zip)",
-    "Skema Database relasional (.sql) siap import",
-    "Dokumen Rekayasa formal SRS, SDD & UML (sesuai paket)",
-    "Garansi Bug & Error Kode 1 Minggu (7 Hari Kalender)",
-    "Panduan operasional dan deployment lokal (Local Run Guide)"
-  ];
-
-  const outScope = [
-    "Pembelian atau tagihan perpanjangan nama domain internet",
-    "Biaya sewa server hosting / VPS bulanan maupun tahunan",
-    "Login cPanel / SSH hosting publik untuk proses upload berkas",
-    "Penanganan server down akibat gangguan hosting pihak ketiga",
-    "Pemasangan sertifikat SSL berbayar atau konfigurasi nameserver"
-  ];
-
   return (
-    <div className="server-exclusion-page" style={{ background: '#F8FAFC' }}>
-      <PageHeader
-        breadcrumbs={[{ label: 'Kebijakan Eksklusi Server' }]}
-        badge="Transparansi Batasan Layanan"
-        badgeIcon={ShieldAlert}
-        title="Kebijakan Eksklusi Server &amp;"
-        highlightText="Infrastruktur Hosting"
-        description="Aksara Tech berfokus murni pada Software Engineering berkualitas tinggi. Pelajari batasan ruang lingkup ini agar kerja sama berjalan transparan, terukur, dan aman."
-        action={
-          <Link to="/paket" className="btn btn-secondary">
-            <span>Katalog 6 Paket</span>
-            </Link>
-        }
-      />
-
-      {/* Trust Highlight Strip */}
-      <div className="ex-trust-strip">
-        <div className="container">
-          <div className="ex-trust-row">
-            <div className="ex-trust-chip">
-              <CheckCircle2 size={14} style={{ color: "#0F172A" }} />
-              <span>100% Aset Milik Klien</span>
-            </div>
-            <span className="ex-trust-dot">•</span>
-            <div className="ex-trust-chip">
-              <CheckCircle2 size={14} style={{ color: "#0F172A" }} />
-              <span>Nol Mark-Up Sewa Server</span>
-            </div>
-            <span className="ex-trust-dot">•</span>
-            <div className="ex-trust-chip">
-              <CheckCircle2 size={14} style={{ color: "#0F172A" }} />
-              <span>Bebas Keterikatan (Vendor Lock-in)</span>
-            </div>
+    <ServiceGuide
+      breadcrumb="Eksklusi server"
+      title={<>Hosting dan <span>domain</span></>}
+      intro="Kami membangun aplikasi dan menyerahkan kode sumbernya kepada Anda. Harga paket tidak mencakup domain, hosting, atau pemasangan aplikasi di server publik."
+      artwork={<ServerArtwork/>}
+    >
+      <section className="container server-scope" aria-label="Cakupan layanan">
+        {scope.map(({title, icon: Icon, items}) => (
+          <div key={title}>
+            <h2>{title}</h2>
+            <ul>{items.map(item => <li key={item}><Icon size={18} aria-hidden="true"/>{item}</li>)}</ul>
           </div>
-        </div>
-      </div>
-
-      <section className="section-padding ex-content-section">
-        <div className="container">
-          
-          {/* Executive Philosophy Strip (Compact & Impactful) */}
-          <div className="neo-card ex-philosophy-card">
-            <div className="ex-phil-header">
-              <AlertTriangle size={18} style={{ color: "#0F172A" }} />
-            </div>
-            <h2 className="ex-phil-title">
-              Melindungi Klien dari Keterikatan Agensi &amp; Biaya Tersembunyi
-            </h2>
-            <p className="ex-phil-desc">
-              Banyak penyedia jasa menggabungkan biaya server ke dalam tagihan bulanan dengan mark-up tinggi agar klien terus terikat. Di <strong>Aksara Tech</strong>, kami memastikan <strong>kode program dan database 100% milik Anda seutuhnya</strong> tanpa biaya bulanan tersembunyi.
-            </p>
+        ))}
+      </section>
+      <section className="server-topics">
+        <div className="container server-split">
+          <div>
+            <h2>Siapa yang mengelola <span>server?</span></h2>
+            <p>Kode sumber dan basis data sepenuhnya milik Anda. Anda bebas memilih penyedia hosting dan mengelola akun sendiri.</p>
+            <Link to="/paket">Bandingkan paket <ArrowUpRight size={18}/></Link>
           </div>
-
-          {/* Quick Scope Comparison: Tanggung Jawab vs Eksklusi */}
-          <div className="ex-comparison-wrapper">
-            <div className="ex-comparison-header">
-              <h2 className="ex-section-title">Pemetaan Ruang Lingkup Kerja</h2>
-            </div>
-
-            <div className="ex-scope-grid reveal-stagger">
-              {/* Box KIRI: Termasuk */}
-              <div className="neo-card ex-scope-card scope-included">
-                <div className="scope-card-head">
-                  <div className="scope-icon-wrap">
-                    <CheckCircle2 size={18} style={{ color: "#0F172A" }} />
-                  </div>
-                  <div>
-                    <span className="scope-tag">Tanggung Jawab Kami</span>
-                    <h3 className="scope-title">Termasuk dalam Layanan</h3>
-                  </div>
-                </div>
-                <ul className="scope-list">
-                  {inScope.map((item, idx) => (
-                    <li key={idx} className="scope-item">
-                      <Check size={15} style={{ color: "#0F172A", marginTop: "3px", flexShrink: 0 }} />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              {/* Box KANAN: Eksklusi */}
-              <div className="neo-card ex-scope-card scope-excluded">
-                <div className="scope-card-head">
-                  <div className="scope-icon-wrap">
-                    <XCircle size={18} style={{ color: "#0F172A" }} />
-                  </div>
-                  <div>
-                    <span className="scope-tag">Eksklusi Server</span>
-                    <h3 className="scope-title">Dikelola Mandiri oleh Klien</h3>
-                  </div>
-                </div>
-                <ul className="scope-list">
-                  {outScope.map((item, idx) => (
-                    <li key={idx} className="scope-item">
-                      <XCircle size={15} style={{ color: "#475569", marginTop: "3px", flexShrink: 0 }} />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
+          <div>
+            {topics.map(([Icon,title,description]) => (
+              <details key={title}>
+                <summary><Icon size={21}/>{title}<ChevronDown size={19}/></summary>
+                <p>{description}</p>
+              </details>
+            ))}
           </div>
-
-          {/* 4 Detailed Exclusions (Compact 2x2 Grid) */}
-          <div className="ex-details-section">
-            <div className="ex-comparison-header">
-              <h2 className="ex-section-title">4 Batasan Ruang Lingkup Mutlak</h2>
-            </div>
-
-            <div className="ex-cards-grid reveal-stagger">
-              {exclusions.map((item, idx) => {
-                const Icon = item.icon;
-                return (
-                  <div key={idx} className="neo-card ex-card-item">
-                    <div className="ex-card-top">
-                      <div className="ex-icon-box">
-                        <Icon size={18} />
-                      </div>
-                      <span className="ex-badge-tag">{item.tag}</span>
-                    </div>
-
-                    <h3 className="ex-card-name">
-                      {item.number}. {item.title}
-                    </h3>
-                    <p className="ex-card-summary">
-                      {item.shortSummary}
-                    </p>
-
-                    <div className="ex-card-boundary">
-                      <strong>Batas:</strong> {item.boundary}
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Software Maintenance Clarification (Compact Card) */}
-          <div className="neo-card ex-maintenance-card">
-            <div className="ex-maint-head">
-              <div className="ex-maint-icon">
-                <Wrench size={18} />
-              </div>
-              <div>
-                
-                <h3 className="ex-maint-title">
-                  Software Maintenance &amp; Enhancement (Rp 50.000 / Hari)
-                </h3>
-              </div>
-            </div>
-
-            <p className="ex-maint-desc">
-              Layanan pemeliharaan berfokus murni pada kesehatan dan efisiensi kode program (bukan operasional server):
-            </p>
-
-            <div className="ex-maint-chips">
-              <span className="maint-chip">Investigasi &amp; Bug Fixing Logika</span>
-              <span className="maint-chip">Refactoring Struktur Kode</span>
-              <span className="maint-chip">Update Library &amp; Script</span>
-              <span className="maint-chip">Optimasi Query Database</span>
-              <span className="maint-chip">Penyesuaian Konten &amp; Styling Minor</span>
-            </div>
-          </div>
-
-          {/* Bottom Action Group */}
-          <div className="ex-cta-box">
-            <Link to="/pesan" className="btn btn-primary ex-btn-main">
-              <span>Isi Brief Kebutuhan Proyek</span>
-              </Link>
-            <Link to="/paket" className="btn btn-secondary ex-btn-sub">
-              <span>Lihat Detail 6 Paket</span>
-            </Link>
-          </div>
-
         </div>
       </section>
-
-      {/* ── Embedded CSS ── */}
-      <style>{`
-        /* =======================================================
-           TRUST HIGHLIGHT STRIP
-           ======================================================= */
-        .ex-trust-strip {
-          background: #FFFFFF;
-          padding: 12px 0;
-        }
-
-        .ex-trust-row {
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          flex-wrap: wrap;
-          gap: 12px;
-          font-size: 0.85rem;
-          font-weight: 600;
-          color: #334155;
-        }
-
-        .ex-trust-chip {
-          display: inline-flex;
-          align-items: center;
-          gap: 6px;
-        }
-
-        .ex-trust-dot {
-          color: #CBD5E1;
-        }
-
-        /* =======================================================
-           EXECUTIVE PHILOSOPHY CARD
-           ======================================================= */
-        .ex-philosophy-card {
-          background: #F8FAFC;
-          border: 1px solid var(--border-subtle);
-          border-radius: var(--radius-md);
-          padding: 24px 28px;
-          margin-bottom: 40px;
-        }
-
-        .ex-phil-header {
-          display: flex;
-          align-items: center;
-          gap: 8px;
-          margin-bottom: 12px;
-        }
-
-        .ex-phil-title {
-          font-size: 1.3rem;
-          font-weight: 800;
-          color: #0F172A;
-          margin-bottom: 8px;
-          line-height: 1.35;
-        }
-
-        .ex-phil-desc {
-          font-size: 0.92rem;
-          color: #334155;
-          line-height: 1.6;
-          margin: 0;
-        }
-
-        /* =======================================================
-           SCOPE COMPARISON GRID (INCLUDED vs EXCLUDED)
-           ======================================================= */
-        .ex-comparison-wrapper {
-          margin-bottom: 44px;
-        }
-
-        .ex-comparison-header {
-          text-align: center;
-          margin-bottom: 24px;
-        }
-
-        .ex-pretitle { display: none !important; }
-
-        .ex-section-title {
-          font-size: 1.6rem;
-          font-weight: 800;
-          color: #0F172A;
-          margin: 0;
-          line-height: 1.3;
-        }
-
-        .ex-scope-grid {
-          display: grid;
-          grid-template-columns: repeat(2, 1fr);
-          gap: 20px;
-        }
-
-        .ex-scope-card {
-          padding: 24px;
-          background: #FFFFFF;
-          border: 1px solid var(--border-subtle);
-          border-radius: var(--radius-md);
-        }
-
-        .scope-card-head {
-          display: flex;
-          align-items: center;
-          gap: 12px;
-          padding-bottom: 14px;
-          margin-bottom: 14px;
-        }
-
-        .scope-icon-wrap {
-          width: 38px;
-          height: 38px;
-          border-radius: 8px;
-          background: #F1F5F9;
-          border: 1px solid var(--border-subtle);
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          flex-shrink: 0;
-          color: #0F172A;
-        }
-
-        .scope-tag {
-          font-size: 0.74rem;
-          font-weight: 700;
-          color: #64748B;
-          display: block;
-          margin-bottom: 2px;
-        }
-
-        .scope-title {
-          font-size: 1.05rem;
-          font-weight: 800;
-          color: #0F172A;
-          margin: 0;
-        }
-
-        .scope-list {
-          list-style: none;
-          padding: 0;
-          margin: 0;
-          display: flex;
-          flex-direction: column;
-          gap: 10px;
-        }
-
-        .scope-item {
-          display: flex;
-          align-items: flex-start;
-          gap: 10px;
-          font-size: 0.86rem;
-          color: #334155;
-          line-height: 1.5;
-          font-weight: 500;
-        }
-
-        /* =======================================================
-           4 DETAILED EXCLUSIONS GRID
-           ======================================================= */
-        .ex-details-section {
-          margin-bottom: 44px;
-        }
-
-        .ex-cards-grid {
-          display: grid;
-          grid-template-columns: repeat(2, 1fr);
-          gap: 18px;
-        }
-
-        .ex-card-item {
-          padding: 22px;
-          background: #FFFFFF;
-          border: 1px solid var(--border-subtle);
-          border-radius: var(--radius-md);
-          display: flex;
-          flex-direction: column;
-        }
-
-        .ex-card-top {
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          margin-bottom: 12px;
-        }
-
-        .ex-icon-box {
-          width: 36px;
-          height: 36px;
-          border-radius: 8px;
-          background: #F8FAFC;
-          border: 1px solid var(--border-subtle);
-          color: #0F172A;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-        }
-
-        .ex-badge-tag {
-          font-size: 0.74rem;
-          font-weight: 700;
-          background: #F1F5F9;
-          border: 1px solid var(--border-subtle);
-          border-radius: 4px;
-          padding: 3px 8px;
-          color: #0F172A;
-        }
-
-        .ex-card-name {
-          font-size: 1.05rem;
-          font-weight: 800;
-          color: #0F172A;
-          margin-bottom: 6px;
-        }
-
-        .ex-card-summary {
-          font-size: 0.86rem;
-          color: #475569;
-          line-height: 1.55;
-          margin-bottom: 14px;
-          flex: 1;
-        }
-
-        .ex-card-boundary {
-          padding-top: 10px;
-          font-size: 0.8rem;
-          color: #475569;
-        }
-
-        .ex-card-boundary strong {
-          color: #0F172A;
-        }
-
-        /* =======================================================
-           SOFTWARE MAINTENANCE CARD
-           ======================================================= */
-        .ex-maintenance-card {
-          background: #FFFFFF;
-          border: 1px solid var(--border-subtle);
-          border-radius: var(--radius-md);
-          padding: 24px;
-          margin-bottom: 40px;
-        }
-
-        .ex-maint-head {
-          display: flex;
-          align-items: center;
-          gap: 12px;
-          margin-bottom: 12px;
-        }
-
-        .ex-maint-icon {
-          width: 38px;
-          height: 38px;
-          border-radius: 8px;
-          background: #F1F5F9;
-          border: 1px solid var(--border-subtle);
-          color: #0F172A;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          flex-shrink: 0;
-        }
-
-        .ex-maint-title {
-          font-size: 1.15rem;
-          font-weight: 800;
-          color: #0F172A;
-          margin: 0;
-        }
-
-        .ex-maint-desc {
-          font-size: 0.9rem;
-          color: #475569;
-          line-height: 1.6;
-          margin-bottom: 16px;
-        }
-
-        .ex-maint-chips {
-          display: flex;
-          flex-wrap: wrap;
-          gap: 8px;
-        }
-
-        .maint-chip {
-          font-size: 0.78rem;
-          background: #F8FAFC;
-          border: 1px solid var(--border-subtle);
-          color: #1E293B;
-          padding: 5px 12px;
-          border-radius: 6px;
-          font-weight: 600;
-        }
-
-        .ex-cta-box {
-          display: flex;
-          justify-content: center;
-          align-items: center;
-          gap: 14px;
-          flex-wrap: wrap;
-        }
-
-        @media (max-width: 768px) {
-          .ex-scope-grid,
-          .ex-cards-grid {
-            grid-template-columns: 1fr;
-          }
-          .ex-philosophy-card {
-            padding: 20px;
-          }
-        }
-      `}</style>
-    </div>
+      <section className="container server-split server-care">
+        <div>
+          <h2>Pemeliharaan aplikasi</h2>
+          <p>Layanan tambahan ini mencakup perbaikan dan pengembangan kode. Operasional server tetap Anda kelola bersama penyedia hosting.</p>
+          <p className="care-rate"><strong>{formatRupiah(BUSINESS_INFO.maintenanceDailyPrice)}</strong> per hari</p>
+        </div>
+        <ul>
+          {["Penelusuran dan perbaikan bug aplikasi", "Penataan ulang struktur kode", "Pembaruan pustaka dan skrip", "Optimasi kueri basis data", "Penyesuaian kecil pada konten dan tampilan"].map(item =>
+            <li key={item}><Check size={18}/>{item}</li>
+          )}
+        </ul>
+      </section>
+    </ServiceGuide>
   );
 }

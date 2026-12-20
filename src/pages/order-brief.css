@@ -1,0 +1,169 @@
+.order-brief-page {
+  --ink: #102043;
+  --prussian-blue: #1655e6;
+  --line: #d6e0ef;
+  --muted: #4c5f7d;
+  color: var(--ink);
+  background: linear-gradient(#eaf2ff, #f5f8fe 400px);
+  padding: 22px 0 clamp(48px,6vw,88px);
+  scroll-margin-top: 90px;
+}
+.order-brief-page .container {max-width: 1296px}
+.order-brief-page button, .order-brief-page select {cursor: pointer}
+.order-brief-page button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: inherit;
+  font: 600 .95rem var(--font-body);
+  transition: background-color .16s, color .16s;
+}
+.order-brief-page :focus-visible {outline: 3px solid #f3ac12; outline-offset: 3px}
+.order-brief-page nav[aria-label="Lokasi halaman"], .brief-meta, .brief-actions, .brief-progress-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-size: .9rem;
+}
+.order-brief-page nav[aria-label="Lokasi halaman"] {justify-content: start}
+.order-brief-page nav a {line-height: 44px}
+.order-brief-page nav a:hover {text-decoration: underline}
+.brief-heading {margin: 12px 0 30px}
+.brief-heading h1 {font-size: clamp(2.1rem,3.7vw,3.25rem); letter-spacing: -.05em}
+.brief-heading span {color: var(--prussian-blue)}
+.order-brief-page p {color: var(--muted); line-height: 1.6; text-wrap: pretty}
+.brief-heading p {margin-top: 8px; font-size: 1.04rem}
+.order-brief-card {display: grid; grid-template-columns: 28% minmax(0,1fr); gap: 26px; align-items: start}
+.order-brief-card aside {
+  position: sticky;
+  top: 92px;
+  border-radius: 16px;
+  background: #102650;
+  color: #fbfcff;
+  padding: 24px;
+}
+.brief-progress-title {color: #dce8ff; font-size: .82rem; font-weight: 500}
+.brief-progress-title span:first-child {font-weight: 650; color: #fbfcff}
+.brief-meter {display: flex; gap: 5px; margin: 14px 0 20px}
+.brief-meter span {height: 4px; flex: 1; background: #405782; border-radius: 4px}
+.brief-meter .filled {background: #ffce32}
+.brief-progress ol {list-style: none; display: grid; gap: 2px}
+.brief-progress button {width: 100%; padding: 7px 10px; gap: 13px}
+.brief-progress button:disabled {cursor: default; color: #becee9; opacity: 1; font-weight: 450}
+.brief-progress button span {
+  display: grid;
+  place-items: center;
+  width: 29px;
+  height: 29px;
+  border-radius: 50%;
+  font-size: .86rem;
+  border: 1px solid #647da8;
+}
+.brief-progress button[aria-current], .brief-progress button:enabled:hover {background: #223e71; color: #fbfcff; font-weight: 600}
+.brief-progress button[aria-current] span {background: #ffce32; color: var(--ink); border-color: transparent}
+.brief-progress select {display: none}
+.brief-estimate {margin-top: 20px; border-top: 1px solid #3c5480; padding-top: 18px}
+.brief-estimate div {display: flex; align-items: center; gap: 9px; font-size: .9rem}
+.brief-estimate strong {display: block; font-size: 1.55rem; letter-spacing: -.025em}
+.brief-estimate small {color: #ccdbf6}
+.order-brief-card form, .order-brief-page dialog {
+  border-radius: 16px;
+  background: #fff;
+  border: 1px solid var(--line);
+  padding: 18px clamp(24px,3vw,42px) 32px;
+  min-width: 0;
+}
+.brief-meta {padding-bottom: 12px; margin-bottom: 26px; border-bottom: 1px solid var(--line)}
+.brief-meta b {color: var(--ink); font-weight: 600; margin-left: 6px}
+.brief-meta button {font-size: .86rem; gap: 6px}
+.brief-meta button:hover, .brief-actions button:not(.brief-primary):hover {color: var(--prussian-blue)}
+.order-brief-page h2 {font-size: clamp(1.55rem,2.2vw,2rem); letter-spacing: -.04em; margin-bottom: 8px}
+.brief-fields {display: grid; gap: 22px; margin-block: 30px}
+.brief-grid {display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; align-items: stretch}
+.brief-field {display: flex; flex-direction: column; gap: 8px; font-size: .95rem; font-weight: 600; min-width: 0}
+.brief-field :is(input,textarea,select), .brief-phone {
+  width: 100%;
+  min-width: 0;
+  min-height: 50px;
+  border-radius: 9px;
+  border: 1px solid #c3d0e3;
+  color: var(--ink);
+  background: #fcfdff;
+  padding: 12px 14px;
+  font: 400 1rem/1.5 var(--font-body);
+
+}
+.brief-field textarea {resize: vertical}
+.brief-field :is(input,textarea)::placeholder {color: #64748b}
+.brief-phone {display: flex; align-items: center; padding: 0; overflow: hidden}
+.brief-phone span {padding: 0 14px; border-right: 1px solid var(--line); font-weight: 550}
+.brief-phone input {background: transparent; border: none; min-height: 48px}
+.brief-field > :is(input,textarea,select):focus, .brief-phone:focus-within {
+  outline: none;
+  border-color: var(--prussian-blue);
+  box-shadow: 0 0 0 3px #1655e61a;
+}
+.brief-phone input:focus {outline: none}
+.brief-field small, .brief-choice small {color: var(--muted); font-size: .85rem; font-weight: 400; line-height: 1.5}
+.brief-fields [role=alert] {color: #bd2340}
+.brief-field > input[aria-invalid=true], .brief-phone:has([aria-invalid=true]) {border-color: #bd2340}
+.brief-grid .brief-choice {
+  align-items: start;
+  text-align: left;
+  border: 1px solid var(--line);
+  padding: 16px;
+  line-height: 1.45;
+}
+.brief-choice b, .brief-choice small {display: block; margin-top: 6px}
+.brief-choice b {color: var(--prussian-blue)}
+.brief-choice:hover, .brief-choice[aria-pressed=true] {border-color: var(--prussian-blue); background: #f0f6ff}
+.choice-mark {display: grid; place-items: center; width: 20px; height: 20px; flex: none; border-radius: 6px; border: 1px solid #afbfda}
+.brief-choice[aria-pressed=true] .choice-mark {color: #fbfcff; background: var(--prussian-blue); border-color: transparent}
+.brief-actions {padding-top: 22px; border-top: 1px solid var(--line)}
+.brief-actions .brief-primary {padding: 13px 20px; background: var(--prussian-blue); color: #fff; justify-content: center; min-height: 48px}
+.brief-actions .brief-primary:hover {background: #1146be}
+.brief-actions small {font-size: .85rem}
+.brief-review div {display: grid; grid-template-columns: 1fr 2fr; gap: 12px; padding: 13px 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere}
+.brief-review dt {color: var(--muted)}
+.brief-review dd {font-weight: 550; white-space: pre-line}
+.brief-consent {display: flex; gap: 12px; align-items: flex-start; cursor: pointer; font-size: .95rem}
+.brief-consent input {flex: none; width: 20px; height: 20px; accent-color: var(--prussian-blue); margin-top: 2px}
+.order-brief-page dialog {margin: auto; width: min(440px,92vw); padding: 26px}
+.order-brief-page dialog::backdrop {background: #0e1e40a3}
+.order-brief-page dialog .brief-actions {margin-top: 22px}
+@media (max-height: 740px) {.order-brief-card aside {position: static}}
+@media (max-width: 1000px) {
+  .order-brief-card {grid-template-columns: minmax(0,1fr); gap: 16px}
+  .order-brief-card aside {position: static; padding: 16px 20px; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 22px}
+  .brief-progress ol {display: none}
+  .brief-progress select {display: block; color: #fbfcff; background: #223e71; min-height: 44px; padding: 0 10px; margin-top: 10px; border: 0; border-radius: 8px; font: inherit; width: 100%}
+  .brief-estimate {margin: 0; border: 0; padding: 0}
+  .brief-estimate strong {font-size: 1.18rem}
+  .brief-meter {margin-bottom: 0}
+}
+@media (max-width: 640px) {
+  .order-brief-page {padding-top: 8px}
+  .order-brief-page .container {padding-inline: 16px}
+  .brief-heading {margin: 6px 0 18px}
+  .brief-heading p {font-size: .95rem}
+  .order-brief-card aside {grid-template-columns: minmax(0,1fr); gap: 12px; padding: 16px}
+  .brief-estimate {display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; justify-content: space-between}
+  .brief-estimate small {width: 100%}
+  .brief-estimate strong {font-size: 1.05rem}
+  .order-brief-card form {padding: 10px 16px 20px}
+  .brief-grid {grid-template-columns: minmax(0,1fr); gap: 12px}
+  .brief-fields {grid-template-columns: minmax(0,1fr); margin-block: 20px; gap: 16px}
+  .brief-meta {font-size: .8rem; flex-wrap: nowrap; margin-bottom: 18px}
+  .brief-meta b {display: block; margin: 0; overflow-wrap: anywhere}
+  .brief-meta button {flex-shrink: 0; font-size: .8rem}
+  .brief-review div {grid-template-columns: minmax(0,1fr); gap: 3px}
+  .brief-actions {padding-top: 14px}
+  .order-brief-card .brief-actions .brief-primary {width: 100%}
+}

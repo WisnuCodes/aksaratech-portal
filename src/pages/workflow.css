@@ -1,0 +1,151 @@
+.service-guide {
+  --ink: #102043;
+  --prussian-blue: #1655e6;
+  --line: #d5e1f4;
+  --muted: #465977;
+  --gutter: clamp(20px,3.5vw,48px);
+  --space: clamp(38px,4.5vw,68px);
+  color: var(--ink);
+  background: #fcfdff;
+  scroll-margin-top: 90px;
+}
+.service-guide .container {max-width: 1296px; padding-inline: var(--gutter)}
+.service-guide :focus-visible {outline: 3px solid #d28c00; outline-offset: 4px}
+.service-guide button {cursor: pointer; font: inherit; color: inherit; background: none; border: 0}
+.service-guide p {line-height: 1.65; color: var(--muted); text-wrap: pretty}
+.service-guide :is(h1,h2) {letter-spacing: -.045em; line-height: 1.12}
+.service-guide :is(h1,h2) span, .flow-detail a, .flow-detail svg {color: var(--prussian-blue)}
+.service-guide h2 {font-size: clamp(1.65rem,2.55vw,2.3rem)}
+.service-guide h3 {font-size: 1.18rem; font-weight: 650}
+.flow-intro {background: linear-gradient(108deg,#f7faff,#e7efff); border-bottom: 1px solid var(--line)}
+.flow-intro .container, .flow-close .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 32px;
+  padding-block: 32px 42px;
+}
+.flow-intro nav, .flow-actions, .flow-actions > *, .flow-detail li, .flow-rules aside {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.flow-intro nav {font-size: .9rem; color: var(--muted); margin-bottom: 12px}
+.flow-intro nav a {line-height: 44px}
+.flow-intro nav a:hover, .flow-detail a:hover {text-decoration: underline; text-underline-offset: 4px}
+.flow-intro h1 {font-size: clamp(2.45rem,4.4vw,4rem)}
+.flow-intro p {font-size: clamp(1rem,1.35vw,1.12rem); max-width: 62ch; margin-top: 14px}
+.flow-art {width: min(32%,340px); flex-shrink: 0}
+.flow-guide, .flow-rules .container {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: clamp(32px,6vw,92px);
+  padding-block: var(--space);
+  align-items: start;
+}
+.flow-rail, .flow-detail ul, .flow-rules ol {list-style: none}
+.flow-rail li {position: relative}
+.flow-rail li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 26px;
+  top: calc(50% + 27px);
+  height: calc(100% - 54px);
+  width: 2px;
+  background: var(--line);
+}
+.flow-rail button {
+  display: grid;
+  grid-template-columns: 54px 1fr 20px;
+  gap: 18px;
+  align-items: center;
+  width: 100%;
+  min-height: 96px;
+  text-align: left;
+  font-size: clamp(1rem,1.4vw,1.18rem);
+  font-weight: 650;
+  letter-spacing: -.02em;
+  border-radius: 8px;
+}
+.flow-rail button > span:first-child {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: 54px;
+  height: 54px;
+  background: #edf3fd;
+  color: #425b86;
+  transition: background-color .18s;
+}
+.flow-rail button[aria-pressed=true] > span:first-child {background: var(--prussian-blue); color: #fcfdff}
+.flow-rail button:is(:hover,[aria-pressed=true]) {color: var(--prussian-blue)}
+.flow-rail button:not([aria-pressed=true]) svg {color: #a7b9d2}
+.flow-rail small {display: block; color: var(--muted); font-size: .9rem; font-weight: 450; letter-spacing: normal}
+.flow-detail {
+  padding: clamp(26px,3vw,44px);
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: #fff;
+}
+.flow-detail small {font-size: .92rem; font-weight: 600; color: var(--prussian-blue)}
+.flow-detail h2 {margin-block: 10px 14px}
+.flow-detail ul {display: grid; gap: 12px; margin-block: 24px}
+.flow-detail li, .flow-rules aside {align-items: flex-start}
+.flow-detail li svg, .flow-rules svg {flex-shrink: 0; margin-top: 4px}
+.flow-actions {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+}
+.flow-actions > :is(a,button) {font-size: .96rem; font-weight: 600; min-height: 44px; gap: 6px}
+.flow-actions button:hover {color: var(--prussian-blue)}
+.flow-rules {background: #eff5ff; scroll-margin-top: 86px}
+.flow-rules .container {grid-template-columns: 1fr 1.45fr}
+.flow-rules h2 {font-size: clamp(2rem,3.3vw,3rem)}
+.flow-rules aside {gap: 14px; margin-top: 34px}
+.flow-rules svg {margin-top: 0; color: var(--prussian-blue)}
+.flow-rules p {margin-top: 8px}
+.flow-rules li + li {margin-top: 22px; padding-top: 22px; border-top: 1px solid #cfddf2}
+.flow-close {background: #102650}
+.flow-close h2 {color: #fbfcff}
+.flow-close .container {padding-block: var(--space); flex-wrap: wrap}
+.flow-close .studio-actions a:first-child {background: #ffce32; color: var(--ink)}
+@media(max-width: 960px) {
+  .flow-guide {grid-template-columns: 1fr 1.75fr}
+  .flow-rail button {gap: 10px}
+  .flow-actions {gap: 4px}
+}
+@media(max-width: 800px) {
+  .flow-guide, .flow-rules .container {grid-template-columns: 1fr; gap: 26px}
+  .flow-rail {display: grid; grid-template-columns: repeat(2,1fr); gap: 8px}
+  .flow-rail li::after, .flow-rail svg {display: none}
+  .flow-rail button {
+    grid-template-columns: auto 1fr;
+    padding: 12px;
+    min-height: 76px;
+    height: 100%;
+    border: 1px solid var(--line);
+    line-height: 1.3;
+  }
+  .flow-rail button[aria-pressed=true] {border-color: var(--prussian-blue); background: #edf4ff}
+  .flow-rail button > span:first-child {width: 32px; height: 32px; font-size: .84rem}
+  .flow-rail small {margin-top: 4px; font-size: .8rem}
+  .flow-rules aside {margin-top: 22px}
+}
+@media(max-width: 580px) {
+  .service-guide {--gutter: 18px; --space: 30px}
+  .flow-intro .container {padding-block: 14px 26px}
+  .flow-art {display: none}
+  .flow-rail button {font-size: .91rem; padding: 10px 8px; gap: 6px}
+  .flow-detail {padding: 22px 18px}
+  .flow-actions {display: grid; justify-content: stretch; padding-top: 14px}
+  .flow-actions > * {justify-content: space-between}
+  .flow-close .container {gap: 22px}
+  .flow-close .studio-actions {width: 100%}
+}
+@media(max-width: 380px) {
+  .flow-rail button {display: flex; flex-direction: column; align-items: flex-start; padding: 10px}
+}
+.flow-intro p a {color: var(--prussian-blue); text-decoration: underline; text-underline-offset: 3px}
+.flow-detail {scroll-margin-top: 100px}

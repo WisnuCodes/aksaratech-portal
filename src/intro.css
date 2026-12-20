@@ -1,0 +1,97 @@
+﻿#studio-intro:not([hidden]) {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  display: grid;
+  place-items: center;
+  background: #f7faff;
+  contain: strict;
+  overflow: hidden;
+  --settle: cubic-bezier(.18,.8,.22,1);
+}
+#studio-intro::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(#acc7f5 1px, transparent 1.3px) center / 20px 20px;
+  mask-image: radial-gradient(ellipse 48% 53% at center, transparent 15%, #000 55%, transparent 100%);
+  animation: intro-grid 1.2s var(--settle) both;
+}
+.intro-lockup {
+  position: relative;
+  width: min(76vw, 54vh, 350px);
+  text-align: center;
+}
+.intro-lockup svg {display: block; width: 100%; overflow: visible}
+.intro-guides {animation: intro-guides 1.08s ease both}
+.intro-outline {
+  stroke: #142348;
+  stroke-width: 2;
+  stroke-dasharray: 1;
+  animation: intro-trace .68s var(--settle) both;
+}
+.intro-blue {animation: intro-blue .45s .26s var(--settle) both}
+.intro-gold {animation: intro-gold .45s .38s var(--settle) both}
+.intro-lockup strong {
+  display: block;
+  font: 800 clamp(1.2rem, min(7vw,5vh),2rem)/1.1 "Geist","Segoe UI",sans-serif;
+  letter-spacing: -.04em;
+  color: #102043;
+  animation: intro-name .45s .48s var(--settle) both;
+}
+.intro-lockup span {color: #1655e6}
+.intro-track {
+  margin: clamp(20px,4vh,34px) auto 0;
+  width: 48%;
+  height: 3px;
+  background: #d9e6fc;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.intro-track::after {
+  content: "";
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg,#1655e6 88%,#ffca32 88%);
+  transform-origin: left;
+  animation: intro-fill 1.15s cubic-bezier(.48,.08,.15,1) both;
+}
+
+/* The exit waits for both the logo and the first app render. */
+#studio-intro.assembled:has(+ #root:not(:empty)) {
+  animation: intro-exit .46s cubic-bezier(.7,0,.25,1) forwards;
+}
+#studio-intro.assembled:has(+ #root:not(:empty)) .intro-lockup {
+  animation: intro-lift .34s ease-in both;
+}
+@keyframes intro-grid {
+  from {opacity: 0; transform: scale(.93)}
+  to {opacity: .55}
+}
+@keyframes intro-guides {
+  from {opacity: 0; transform: scaleX(.7); transform-origin: center}
+  35%, 60% {opacity: .75}
+  to {opacity: 0; transform: scaleX(1); transform-origin: center}
+}
+@keyframes intro-trace {
+  from {stroke-dashoffset: 1; fill: transparent}
+  55% {fill: transparent}
+  to {stroke-dashoffset: 0; fill: #151e35}
+}
+@keyframes intro-blue {
+  from {opacity: 0; transform: translate(-18px,40px)}
+  to {opacity: 1; transform: translate(0)}
+}
+@keyframes intro-gold {
+  from {opacity: 0; transform: translate(15px,-36px)}
+  to {opacity: 1; transform: translate(0)}
+}
+@keyframes intro-name {
+  from {opacity: 0; transform: translateY(12px); letter-spacing: .1em}
+}
+@keyframes intro-fill {from {transform: scaleX(0)} to {transform: scaleX(1)}}
+@keyframes intro-lift {to {transform: translateY(-26px) scale(.95); opacity: 0}}
+@keyframes intro-exit {to {clip-path: inset(0 0 100% 0)} from {clip-path: inset(0)}}
+@media (prefers-reduced-motion: reduce), print {
+  #studio-intro:not([hidden]) {display: none}
+}

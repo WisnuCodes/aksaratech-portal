@@ -333,7 +333,7 @@ export const FAQS = [
     category: "Infrastruktur",
     badge: "Hosting & Server",
     q: "Apakah biaya pembuatan website sudah termasuk hosting dan domain?",
-    a: "SAMA SEKALI TIDAK. Aksara Tech berfokus murni pada Software Engineering (rekayasa perangkat lunak, source code, database, dan dokumen rekayasa). Urusan sewa hosting, pembelian domain, dan penanganan server publik merupakan hak akses dan tanggung jawab penuh pihak Klien.",
+    a: "Tidak. Harga paket mencakup pengembangan aplikasi, basis data, dan dokumentasi sesuai paket. Anda memilih penyedia hosting, membeli domain, dan mengelola server publik sendiri.",
     highlight: "SAMA SEKALI TIDAK TERMASUK HOSTING & DOMAIN",
     takeaway: "Aksara Tech fokus pada rekayasa kode sumber & arsitektur sistem. Klien memiliki kontrol penuh atas akun hosting dan domain pribadi.",
     takeawayType: "warning"
@@ -343,7 +343,7 @@ export const FAQS = [
     category: "Ketentuan",
     badge: "Kuota Revisi",
     q: "Bagaimana ketentuan kuota revisi di Aksara Tech?",
-    a: "Setiap paket mendapatkan kuota revisi MAKSIMAL 3 KALI secara mutlak setelah preview pertama. Batasan ini berlaku menyeluruh tanpa membedakan minor maupun mayor. Jika kuota 3 kali habis, penyesuaian berikutnya diperlakukan sebagai Add-on berbayar (Rp 50rb – Rp 75rb).",
+    a: "Setiap paket mencakup maksimal 3 putaran revisi setelah pratinjau pertama. Perubahan kecil dan besar dihitung dengan cara yang sama. Setelah kuota habis, revisi tambahan dikenakan biaya Rp50.000–Rp75.000.",
     highlight: "MAKSIMAL 3 KALI REVISI MUTLAK",
     takeaway: "Berlaku mutlak untuk seluruh jenis revisi tanpa pembedaan minor/mayor. Penyesuaian setelah kuota habis dihitung sebagai add-on.",
     takeawayType: "warning"
@@ -353,7 +353,7 @@ export const FAQS = [
     category: "Garansi",
     badge: "Jaminan Kualitas",
     q: "Apakah ada garansi setelah proyek selesai diserahkan?",
-    a: "YA, SELURUH PAKET BERGARANSI 1 MINGGU (7 HARI). Kami memberikan garansi pemeliharaan perbaikan bug kode dan error fungsi secara gratis selama 7 hari kalender pasca penyerahan master berkas final (.zip, .sql) agar Anda tenang dan sistem berjalan lancar sesuai brief awal.",
+    a: "Ya. Semua paket mencakup perbaikan bug kode dan kesalahan fungsi tanpa biaya selama 7 hari kalender setelah serah terima berkas akhir. Garansi berlaku untuk fungsi yang disepakati di awal.",
     highlight: "GARANSI 7 HARI KALENDER GRATIS",
     takeaway: "Perbaikan bug kode dan eror fungsional dijamin bebas biaya selama 7 hari kalender pasca serah terima berkas final.",
     takeawayType: "success"

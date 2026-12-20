@@ -1,12 +1,11 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { 
   ShieldCheck, 
   MessageCircle, 
   FileText, 
   Lock, 
   ArrowUp, 
-  ExternalLink,
   ChevronRight,
   Clock,
   CheckCircle2,
@@ -15,7 +14,44 @@ import {
 } from 'lucide-react';
 import { BUSINESS_INFO } from '../../data/catalogData';
 
+const currentYear = new Date().getFullYear();
+
+function StudioFooter() {
+  return (
+    <footer className="studio-footer">
+      <div className="container">
+        <div className="studio-footer-grid">
+          <div>
+            <Link to="/" aria-label="Beranda Aksara Tech"><img src="/brand-logo.png" alt="Aksara Tech" width="200"/></Link>
+            <p>Jam layanan 08.00–22.00 WIB</p>
+            <a href={"https://wa.me/" + BUSINESS_INFO.waNumber}><MessageCircle size={18}/>{BUSINESS_INFO.phoneDisplay}</a>
+          </div>
+          <nav aria-label="Layanan">
+            <h3>Layanan</h3>
+            <Link to="/paket">Paket dan harga</Link>
+            <Link to="/alur-sop">Alur pengerjaan</Link>
+            <Link to="/pesan">Mulai proyek</Link>
+          </nav>
+          <nav aria-label="Informasi">
+            <h3>Informasi</h3>
+            <Link to="/faq">Pertanyaan umum</Link>
+            <Link to="/eksklusi-server">Batasan layanan</Link>
+            <Link to="/ketentuan">Ketentuan dan privasi</Link>
+          </nav>
+        </div>
+        <div className="studio-footer-base">
+          <span>© {currentYear} Aksara Tech</span>
+          <a href="#beranda">Kembali ke atas <ArrowUp size={17}/></a>
+        </div>
+      </div>
+    </footer>
+  );
+}
+
 export default function Footer() {
+  const { pathname } = useLocation();
+  if (["/", "/paket", "/alur-sop", "/eksklusi-server", "/pesan", "/faq"].includes(pathname)) return <StudioFooter />;
+
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -330,7 +366,7 @@ export default function Footer() {
           }}
         >
           <div>
-            &copy; {new Date().getFullYear()} <strong style={{ color: '#0F172A' }}>{BUSINESS_INFO.name}</strong>. Hak Cipta Terpelihara.
+            &copy; {currentYear} <strong style={{ color: '#0F172A' }}>{BUSINESS_INFO.name}</strong>. Hak Cipta Terpelihara.
           </div>
 
           <div className="footer-bottom-links" style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>

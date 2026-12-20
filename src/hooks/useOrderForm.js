@@ -29,12 +29,14 @@ const INITIAL_FORM_STATE = {
 };
 
 export function useOrderForm(initialPackageId = null) {
-  const [formData, setFormData] = useLocalStorage('aksara_order_brief_v1', {
+  const [draft, setFormData] = useLocalStorage('aksara_order_brief_v1', {
     ...INITIAL_FORM_STATE,
     inquiryId: generateInquiryId(),
     selectedPackageId: initialPackageId || 'umkm-katalog'
   });
 
+  // The estimator can create a partial draft with just package and add-on IDs.
+  const formData = { ...INITIAL_FORM_STATE, ...draft };
   const [currentStep, setCurrentStep] = useState(1);
   const [errors, setErrors] = useState({});
   const [isSubmitted, setIsSubmitted] = useState(false);
@@ -114,7 +116,7 @@ export function useOrderForm(initialPackageId = null) {
   // Toggle selection for array fields (features or addons)
   const toggleArrayItem = (field, item) => {
     setFormData(prev => {
-      const list = prev[field] || [];
+      const list = prev[field] || INITIAL_FORM_STATE[field];
       const exists = list.includes(item);
       const updated = exists ? list.filter(i => i !== item) : [...list, item];
       return { ...prev, [field]: updated };
@@ -288,7 +290,7 @@ export function useOrderForm(initialPackageId = null) {
         developerNotes: 'Formulir brief teknis telah diajukan via website. Menunggu verifikasi DP termin 1 (50%) untuk memulai antrean pengerjaan.',
         deliverablesPreview: selectedPackage.deliverables || ['Master Source Code (.zip)', 'Database Relasional (.sql)']
       });
-    } catch (e) {
+    } catch {
       // Storage fallback handled silently
     }
 

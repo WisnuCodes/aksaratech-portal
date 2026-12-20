@@ -40,9 +40,52 @@
     </noscript>
 
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='16' fill='%231D63FF' stroke='%230F172A' stroke-width='6'/><path d='M30 75 L50 25 L70 75 M38 58 L62 58' stroke='%23FFFFFF' stroke-width='9' stroke-linecap='round' stroke-linejoin='round' fill='none'/><circle cx='50' cy='25' r='7' fill='%23FFCE32'/></svg>" />
+    <link rel="stylesheet" href="/src/intro.css" />
   </head>
   <body>
+    <!-- Start the home intro while the application bundle loads. -->
+    <div id="studio-intro" hidden role="status" aria-label="Memuat Aksara Tech">
+      <div class="intro-lockup" aria-hidden="true">
+        <svg viewBox="0 0 440 230" fill="none">
+          <g class="intro-guides" stroke="#90b5f8" stroke-width="1">
+            <path d="M25 41H415M25 188H415M66 223L165 5M147 222L246 5M295 5L377 222"/>
+            <path d="M220 0V230M0 114H440" stroke-dasharray="4 6"/>
+          </g>
+          <g transform="translate(88 40)">
+            <path class="intro-outline" pathLength="1" fill-rule="evenodd" stroke-linejoin="round"
+              d="M1 147 68 1H149Q208 1 228 52L264 147H177L115 81 85 147ZM115 81H157L138 24Z"/>
+            <path class="intro-blue" fill="#1d63ff" d="M29 131 79 17H125L74 131Z"/>
+            <path class="intro-gold" fill="#ffce32" d="M149 17Q195 18 211 56L237 131H183L148 97H175Z"/>
+          </g>
+        </svg>
+        <strong>AKSARA <span>TECH</span></strong>
+        <div class="intro-track"></div>
+      </div>
+    </div>
     <div id="root"></div>
+    <script>
+      const intro = document.getElementById("studio-intro");
+      if (location.pathname === "/" && !location.hash && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        intro.hidden = false;
+        const lifetime = new AbortController();
+        const dismiss = () => {
+          clearTimeout(reveal);
+          clearTimeout(fallback);
+          lifetime.abort();
+          intro.remove();
+        };
+        const reveal = setTimeout(() => intro.classList.add("assembled"), 1150);
+        const fallback = setTimeout(dismiss, 4000);
+        intro.addEventListener("animationend", (event) => {
+          if (event.animationName === "intro-exit") dismiss();
+        });
+        intro.addEventListener("click", dismiss);
+        window.addEventListener("keydown", dismiss, { signal: lifetime.signal });
+        window.addEventListener("pagehide", dismiss, { signal: lifetime.signal });
+      } else {
+        intro.remove();
+      }
+    </script>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

@@ -158,7 +158,7 @@ Halo Tim Aksara Tech, saya ingin konsultasi terkait simulasi ini dan memastikan 
       parsed.selectedPackageId = activePackage.id;
       parsed.selectedAddonIds = selectedAddonIds;
       localStorage.setItem('aksara_order_brief_v1', JSON.stringify(parsed));
-    } catch (e) {
+    } catch {
       // LocalStorage fallback handled silently
     }
 
@@ -173,17 +173,17 @@ Halo Tim Aksara Tech, saya ingin konsultasi terkait simulasi ini dan memastikan 
       <div className="estimator-container">
         
         {/* Section Headline */}
-        <div className="estimator-header reveal-on-scroll">
+        <div className="estimator-header">
           <h2 className="estimator-title">
-            Kalkulator Biaya &amp; Estimasi Pengerjaan Instan
+            Simulasi biaya dan waktu
           </h2>
           <p className="estimator-subtitle">
-            Simulasi anggaran transparan untuk 6 paket dan 10 modul add-on. Pilih kombinasi yang Anda butuhkan untuk melihat pembagian termin DP 50% serta estimasi jadwal pengerjaan tanpa biaya tersembunyi.
+            Pilih paket dan layanan tambahan untuk melihat total biaya, uang muka 50%, dan estimasi waktu pengerjaan.
           </p>
         </div>
 
         {/* Main Grid: Left Controls (Selection) vs Right Panel (Sticky Summary) */}
-        <div className="estimator-layout reveal-scale">
+        <div className="estimator-layout">
           
           {/* LEFT COLUMN: Controls */}
           <div className="estimator-controls">
@@ -433,7 +433,7 @@ Halo Tim Aksara Tech, saya ingin konsultasi terkait simulasi ini dan memastikan 
               <div className="estimator-summary-header">
                 <div>
                   <h3 className="estimator-summary-title">
-                    Rincian Kalkulasi Investasi
+                    Ringkasan biaya
                   </h3>
                 </div>
                 <button
