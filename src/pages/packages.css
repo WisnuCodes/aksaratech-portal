@@ -1,4 +1,4 @@
-﻿.packages-page {
+.packages-page {
   --ink: #102043;
   --prussian-blue: #1655e6;
   --line: #d9e3f2;
@@ -7,7 +7,7 @@
   color: var(--ink);
   min-width: 0;
 }
-.packages-page .container, .packages-page .estimator-container {
+.packages-page .container {
   max-width: 1296px;
   padding-inline: clamp(20px,3.5vw,48px);
 }
@@ -106,10 +106,6 @@
 .catalog-addon h3 {font-size: 1.1rem; font-weight: 650}
 .catalog-addon strong {font-weight: 600}
 .catalog-addon a:hover, .catalog-toolbar a:hover {text-decoration: underline}
-.packages-page :is(.estimator-box,.estimator-summary-card) {background: #fff; border: 1px solid var(--line); border-radius: 16px}
-.packages-page :is(.estimator-pkg-card,.estimator-addon-card).selected {background: #edf4ff; border-color: var(--prussian-blue)}
-.packages-page .estimator-tab-btn.active {background: #102650; color: #fbfcff}
-.packages-page :is(.estimator-box-title,.estimator-summary-title,.estimator-pkg-name,.estimator-addon-name) {font-weight: 650}
 @media(min-width: 1250px) {.catalog-hint {display: none}}
 @media(max-width: 1060px) {
   .catalog-grid {grid-template-columns: repeat(2,minmax(0,1fr))}
@@ -136,7 +132,30 @@
   .catalog-buttons {padding: 0 18px 18px}
   .catalog-buttons button {font-size: .88rem}
   .catalog-heading .studio-actions {width: 100%}
-  .packages-page .estimator-layout > * {min-width: 0}
-  .packages-page .estimator-container {padding-inline: 16px}
-  .packages-page .estimator-segmented-tabs {flex-wrap: wrap}
+}
+
+.compare-choice,.compare-options,.compare-bar,.compare-bar a,.catalog-table button {
+  display:flex; align-items:center; gap:9px; flex-wrap:wrap;
+}
+.compare-choice {min-height:42px; font-weight:550; font-size:.92rem; cursor:pointer; color:#405676}
+.compare-choice input {accent-color:#1655e6; width:18px; height:18px; cursor:pointer}
+.compare-choice:has(:checked) {color:#144ac5}
+.compare-choice:has(:disabled) {opacity:.55; cursor:default}
+.catalog-info .compare-choice {margin:10px 0 -12px}
+.catalog-results article:has(.compare-choice :checked) {border-color:#1655e6}
+.compare-options {margin-top:16px}
+.compare-options label {background:white; padding-inline:13px; border-radius:9px; border:1px solid var(--line)}
+.compare-options label:has(:checked) {background:#eaf1ff; border-color:#1655e6}
+.compare-note {margin-top:12px; color:#465977}
+.compare-options button,.compare-bar button,.catalog-table button {
+  font:600 .9rem var(--font-body); background:none; border:0; min-height:44px; cursor:pointer; color:#1655e6;
+}
+.compare-bar {position:sticky; z-index:2; bottom:14px; width:fit-content; max-width:calc(100% - 48px); margin:16px auto 0; padding:8px 14px; border-radius:14px; background:#102650; color:white; font-size:.9rem; gap:8px 20px}
+.compare-bar button {color:#c1d6ff}
+.compare-bar a {background:#f7faff; padding:12px; border-radius:9px; font-weight:600; color:#103da2}
+@media(max-width:600px) {
+  .compare-bar {margin-inline:0; justify-content:space-between; gap:4px; font-size:.82rem}
+  .compare-bar a {width:100%; justify-content:center}
+  .catalog-table th:first-child {width:104px}
+  .catalog-table :is(th,td) {padding:12px 8px; font-size:.82rem}
 }

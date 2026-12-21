@@ -1,3 +1,5 @@
+import { metadata } from "./data/seo";
+import Toast from "./components/common/Toast";
 import React, { useState, useEffect, lazy, Suspense } from 'react';
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import Navbar from './components/organisms/Navbar';
@@ -10,6 +12,7 @@ import { SYSTEM_CONFIG } from './constants/systemConfig';
 import './App.css';
 
 // Code-split all subpages so initial homepage bundle remains ultra-lean
+const AboutPage = lazy(() => import("./pages/AboutPage"));
 const PackagesPage = lazy(() => import('./pages/PackagesPage'));
 const ServerExclusionPage = lazy(() => import('./pages/ServerExclusionPage'));
 const WorkflowPage = lazy(() => import('./pages/WorkflowPage'));
@@ -66,6 +69,19 @@ function ScrollToTop() {
   const { pathname, search } = useLocation();
 
   useEffect(() => {
+    const { title, description, canonical, robots, schema } = metadata(pathname);
+    document.title = title;
+    document.querySelector('link[rel="canonical"]').href = canonical;
+    document.getElementById("site-schema").textContent = schema;
+    for (const [key,value] of Object.entries({
+      description, robots, "og:title": title, "twitter:title": title, "og:url": canonical,
+      "og:description": description, "twitter:description": description
+    })) {
+      document.querySelector(`meta[name="${key}"],meta[property="${key}"]`).content = value;
+    }
+  }, [pathname]);
+
+  useEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
   }, [pathname, search]);
 
@@ -73,7 +89,7 @@ function ScrollToTop() {
 }
 
 function AppContent() {
-  const [selectedPackageId, setSelectedPackageId] = useState('umkm-katalog');
+  const [selectedPackageId, setSelectedPackageId] = useState(null);
   const location = useLocation();
 
   // Initialize smooth scroll reveal observer across all pages
@@ -95,6 +111,7 @@ function AppContent() {
   // 2. Define valid non-error portal routes
   const validMainRoutes = [
     '/',
+    '/tentang',
     '/paket',
     '/eksklusi-server',
     '/alur-sop',
@@ -123,10 +140,11 @@ function AppContent() {
       {!isErrorPage && !isAdminPage && <Navbar />}
 
       {/* Multi-page Dynamic Body with Suspense code splitting */}
-      <main style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
+      <main className={isAdminPage ? undefined : "studio-main"} style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
         <Suspense fallback={<PageFallback />}>
           <Routes>
             <Route path="/" element={<HomePage onSelectPackage={handleSelectPackage} />} />
+            <Route path="/tentang" element={<AboutPage />} />
             <Route path="/paket" element={<PackagesPage onSelectPackage={handleSelectPackage} />} />
             <Route path="/eksklusi-server" element={<ServerExclusionPage />} />
             <Route path="/alur-sop" element={<WorkflowPage />} />
@@ -157,6 +175,7 @@ export default function App() {
       <ErrorBoundary>
         <ScrollToTop />
         <AppContent />
+        <Toast />
       </ErrorBoundary>
     </BrowserRouter>
   );

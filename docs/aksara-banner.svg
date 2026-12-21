@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 328" width="1200" height="328" role="img" aria-labelledby="title desc">
+  <title id="title">Aksara Tech</title>
+  <desc id="desc">Portal layanan pengembangan web. Ilustrasi tiga lapisan aplikasi yang bergerak perlahan.</desc>
+  <defs>
+    <linearGradient id="sky" x2="1" y2=".25">
+      <stop stop-color="#091b42"/><stop offset="1" stop-color="#103584"/>
+    </linearGradient>
+    <linearGradient id="blue" x2="1" y2="1">
+      <stop stop-color="#76b5ff"/><stop offset="1" stop-color="#1851ef"/>
+    </linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1.25" fill="#90bfff" opacity=".32"/>
+    </pattern>
+    <path id="slab" d="M-153 8Q-169 0-153-8L-20-75Q0-85 20-75L153-8Q169 0 153 8L20 75Q0 85-20 75Z"/>
+  </defs>
+  <style>
+    text {font-family:"Segoe UI",Arial,sans-serif}
+    @keyframes lift {50% {transform:translateY(-11px)}}
+    @keyframes pulse {50% {opacity:.35}}
+    @keyframes trace {to {stroke-dashoffset:-72}}
+    @media (prefers-reduced-motion:no-preference) {
+      .top {animation:lift 5s ease-in-out infinite}
+      .middle {animation:lift 5s -.65s ease-in-out infinite}
+      .light {animation:pulse 2.5s ease-in-out infinite}
+      .trace {animation:trace 6s linear infinite}
+    }
+  </style>
+  <rect width="1200" height="328" rx="22" fill="url(#sky)"/>
+  <rect x="624" width="576" height="328" rx="22" fill="url(#grid)"/>
+  <g transform="translate(68 58) scale(.36)">
+    <path fill="#f3f8ff" d="M1 147 68 0H148Q208 0 228 52L264 147H177L115 81 85 147ZM115 81H157L138 24Z"/>
+    <path fill="#2164ff" d="M29 131 79 17H125L74 131Z"/>
+    <path fill="#ffce32" d="M149 17Q195 18 211 56L237 131H183L148 97H175Z"/>
+  </g>
+  <text x="64" y="202" font-size="84" font-weight="800" letter-spacing="-4" fill="#f7fbff">AKSARA <tspan fill="#84baff">TECH</tspan></text>
+  <text x="70" y="258" font-size="27" fill="#d2e3ff">Pengembangan web dan dokumentasi teknis</text>
+  <g transform="translate(918 165)">
+    <path class="trace" d="M-267-113 255 148M-265 131 248-125M-257 0h512" fill="none" stroke="#88baff" stroke-dasharray="5 7" opacity=".6"/>
+    <path class="light" d="M-209-92h22m-11-11v22M191 93h20m-10-10v20M158-114h16m-8-8v16" stroke="#ffcf3e" stroke-width="4"/>
+    <use href="#slab" y="67" fill="#09215a" stroke="#6c9bf4" stroke-width="2"/>
+    <g class="middle">
+      <use href="#slab" y="19" fill="#123bc7"/>
+      <use href="#slab" y="9" fill="url(#blue)" stroke="#99c8ff" stroke-width="2"/>
+    </g>
+    <g class="top">
+      <use href="#slab" y="-47" fill="#9cbfff"/>
+      <use href="#slab" y="-57" fill="#fafcff"/>
+      <g transform="translate(0 -131) matrix(.82 .41 -.82 .41 0 0)">
+        <path d="M2 31h176" stroke="#ccddff" stroke-width="3"/>
+        <circle cx="20" cy="16" r="5" fill="#ffbd21"/>
+        <path d="M41 16h4m20 0h4m28 0h54" stroke="#a6c8ff" stroke-width="9" stroke-linecap="round"/>
+        <rect x="11" y="46" width="90" height="115" rx="12" fill="#195aff"/>
+        <path d="m41 90-14 14 14 14m31-28 14 14-14 14M63 80l-13 48" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M119 63h44m-44 21h30m-30 20h42" stroke="#8fb7ff" stroke-width="9" stroke-linecap="round"/>
+        <rect x="115" y="128" width="43" height="17" rx="5" fill="#ffca32"/>
+      </g>
+    </g>
+  </g>
+</svg>

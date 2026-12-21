@@ -1,5 +1,5 @@
 ﻿import { Link } from "react-router-dom";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "../atoms/StudioIcons";
 
 const steps = [
   ["Pilih paket", "Bandingkan fitur, harga, dan waktu pengerjaan sesuai target proyek Anda."],

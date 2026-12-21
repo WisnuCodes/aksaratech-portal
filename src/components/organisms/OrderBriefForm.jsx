@@ -1,9 +1,12 @@
 import { useRef } from "react";
-import { ArrowLeft, ArrowRight, Check, RotateCcw, Send, Wallet } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, RotateCcw, Printer, Send, Wallet } from "../atoms/StudioIcons";
 import { useOrderForm } from "../../hooks/useOrderForm";
 import { PACKAGES, ADDONS } from "../../data/catalogData";
 import { formatRupiah, terbilangRupiah } from "../../utils/documentEngine";
+import AddonQuantity from "../molecules/AddonQuantity";
 import StepIndicator from "../molecules/StepIndicator";
+import { DesignStudio } from "./DesignStudio";
+import { describeDesign, preset } from "../../data/designs";
 
 const steps = [
   ["Kontak", "Kontak dan nama proyek", "Kami menggunakan data ini untuk menghubungi Anda dan menyiapkan penawaran."],
@@ -47,10 +50,12 @@ function Review({ data, pkg, addons, costs }) {
     ["Proyek", data.projectTitle], ["Kategori", data.projectCategory], ["Tujuan", data.projectGoal],
     ["Fitur", data.functionalFeatures.join(", ")], ["Fitur lain", data.customFeatures],
     ["Materi", data.designReadiness], ["Tautan materi", data.assetDriveUrl],
+    ["Preferensi desain", describeDesign(data.designPreference)],
+    ["Anggaran", data.budget && formatRupiah(data.budget)],
     ["Referensi", data.designReference], ["Modul khusus", data.customModuleRequest],
     ["Catatan", data.specialNotes], ["Paket", pkg.name + " · " + price(pkg.minPrice,pkg.maxPrice)],
-    ...addons.map(item => [item.name,item.priceDisplay]),
-    ["Pengerjaan", pkg.minDays + "–" + pkg.maxDays + " hari kerja"],
+    ...addons.map(item => [item.name,price(item.minPrice,item.maxPrice)]),
+    ["Pengerjaan", costs.minDays + "–" + costs.maxDays + " hari kerja"],
     ["Total estimasi", price(costs.minPrice,costs.maxPrice)],
     ["Terbilang", costs.minPrice === costs.maxPrice && terbilangRupiah(costs.minPrice)],
     ["DP 50%", price(costs.dpMin,costs.dpMax)],
@@ -95,6 +100,7 @@ export default function OrderBriefForm({ preselectedPackageId }) {
           <h1>Mulai <span>proyek Anda</span></h1>
           <p>Lengkapi kebutuhan proyek, lalu tinjau draf sebelum mengirimnya melalui WhatsApp.</p>
         </div>
+        <img src="/project-brief.svg" width="232" height="128" alt=""/>
       </header>
       <section id="order-form" className="order-brief-card" aria-label="Formulir proyek">
         <aside>
@@ -102,6 +108,7 @@ export default function OrderBriefForm({ preselectedPackageId }) {
           <div className="brief-estimate" aria-live="polite">
             <div><Wallet size={18}/>Estimasi biaya</div>
             <strong>{price(calculations.minPrice,calculations.maxPrice)}</strong>
+            {data.budget && <small>{data.budget >= calculations.maxPrice ? "Sisa anggaran " : "Melebihi anggaran "}{formatRupiah(Math.abs(data.budget-calculations.maxPrice))}</small>}
             <small>{pkg.shortName}{selectedAddons.length > 0 && " + " + selectedAddons.length + " tambahan"}</small>
           </div>
         </aside>
@@ -116,7 +123,7 @@ export default function OrderBriefForm({ preselectedPackageId }) {
           </div>
           <h2 aria-live="polite">{title}</h2>
           <p>{description}</p>
-          <div className="brief-fields">
+          <div key={currentStep} className="brief-fields">
             {currentStep === 1 && <>
               <label className="brief-field">Nama proyek *
                 <input className="form-input" placeholder="Contoh: Website katalog furnitur" aria-required="true"
@@ -140,6 +147,8 @@ export default function OrderBriefForm({ preselectedPackageId }) {
               {errors.clientName && <p role="alert">{errors.clientName}</p>}
             </>}
             {currentStep === 2 && <>
+              {data.budget && <div>Anggaran {formatRupiah(data.budget)} <button type="button"
+                onClick={()=>updateField("budget",null)}>Hapus batas anggaran</button></div>}
               <div className="brief-grid">
                 {PACKAGES.map(item => (
                   <Choice key={item.id} selected={data.selectedPackageId===item.id} onClick={() => updateField("selectedPackageId",item.id)}>
@@ -186,6 +195,13 @@ export default function OrderBriefForm({ preselectedPackageId }) {
                   <small>Bagikan tautan Google Drive, Dropbox, Figma, atau OneDrive dengan izin lihat untuk tim kami.</small>
                 </label>
               }
+              <div className="brief-design">
+                <b>Preferensi desain (opsional)</b>
+                {data.designPreference ? <>
+                  <DesignStudio value={data.designPreference} onChange={value=>updateField("designPreference",value)}/>
+                  <button type="button" onClick={()=>updateField("designPreference",null)}>Hapus preferensi</button>
+                </> : <div><button type="button" onClick={()=>updateField("designPreference",preset())}>Coba gaya dan warna</button></div>}
+              </div>
               {note("designReference","Referensi desain (opsional)","Warna, gaya visual, atau situs yang Anda sukai.")}
             </>}
             {currentStep === 6 && <>
@@ -196,10 +212,16 @@ export default function OrderBriefForm({ preselectedPackageId }) {
                   </Choice>
                 ))}
               </div>
+              {selectedAddons.map(item => (
+                <AddonQuantity key={item.id} item={item} onChange={count =>
+                  updateField("addonQuantities", {...data.addonQuantities,[item.id]:count})}/>
+              ))}
               {note("customModuleRequest","Permintaan modul khusus","Jelaskan modul agar kami bisa menilai kompleksitas dan biayanya.")}
               {note("specialNotes","Catatan tambahan (opsional)","Hal lain yang perlu kami ketahui.")}
             </>}
             {currentStep === 7 && <>
+              <div className="paper-title">Aksara Tech / Ringkasan kebutuhan proyek</div>
+              <button type="button" className="brief-print" onClick={()=>window.print()}><Printer size={17}/>Cetak ringkasan</button>
               <Review data={data} pkg={pkg} addons={selectedAddons} costs={calculations}/>
               <p>Garansi perbaikan bug kode berlaku selama 7 hari kalender.</p>
               {agreement("serverExclusionAgreed","Saya memahami bahwa sewa hosting, pembelian domain, dan pemeliharaan server fisik atau cloud tidak termasuk dalam layanan Aksara Tech.")}

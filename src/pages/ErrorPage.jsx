@@ -1,6 +1,7 @@
-﻿import { useEffect, useRef, useState } from "react";
+﻿import { notify } from "../utils/notify";
+import { useEffect, useState } from "react";
 import { Link, useLocation, useParams } from "react-router-dom";
-import { ArrowLeft, ChevronDown, Copy, MessageCircle, RefreshCw, WifiOff } from "lucide-react";
+import { ArrowLeft, ChevronDown, Copy, MessageCircle, RefreshCw, WifiOff } from "../components/atoms/StudioIcons";
 import { getHttpError } from "../data/httpErrorCatalog";
 import { BUSINESS_INFO } from "../data/catalogData";
 import "./error-page.css";
@@ -36,6 +37,8 @@ function ErrorArtwork({ code }) {
           <path d="m290 155 28 28" stroke="#ffca32" strokeWidth="23" strokeLinecap="round"/>
           <circle cx="227" cy="103" r="62" fill="#cee1ff" stroke="#123fba" strokeWidth="15"/>
           <circle cx="227" cy="98" r="62" fill="#eaf3ff" stroke="#2063f6" strokeWidth="14"/>
+          <path d="M176 80a54 54 0 0 1 86-23l-86 59a54 54 0 0 1 0-36Z" fill="#d7e8ff"/>
+          <path d="M271 33q1 16 17 17-16 1-17 17-1-16-17-17 16-1 17-17Z" fill="#ffca32" stroke="#fcfdff" strokeWidth="2"/>
           <path d="M186 89q6-28 33-33" fill="none" stroke="#fff" strokeWidth="8" strokeLinecap="round"/>
           <g fill="#102e69">
             <rect x="207" y="84" width="7" height="14" rx="3.5"/>
@@ -57,8 +60,6 @@ export default function ErrorPage({ defaultCode = 404, customError = null, onRes
   const [title, description] = messages[error.code] || [error.name, error.shortDesc];
   const [online, setOnline] = useState(() => navigator.onLine);
   const [timestamp] = useState(() => new Date());
-  const [feedback, setFeedback] = useState("");
-  const timer = useRef(null);
   const day = timestamp.toISOString().slice(0,10).replaceAll("-", "");
   const suffix = ((location.pathname.length * 31 + error.code * 17) % 9999).toString(16).toUpperCase().padStart(4,"0");
   const incidentId = `INC-AT-${day}-${error.code}-${suffix}`;
@@ -71,25 +72,22 @@ export default function ErrorPage({ defaultCode = 404, customError = null, onRes
     window.addEventListener("online", update);
     window.addEventListener("offline", update);
     return () => {
-      clearTimeout(timer.current);
       window.removeEventListener("online", update);
       window.removeEventListener("offline", update);
     };
   }, []);
 
   async function copyLog() {
-    clearTimeout(timer.current);
     try {
       await navigator.clipboard.writeText(JSON.stringify({
         incidentId, httpStatus: error.code, errorName: error.name, category: error.category,
         rfcSpec: error.rfcSpec, targetEndpoint: location.pathname, timestamp: timestamp.toISOString(),
         localTimeWIB, networkState, causes: error.possibleCauses, actions: error.recommendedActions
       }, null, 2));
-      setFeedback("Log tersalin");
+      notify("Log disalin");
     } catch {
-      setFeedback("Salin detail secara manual");
+      notify("Salin detail secara manual", true);
     }
-    timer.current = setTimeout(() => setFeedback(""), 3000);
   }
 
   return (
@@ -124,7 +122,7 @@ export default function ErrorPage({ defaultCode = 404, customError = null, onRes
               <dt>Koneksi</dt><dd>{networkState} · {localTimeWIB}</dd>
               <dt>Referensi</dt><dd>{error.rfcSpec}</dd>
             </dl>
-            <button onClick={copyLog} aria-live="polite"><Copy size={16}/>{feedback || "Salin log"}</button>
+            <button onClick={copyLog} aria-live="polite"><Copy size={16}/>Salin log</button>
           </div>
         </details>
       </section>

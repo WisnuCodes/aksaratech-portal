@@ -1,5 +1,5 @@
 ﻿import { Link } from "react-router-dom";
-import { Activity, ArrowUpRight, Check, ChevronDown, CloudUpload, Globe, Minus, Server } from "lucide-react";
+import { Activity, ArrowUpRight, Check, ChevronDown, CloudUpload, Globe, Minus, Server } from "../components/atoms/StudioIcons";
 import { BUSINESS_INFO } from "../data/catalogData";
 import { formatRupiah } from "../utils/documentEngine";
 import ServiceGuide from "./ServiceGuide";
@@ -60,8 +60,11 @@ function ServerArtwork() {
       <g stroke="#123274" strokeWidth="2.5">
         <circle cx="252" cy="142" r="19"/>
         <ellipse cx="252" cy="142" rx="9" ry="19"/>
-        <path d="M233 142h38"/>
+        <path d="M233 142h38m-34-11q15 7 30 0m-30 22q15-7 30 0"/>
       </g>
+      <path d="M93 41l29-17h70l-29 17Z" fill="#8bb4ff"/>
+      <path d="M108 38l17-10m-4 10 17-10m-4 10 17-10" stroke="#1444ab" strokeWidth="3" strokeLinecap="round"/>
+      <path d="M52 39v20m-10-10h20m231 43v14m-7-7h14" stroke="#2263ed" strokeWidth="3"/>
     </svg>
   );
 }

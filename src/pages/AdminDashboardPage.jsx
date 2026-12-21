@@ -60,7 +60,7 @@ import {
   Send,
   Smartphone,
   Laptop
-} from 'lucide-react';
+} from '../components/atoms/StudioIcons';
 import { 
   getAllOrders, 
   updateOrder, 

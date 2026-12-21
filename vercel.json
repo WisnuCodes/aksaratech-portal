@@ -31,6 +31,8 @@
     }
   ],
   "rewrites": [
+    { "source": "/:page(paket|tentang|alur-sop|eksklusi-server|faq|ketentuan|pesan|admin|404|500|503)", "destination": "/:page.html" },
+    { "source": "/error/:path*", "destination": "/error.html" },
     {
       "source": "/(.*)",
       "destination": "/index.html"

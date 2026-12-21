@@ -1,9 +1,10 @@
-﻿import { useState } from 'react';
+﻿import TechHint from "../components/molecules/TechHint";
+import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { PACKAGES, ADDONS } from '../data/catalogData';
 import { formatRupiah } from '../utils/documentEngine';
 import InstantPriceEstimator from '../components/organisms/InstantPriceEstimator';
-import { Clock, CheckCircle2, ChevronRight, ChevronDown, LayoutGrid, List, ArrowUpRight, Calculator, ArrowDown } from 'lucide-react';
+import { Clock, CheckCircle2, ChevronRight, ChevronDown, LayoutGrid, List, ArrowUpRight, Calculator, ArrowDown } from '../components/atoms/StudioIcons';
 import PackagePreview from './PackagePreview';
 import './packages.css';
 
@@ -33,6 +34,25 @@ export default function PackagesPage({ onSelectPackage }) {
   const [activeAddonFilter, setActiveAddonFilter] = useState('All');
   const [viewMode, setViewMode] = useState('grid'); // 'grid' | 'list'
   const [expandedListPkg, setExpandedListPkg] = useState({});
+
+  const [selected, setSelected] = useState([]);
+  const comparing = selected.length >= 2;
+  const columns = comparing ? PACKAGES.filter(p=>selected.includes(p.id)) : PACKAGES;
+
+  function toggleCompare(id) {
+    setSelected(ids=>ids.includes(id) ? ids.filter(item=>item!==id) : [...ids,id]);
+  }
+
+  function compareChoice(pkg) {
+    const checked = selected.includes(pkg.id);
+    return (
+      <label key={pkg.id} className="compare-choice">
+        <input type="checkbox" checked={checked} disabled={!checked && selected.length===3}
+          onChange={()=>toggleCompare(pkg.id)}/>
+        {pkg.shortName}
+      </label>
+    );
+  }
 
   const toggleExpandPkg = (pkgId) => {
     setExpandedListPkg(prev => ({
@@ -152,7 +172,7 @@ export default function PackagesPage({ onSelectPackage }) {
             ))}
           </div>
           <div role="group" aria-label="Tampilan paket">
-            <a href="#perbandingan">Bandingkan <ArrowDown size={16}/></a>
+            <a href="#perbandingan">Bandingkan {selected.length>0 && "("+selected.length+")"} <ArrowDown size={16}/></a>
             {[["grid",LayoutGrid,"Kartu"],["list",List,"Daftar"]].map(([mode,Icon,label]) => (
               <button key={mode} aria-label={label} title={label} aria-pressed={viewMode === mode} onClick={() => setViewMode(mode)}><Icon size={19}/></button>
             ))}
@@ -170,6 +190,12 @@ export default function PackagesPage({ onSelectPackage }) {
                 <h2>{pkg.shortName}</h2>
                 <strong>{price(pkg)}</strong>
                 <p>{summaries[pkg.number]}</p>
+                <label className="compare-choice">
+                  <input type="checkbox" checked={selected.includes(pkg.id)}
+                    disabled={selected.length===3 && !selected.includes(pkg.id)}
+                    onChange={()=>toggleCompare(pkg.id)}/>
+                  Bandingkan
+                </label>
               </div>
               <div className="catalog-buttons">
                 <button aria-expanded={!!expandedListPkg[pkg.id]} onClick={() => toggleExpandPkg(pkg.id)}>
@@ -192,25 +218,39 @@ export default function PackagesPage({ onSelectPackage }) {
             </article>
           ))}
         </div>
+        {selected.length>0 && <div className="compare-bar">
+          <span role="status">{selected.length} dari 3 paket dipilih</span>
+          <button onClick={()=>setSelected([])}>Atur ulang</button>
+          <a href="#perbandingan">{comparing ? "Lihat perbandingan" : "Pilih satu lagi"} <ArrowDown size={16}/></a>
+        </div>}
       </section>
       <section id="perbandingan" className="catalog-section">
         <div className="container">
           <h2>Perbandingan paket</h2>
-          <p className="catalog-hint">Geser tabel ke samping untuk melihat paket lainnya.</p>
-          <div className="catalog-table" tabIndex={0} role="region" aria-label="Perbandingan enam paket">
-            <table>
+          <p className="compare-note" role="status">
+            {comparing ? "Membandingkan " + columns.length + " paket pilihan." : "Pilih dua atau tiga paket untuk membandingkan cakupannya."}
+          </p>
+          <div className="compare-options" role="group" aria-label="Paket yang dibandingkan">
+            {PACKAGES.map(compareChoice)}
+            {!!selected.length && <button onClick={()=>setSelected([])}>Tampilkan semua</button>}
+          </div>
+          <div key={columns.length} className="catalog-table" tabIndex={0} role="region" aria-label="Tabel perbandingan paket">
+            <table style={{minWidth:comparing ? 140 + 160 * columns.length : 1160}}>
               <thead><tr>
                 <th scope="col">Cakupan</th>
-                {PACKAGES.map(pkg => <th key={pkg.id} scope="col"><small>Paket 0{pkg.number}</small>{pkg.shortName}</th>)}
+                {columns.map(pkg => <th key={pkg.id} scope="col"><small>Paket 0{pkg.number}</small>{pkg.shortName}</th>)}
               </tr></thead>
               <tbody>
                 {comparisonRows.map(row => (
                   <tr key={row.label}>
                     <th scope="row">{row.label}</th>
-                    {PACKAGES.map(pkg => <td key={pkg.id}>{row.render ? row.render(pkg) : pkg[row.key]}</td>)}
+                    {columns.map(pkg => <td key={pkg.id}>{row.render ? row.render(pkg) : pkg[row.key]}</td>)}
                   </tr>
                 ))}
               </tbody>
+              <tfoot><tr><th scope="row">Mulai proyek</th>{columns.map(pkg=>
+                <td key={pkg.id}><button aria-label={"Pilih "+pkg.shortName} onClick={()=>handleChoosePackage(pkg.id)}>Pilih paket <ArrowUpRight size={15}/></button></td>
+              )}</tr></tfoot>
             </table>
           </div>
         </div>
@@ -224,7 +264,7 @@ export default function PackagesPage({ onSelectPackage }) {
         </div>
         {filteredAddons.map(addon => (
           <div className="catalog-addon" key={addon.id}>
-            <div><h3>{addon.name}</h3><p>{addon.description}</p></div>
+            <div><h3>{addon.name}<TechHint term={addon.id}/></h3><p>{addon.description}</p></div>
             <strong>{addon.priceDisplay}</strong>
             <Link to="/pesan">Ajukan <ArrowUpRight size={17}/></Link>
           </div>

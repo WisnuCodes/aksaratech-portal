@@ -1,7 +1,8 @@
 import { sanitizeText, sanitizeUrl, sanitizePhone } from '../utils/securitySanitizer';
 import { recordActionAttempt } from '../utils/rateLimiter';
 import { useState, useMemo, useEffect } from 'react';
-import { PACKAGES, ADDONS } from '../data/catalogData';
+import { estimateProject } from '../utils/projectEstimate';
+import { PACKAGES } from '../data/catalogData';
 import { generateInquiryId, createWhatsAppPayload } from '../utils/documentEngine';
 import { useLocalStorage } from './useLocalStorage';
 import { createOrder } from '../utils/orderStorage';
@@ -19,9 +20,11 @@ const INITIAL_FORM_STATE = {
   customFeatures: '', // Fitur kustom yang diketik sendiri di luar list
   designReadiness: 'Belum Ada (Butuh Dibantu Rancangkan)',
   designReference: '',
+  designPreference: null,
   attachedFiles: [], // Berkas aset visual yang disiapkan untuk dikirim ke WA
   assetDriveUrl: '', // Tautan Google Drive / Cloud
   selectedAddonIds: [],
+  addonQuantities: {},
   customModuleRequest: '', // Permintaan modul khusus custom chat
   specialNotes: '',
   serverExclusionAgreed: false,
@@ -72,34 +75,8 @@ export function useOrderForm(initialPackageId = null) {
     return PACKAGES.find(p => p.id === formData.selectedPackageId) || PACKAGES[1];
   }, [formData.selectedPackageId]);
 
-  // Active selected addons
-  const selectedAddons = useMemo(() => {
-    return ADDONS.filter(a => formData.selectedAddonIds.includes(a.id));
-  }, [formData.selectedAddonIds]);
-
-  // Estimated price calculation
-  const calculations = useMemo(() => {
-    let minPrice = selectedPackage.minPrice || 0;
-    let maxPrice = selectedPackage.maxPrice || 0;
-
-    selectedAddons.forEach(addon => {
-      minPrice += addon.minPrice || 0;
-      maxPrice += addon.maxPrice || 0;
-    });
-
-    const dpMin = Math.round(minPrice * 0.5);
-    const dpMax = Math.round(maxPrice * 0.5);
-
-    return {
-      minPrice,
-      maxPrice,
-      dpMin,
-      dpMax,
-      minDays: selectedPackage.minDays,
-      maxDays: selectedPackage.maxDays
-    };
-  }, [selectedPackage, selectedAddons]);
-
+  const calculations = estimateProject(selectedPackage, formData.selectedAddonIds, formData.addonQuantities);
+  const selectedAddons = calculations.addons;
   // Field change handler
   const updateField = (field, value) => {
     setFormData(prev => ({ ...prev, [field]: value }));
@@ -176,9 +153,9 @@ export function useOrderForm(initialPackageId = null) {
         const rect = card.getBoundingClientRect();
         const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
         const targetY = Math.max(0, rect.top + scrollTop - 75);
-        window.scrollTo({ top: targetY, behavior: 'smooth' });
+        window.scrollTo({ top: targetY, behavior: 'auto' });
       } else {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.scrollTo({ top: 0, behavior: 'auto' });
       }
     };
 
@@ -196,7 +173,7 @@ export function useOrderForm(initialPackageId = null) {
       setTimeout(() => {
         const errorInput = document.querySelector('.form-input[aria-invalid="true"], [data-has-error="true"] input, [data-has-error="true"]');
         if (errorInput) {
-          errorInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          errorInput.scrollIntoView({ behavior: 'auto', block: 'center' });
           if (typeof errorInput.focus === 'function') {
             errorInput.focus();
           }
@@ -283,7 +260,7 @@ export function useOrderForm(initialPackageId = null) {
         dpAmount: calculations.dpMin,
         dpStatus: 'MENUNGGU VERIFIKASI DP 50%',
         orderDate: new Date().toLocaleDateString('id-ID', { dateStyle: 'long' }),
-        estimatedCompletion: `${selectedPackage.minDays}–${selectedPackage.maxDays} Hari Kerja`,
+        estimatedCompletion: `${calculations.minDays}–${calculations.maxDays} Hari Kerja`,
         currentStageNumber: 1,
         revisionQuotaTotal: 3,
         revisionQuotaUsed: 0,

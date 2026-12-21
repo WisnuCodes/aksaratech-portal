@@ -1,3 +1,4 @@
+import { describeDesign } from "../data/designs.js";
 // Utility for Indonesian currency formatting, numbers-to-words (Terbilang), and ID generators
 
 export const PRODUCTION_PORTAL_URL = 'https://aksaratech-portal.vercel.app';
@@ -120,7 +121,7 @@ export function createWhatsAppPayload(formData, selectedPackage, selectedAddons 
 *II. SPESIFIKASI PAKET DASAR:*
 • Paket Layanan      : ${selectedPackage ? selectedPackage.name : "-"}
 • Arsitektur Sistem  : ${selectedPackage ? selectedPackage.systemType : "-"}
-• Estimasi Waktu     : ${selectedPackage ? `${selectedPackage.minDays} – ${selectedPackage.maxDays} Hari Kerja` : "-"}
+• Estimasi Waktu     : ${selectedPackage ? `${selectedPackage.minDays} – ${customCalculations?.maxDays ?? selectedPackage.maxDays} Hari Kerja` : "-"}
 • Garansi Sistem     : 7 Hari Kalender Pasca Serah Terima (Bebas Bug Kode)
 • Biaya Paket Dasar  : ${formatRupiah(packagePrice)}
 • Serah Terima Berkas:
@@ -133,9 +134,9 @@ ${formData.customFeatures ? `\n*FITUR KUSTOM (CATATAN KHUSUS KLIEN):*\n"${formDa
 *IV. KESIAPAN MATERI, KONTEN & DESAIN:*
 • Status Materi Konten: ${formData.designReadiness || "-"}
 ${formData.assetDriveUrl ? `• Tautan Berkas Cloud : ${formData.assetDriveUrl}` : "• Tautan Berkas Cloud : Belum dilampirkan"}
-• Referensi Gaya/Desain: ${formData.designReference || "Standar Profesional Aksara Tech"}
+• Referensi Gaya/Desain: ${[describeDesign(formData.designPreference),formData.designReference].filter(Boolean).join(" — ") || "Standar Profesional Aksara Tech"}
 
-*V. LAYANAN TAMBAHAN (ADD-ON) DIMINTA:*
+${formData.budget ? "Anggaran proyek " + formatRupiah(formData.budget) + "\n" : ""}*V. LAYANAN TAMBAHAN (ADD-ON) DIMINTA:*
 ${addonLines}
 ${formData.customModuleRequest ? `\n*PERMINTAAN MODUL KHUSUS (ANALISIS TEKNIS):*\n"${formData.customModuleRequest}"` : ""}
 
@@ -244,7 +245,7 @@ export function encodeOrderToUrlParam(order) {
   try {
     const jsonStr = JSON.stringify(order);
     return encodeURIComponent(btoa(unescape(encodeURIComponent(jsonStr))));
-  } catch (e) {
+  } catch {
     return '';
   }
 }
@@ -257,7 +258,7 @@ export function decodeOrderFromUrlParam(encodedStr) {
     if (!encodedStr) return null;
     const jsonStr = decodeURIComponent(escape(atob(decodeURIComponent(encodedStr))));
     return JSON.parse(jsonStr);
-  } catch (e) {
+  } catch {
     return null;
   }
 }
@@ -415,7 +416,7 @@ export function encodeOrdersToUrlParam(orders) {
       deliverablesPreview: o.deliverablesPreview || []
     }));
     return encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.stringify(compact)))));
-  } catch (e) {
+  } catch {
     return '';
   }
 }
@@ -427,7 +428,7 @@ export function decodeOrdersFromUrlParam(param) {
     const jsonStr = decodeURIComponent(escape(atob(decodeURIComponent(param))));
     const parsed = JSON.parse(jsonStr);
     return Array.isArray(parsed) ? parsed : null;
-  } catch (e) {
+  } catch {
     return null;
   }
 }

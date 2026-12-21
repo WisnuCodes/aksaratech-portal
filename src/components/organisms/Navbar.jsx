@@ -1,65 +1,97 @@
+import { Building } from '../atoms/StudioIcons';
+import Brand from '../molecules/Brand';
 import { useEffect, useRef, useState } from "react";
-import { Link, NavLink, useLocation } from "react-router-dom";
-import { ArrowUpRight, ChevronRight, CircleHelp, FileText, Layers, Menu, Route, Server, X } from "lucide-react";
-import WhatsAppIcon from "@mui/icons-material/WhatsApp";
+import { NavLink, useLocation } from "react-router-dom";
+import { Home, Packages, Workflow, Questions, Hosting, Terms, NavMark } from "../molecules/NavIcons";
+import WhatsAppIcon from "../atoms/WhatsAppIcon";
 import { BUSINESS_INFO } from "../../data/catalogData";
 import "./navbar.css";
 
-const links = [
-  ["/paket", "Paket layanan", "Harga, fitur, dan simulasi biaya", Layers],
-  ["/alur-sop", "Alur SOP", "Tahapan proyek dan revisi", Route],
-  ["/eksklusi-server", "Eksklusi server", "Batasan hosting dan domain", Server],
-  ["/faq", "FAQ", "Pertanyaan umum", CircleHelp],
-  ["/ketentuan", "Ketentuan", "Syarat layanan dan privasi", FileText]
+const primary = [
+  ["/", "Beranda", Home],
+  ["/paket", "Paket layanan", Packages],
+  ["/alur-sop", "Alur kerja", Workflow],
+  ["/tentang", "Tentang kami", Building],
 ];
-
+const help = [
+  ["/faq", "Pertanyaan umum", Questions, "Biaya, waktu pengerjaan, dan revisi"],
+  ["/eksklusi-server", "Hosting dan server", Hosting, "Batas layanan dan biaya hosting"],
+  ["/ketentuan", "Ketentuan layanan", Terms, "Hak cipta, garansi, dan privasi data"]
+];
 const contactUrl = "https://wa.me/" + BUSINESS_INFO.waNumber + "?text=" +
   encodeURIComponent("Halo Aksara Tech, saya ingin berkonsultasi mengenai proyek website.");
 
-function Brand({ onNavigate }) {
-  return (
-    <Link to="/" className="site-brand" aria-label="Beranda Aksara Tech" onClick={onNavigate}>
-      <img src="/brand-icon.png" alt="" width="50" height="29"/>
-      <span>AKSARA <b>TECH</b></span>
-    </Link>
-  );
-}
-
-function ContactLink({ onNavigate }) {
+function ContactLink({ onNavigate, label = "Konsultasi" }) {
   return (
     <a href={contactUrl} className="site-contact" target="_blank" rel="noopener noreferrer"
       aria-label="Konsultasi WhatsApp" onClick={onNavigate}>
-      <WhatsAppIcon fontSize="small"/><span>Konsultasi</span>
+      <WhatsAppIcon/><span>{label}</span>
     </a>
   );
 }
 
 function ProjectLink({ onNavigate }) {
   return (
-    <NavLink to="/pesan" className="site-project" onClick={onNavigate}>
-      Mulai proyek <ArrowUpRight size={17} aria-hidden="true"/>
+    <NavLink to="/pesan" className="site-project" aria-label="Mulai proyek" onClick={onNavigate}>
+      Mulai proyek
+      <NavMark name="project" size={17}/>
     </NavLink>
   );
 }
 
 export default function Navbar() {
   const menu = useRef(null);
+  const support = useRef(null);
+  const closeHelpTimer = useRef(null);
   const closeButton = useRef(null);
   const [open, setOpen] = useState(false);
   const location = useLocation();
 
   useEffect(() => {
     menu.current.close();
+    support.current.open = false;
   }, [location.key]);
 
   useEffect(() => {
     const desktop = window.matchMedia("(min-width: 1024px)");
-    const closeOnDesktop = () => {
-      if (desktop.matches) menu.current.close();
+    const reset = () => {
+      menu.current.close();
+      support.current.open = false;
     };
-    desktop.addEventListener("change", closeOnDesktop);
-    return () => desktop.removeEventListener("change", closeOnDesktop);
+    const dismiss = event => {
+      if (!support.current.contains(event.target)) support.current.open = false;
+    };
+    const escape = event => {
+      const panel = support.current;
+      if (event.key !== "Escape" || !panel.open) return;
+      if (panel.contains(document.activeElement)) panel.querySelector("summary").focus();
+      panel.open = false;
+    };
+    document.addEventListener("keydown", escape);
+    desktop.addEventListener("change", reset);
+    document.addEventListener("pointerdown", dismiss);
+    document.addEventListener("focusin", dismiss);
+    return () => {
+      clearTimeout(closeHelpTimer.current);
+      document.removeEventListener("keydown", escape);
+      desktop.removeEventListener("change", reset);
+      document.removeEventListener("pointerdown", dismiss);
+      document.removeEventListener("focusin", dismiss);
+    };
   }, []);
+
+  function showHelp(event) {
+    clearTimeout(closeHelpTimer.current);
+    if (event.pointerType === "mouse") event.currentTarget.open = true;
+  }
+
+  function hideHelp(event) {
+    if (event.pointerType !== "mouse") return;
+    const panel = event.currentTarget;
+    closeHelpTimer.current = setTimeout(() => {
+      if (!panel.querySelector("a:focus-visible")) panel.open = false;
+    }, 180);
+  }
 
   function navigate(event) {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
@@ -78,43 +110,57 @@ export default function Navbar() {
 
   return (
     <header className="site-header">
-      <div className="site-bar">
+      <div className="container site-bar">
         <Brand onNavigate={navigate}/>
         <nav className="site-links" aria-label="Navigasi utama">
-          {links.map(([path, label]) => (
-            <NavLink key={path} to={path} onClick={navigate}>{label}</NavLink>
+          {primary.map(([path, label]) => (
+            <NavLink end key={path} to={path} onClick={navigate}>{label}</NavLink>
           ))}
+          <details ref={support} onPointerEnter={showHelp} onPointerLeave={hideHelp}>
+            <summary>Bantuan <NavMark name="down"/></summary>
+            <div className="site-help">
+              <div className="site-help-list">
+                {help.map(([path, label, Icon, description]) => (
+                  <NavLink key={path} to={path} onClick={navigate}>
+                    <span className="site-help-icon"><Icon/></span>
+                    <span>{label}<small>{description}</small></span>
+                    <NavMark name="next"/>
+                  </NavLink>
+                ))}
+              </div>
+            </div>
+          </details>
         </nav>
         <div className="site-actions">
           <ContactLink/>
           <ProjectLink onNavigate={navigate}/>
-          <button className="site-toggle" type="button" aria-haspopup="dialog" aria-expanded={open}
+          <button className="site-toggle" type="button" aria-label="Buka menu" aria-haspopup="dialog" aria-expanded={open}
             aria-controls="site-menu" onClick={openMenu}>
-            <Menu size={20}/>Menu
+            <NavMark name="menu" size={23}/>
           </button>
         </div>
       </div>
       <dialog ref={menu} id="site-menu" aria-label="Menu navigasi" onClose={() => setOpen(false)}
         onClick={event => { if (event.target === event.currentTarget) menu.current.close(); }}>
         <div className="site-sheet">
-          <div className="site-sheet-top">
+          <div className="container site-sheet-top">
             <Brand onNavigate={navigate}/>
-            <button ref={closeButton} className="site-toggle" type="button" onClick={() => menu.current.close()}>
-              <X size={20}/>Tutup
+            <button ref={closeButton} className="site-toggle" type="button" aria-label="Tutup menu" onClick={() => menu.current.close()}>
+              <NavMark name="close" size={23}/>
             </button>
           </div>
-          <nav aria-label="Navigasi utama">
-            {links.map(([path, label, description, Icon]) => (
-              <NavLink key={path} to={path} onClick={navigate}>
-                <Icon size={21} aria-hidden="true"/>
-                <span>{label}<small>{description}</small></span>
-                <ChevronRight size={18} aria-hidden="true"/>
+          <nav className="container" aria-label="Navigasi utama">
+            {[...primary, ...help].map(([path, label, Icon]) => (
+              <NavLink end key={path} to={path} onClick={navigate}>
+                <Icon size={24}/>
+                <span>{label}</span>
+                <NavMark name="next"/>
               </NavLink>
             ))}
           </nav>
-          <div className="site-sheet-actions">
+          <div className="container site-sheet-actions">
             <ProjectLink onNavigate={navigate}/>
-            <ContactLink onNavigate={() => menu.current.close()}/>
+            <ContactLink label="Konsultasi WhatsApp" onNavigate={() => menu.current.close()}/>
             <small>{BUSINESS_INFO.phoneDisplay} · 08.00–22.00 WIB</small>
           </div>
         </div>

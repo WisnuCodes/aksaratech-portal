@@ -26,24 +26,57 @@
 }
 .home-page :is(button,a):focus-visible {outline: 3px solid #df9100; outline-offset: 4px}
 .home-page :is(button,a):active {opacity: .8}
-.studio-intro {background: linear-gradient(108deg,#fcfdff 32%,#e8f1ff)}
+.studio-intro {
+  background: linear-gradient(110deg,#fcfdff 28%,#edf4ff);
+  --hero-space: clamp(36px,6.6svh,72px);
+}
 .studio-grid {
   display: grid;
-  grid-template-columns: 1.1fr 1fr;
-  gap: 3%;
+  grid-template-columns: minmax(0,1.14fr) minmax(0,1fr);
+  column-gap: 4%;
   align-items: center;
-  padding-block: clamp(48px,5vw,80px);
+  padding-block: var(--hero-space);
 }
-.system-art {width: 100%; display: block}
+@media (min-width: 1024px) {
+  .studio-intro {
+    /* Reserve the header and its bottom border above the first screen. */
+    min-height: min(820px, calc(100svh - var(--desktop-nav-height) - 1px));
+    display: grid;
+    grid-template-rows: 1fr auto;
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.system-art {
+  display: block;
+  width: 100%;
+  max-width: 510px;
+  max-height: clamp(320px,54svh,420px);
+  justify-self: center;
+}
+.art-guides {
+  opacity: .75;
+  mask-image: radial-gradient(ellipse closest-side,#111 60%,transparent 110%);
+}
 .studio-intro h1 {
   color: var(--ink);
-  font-size: clamp(3rem,5.45vw,4.65rem);
+  font-size: clamp(2.55rem,4.95vw,4.1rem);
   font-weight: 700;
-  line-height: 1.03;
-  letter-spacing: -.058em;
+  line-height: 1.09;
+  letter-spacing: -.046em;
 }
-.studio-intro em {color: var(--prussian-blue); font-style: normal}
-.studio-intro p {margin: 24px 0 32px; max-width: 50ch}
+.studio-intro h1 span {display: block; color: var(--prussian-blue)}
+.studio-intro p {
+  margin: 20px 0 28px;
+  max-width: 49ch;
+  font-size: clamp(1rem,1.28vw,1.125rem);
+  line-height: 1.62;
+  text-wrap: balance;
+}
+.studio-intro .studio-actions a {font-size: .94rem; gap: 8px; line-height: 1.35; min-height: 48px}
+.studio-intro .studio-actions a:last-child {border-color: #cdd9ec}
+.studio-intro .studio-actions a:last-child svg {color: #098450}
+.studio-intro .studio-actions a:first-child:hover {background: #103eaf}
+.studio-intro .studio-actions a:last-child:hover {background: #ecfaf4; border-color: #85c9ac}
 .studio-actions {display: flex; gap: 12px; flex-wrap: wrap}
 .studio-actions a {
   display: inline-flex;
@@ -64,21 +97,39 @@
 .studio-actions a:hover {transform: translateY(-2px); border-color: var(--prussian-blue)}
 .studio-terms {
   display: grid;
-  grid-template-columns: repeat(4,1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   list-style: none;
-  padding-block: 26px;
+  padding-block: 24px;
   border-top: 1px solid #cfddf0;
 }
 .studio-terms li {
   display: flex;
-  justify-content: center;
   align-items: center;
+  justify-content: center;
   gap: 10px;
-  font-weight: 550;
-  font-size: clamp(.85rem,1.15vw,1rem);
+  padding-inline: 8px;
+  font-size: clamp(.875rem, 1.16vw, 1rem);
+  line-height: 1.45;
+  font-weight: 500;
+  color: #405371;
 }
-.studio-terms li + li {border-left: 1px solid #cfddf0}
+.studio-terms strong {color: var(--ink); font-weight: 650; white-space: nowrap}
 .studio-terms svg {color: var(--prussian-blue); flex: none}
+.studio-terms li + li {border-left: 1px solid #cfddf0}
+@media (max-width: 980px) {
+  .studio-terms {grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 20px}
+  .studio-terms li {justify-content: flex-start; padding-inline: 0; gap: 9px}
+  .studio-terms li:nth-child(odd) {border: none}
+  .studio-terms li:nth-child(even) {padding-left: clamp(12px, 4vw, 38px)}
+}
+@media (max-width: 540px) {
+  .studio-terms {padding-block: 20px; row-gap: 16px}
+  .studio-terms strong {display: block; font-size: .92rem}
+  .studio-terms svg {width: 18px; height: 18px}
+}
+@media (min-width: 641px) and (max-width: 1024px) {
+  .studio-intro .container {padding-inline: clamp(20px,3.5vw,48px)}
+}
 .studio-close {background: #102650; padding-block: var(--space); text-align: center}
 .studio-close h2 {color: #f7faff}
 .studio-close p {color: #ceddf6; margin: 20px auto 32px}
@@ -86,21 +137,20 @@
 .studio-close a:first-child {background: var(--accent-canary); color: var(--ink)}
 @media(max-width: 980px) {
   .studio-actions a {padding-inline: 14px; font-size: .9rem}
-  .studio-grid {grid-template-columns: 1.25fr 1fr}
+  .studio-grid {grid-template-columns: minmax(0,1.25fr) minmax(0,1fr)}
+  .studio-intro .studio-actions a {font-size: .9rem}
 }
 @media(max-width: 800px) {
   .studio-grid {grid-template-columns: 1fr; gap: 28px; padding-block: 44px 24px}
-  .studio-intro h1 {font-size: clamp(2.45rem,8.5vw,3.75rem); max-width: 16ch}
-  .system-art {width: min(92%,400px); margin: auto}
-  .studio-terms {grid-template-columns: repeat(2,1fr); gap: 16px 10px}
-  .studio-terms li {justify-content: flex-start; gap: 6px}
-  .studio-terms li + li {border: 0}
+  .studio-intro h1 {font-size: clamp(1.85rem,9.6vw,3.5rem)}
+  .studio-intro p {max-width: 55ch}
+  .system-art {width: min(82%,360px); max-height: 32svh; margin: auto}
   .home-page button {min-height: 44px; min-width: 44px}
 }
 @media(max-width: 480px) {
   .studio-actions a {width: 100%}
   .studio-intro p {margin: 18px 0 24px}
-  .studio-terms li {font-size: .8rem; align-items: flex-start}
+  .studio-grid {padding-block: 34px 18px; gap: 20px}
 }
 @media(prefers-reduced-motion: reduce) {
   .home-page *, .home-page *::before, .home-page *::after {animation: none !important; transition: none !important}
@@ -272,18 +322,4 @@
   .process-line li:not(:last-child)::before {display: block; left: 22px; top: 52px; bottom: 8px; height: auto; width: 1px}
   .process-line h3 {margin: 0}
   .studio-filter {display: grid; grid-template-columns: 1fr 1fr}
-}
-
-.studio-footer {background: #f2f6fc; color: #465977; font-size: .94rem}
-.studio-footer .container {max-width: 1296px}
-.studio-footer-grid {display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 36px; padding-block: 56px}
-.studio-footer img {display: block; max-width: 200px; height: auto}
-.studio-footer h3 {font-size: 1rem; color: #102650; margin-bottom: 10px}
-.studio-footer a {display: flex; align-items: center; width: fit-content; min-height: 44px; gap: 10px; color: inherit}
-.studio-footer a:hover {color: #1655e6}
-.studio-footer p {margin-top: 18px}
-.studio-footer-base {border-top: 1px solid #ccd8eb; display: flex; align-items: center; justify-content: space-between; padding-block: 20px; flex-wrap: wrap; gap: 12px}
-@media(max-width: 680px) {
-  .studio-footer-grid {grid-template-columns: repeat(2,1fr); gap: 24px 16px; padding-block: 36px}
-  .studio-footer-grid > div {grid-column: 1/-1}
 }

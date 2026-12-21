@@ -6,7 +6,7 @@ import {
   Trash2, 
   X, 
   Loader2 
-} from 'lucide-react';
+} from '../atoms/StudioIcons';
 
 /**
  * ExecutiveConfirmModal

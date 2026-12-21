@@ -1,0 +1,113 @@
+.portfolio {scroll-margin-top:80px}
+.portfolio-jump {display:inline-flex; gap:6px; align-items:center; color:var(--prussian-blue); min-height:44px; margin-top:8px; font-weight:600; font-size:.94rem}
+.portfolio-jump:hover {text-decoration:underline}
+.design-studio {container-type:inline-size; display:grid; grid-template-columns:minmax(308px,1fr) minmax(0,2.25fr); gap:clamp(20px,4vw,56px); margin-top:28px; align-items:center}
+.design-studio button {cursor:pointer; display:inline-flex; align-items:center; justify-content:center; background:none; border:0; font:600 .9rem var(--font-body); color:inherit; min-height:44px; padding:0; gap:6px}
+.design-projects {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); margin-bottom:16px; gap:4px}
+.design-projects button {width:100%; min-width:0; text-align:left; justify-content:space-between; border-bottom:1px solid #d5e1f4; padding:12px; border-radius:0; font-size:1.02rem}
+.design-projects small {display:block; font:400 .85rem var(--font-body); margin-top:4px; color:#485c79}
+.design-studio button:is(:hover,[aria-pressed=true]) {color:var(--prussian-blue)}
+.design-projects button[aria-pressed=true] {background:#eef4ff; border-radius:10px; border-color:transparent}
+.design-row,.device-picker,.design-apply {display:flex; gap:6px; align-items:center; flex-wrap:wrap; font-size:.91rem}
+.design-row b {font-weight:600; min-width:60px}
+.design-row button {font-size:.86rem; padding-inline:6px; color:#465977}
+.design-row:not(.swatches) [aria-pressed=true] {text-decoration:underline 2px; text-underline-offset:6px}
+.swatches {gap:3px}
+.design-studio .swatches button {width:36px; padding:0; background:radial-gradient(circle,var(--swatch) 13px,transparent 14px)}
+.swatches button svg {color:white}
+.swatches input {width:34px; height:36px; cursor:pointer; background:none; border:1px solid #b3c7ed; border-radius:6px; padding:3px}
+.design-stage {border-radius:18px; background:radial-gradient(#bfd4f9 1px,transparent 1.2px) 0 0/15px 15px,#eaf2ff; padding:12px 4% 5%; min-width:0}
+.device-picker {margin-bottom:12px; color:#374e73; font-weight:600}
+.device-picker span {margin-right:auto}
+.device-picker button {width:44px; border:1px solid #cbdaf5; background:#fcfdff; border-radius:9px}
+.device-picker button[aria-pressed=true] {border-color:currentColor}
+.concept-canvas {container-type:inline-size; color:#171c22; background:#fffdf7; box-shadow:0 10px 24px #1b3e791c; border-radius:9px; overflow:hidden; margin:auto}
+.concept-canvas[data-theme=Gelap] {background:#14191e; color:#fffdf7}
+.concept-canvas[data-device=Ponsel] {max-width:264px; border:5px solid #1a2945; border-radius:22px}
+.concept-bar {display:flex; align-items:center; gap:2%; padding:4% 6%; font-size:clamp(.86rem,2.7cqw,1.4rem); letter-spacing:-.035em}
+.concept-bar strong {margin-right:auto}
+.concept-bar i {width:8%; height:4px; border-radius:4px; background:currentColor; opacity:.32}
+.concept-content {display:grid; grid-template-columns:1fr 1.1fr; align-items:center; padding:2% 6% 7%; gap:4%}
+.concept-art {width:100%; color:var(--accent); border-radius:5%}
+.concept-content strong {display:block; font-size:7cqw; line-height:1.02; letter-spacing:-.05em}
+[data-style=Editorial] .concept-content strong {font-family:Georgia,serif; font-style:italic; font-weight:500}
+[data-style=Editorial] .concept-art {border-radius:50% 50% 0 0}
+[data-style=Tegas] .concept-content strong {font-weight:900; text-transform:uppercase; font-size:6.3cqw}
+[data-style=Tegas] .concept-art {border-radius:0}
+.design-studio .concept-content button {background:var(--accent); color:var(--contrast); margin-top:10%; font-size:clamp(.76rem,2cqw,1rem); border-radius:30px; padding:0 8%}
+[data-style=Tegas] .concept-content button {border-radius:0}
+.concept-content ol {padding:0; list-style:none}
+.concept-content li {font-size:clamp(.86rem,3cqw,1.5rem); color:inherit; border-bottom:1px solid currentColor; padding:3% 0; line-height:1.2}
+.design-apply {justify-content:space-between; margin-top:22px; gap:14px}
+.design-apply b {margin-left:6px}
+.design-apply button {background:var(--prussian-blue); color:#fcfdff; border-radius:10px; padding:0 18px}
+.design-apply button:hover {background:#1044b7}
+.brief-design .design-studio {margin-top:12px; grid-template-columns:1fr; gap:14px}
+.brief-design .design-projects {display:grid; gap:4px}
+.brief-design .design-projects button {padding:8px; font-size:.9rem}
+.brief-design .design-projects svg {display:none}
+.brief-design .design-stage {padding:8px 4% 4%}
+.brief-design .concept-canvas {max-width:460px}
+.brief-design [data-device=Ponsel] {max-width:240px}
+.brief-design > button,.brief-design > div:not(.design-studio) button {color:var(--prussian-blue)}
+@container (max-width:400px) {
+  .concept-content {grid-template-columns:1fr; gap:14px; padding:5% 8% 8%}
+  .concept-content strong {font-size:10cqw}
+  .concept-content button {margin-top:12px}
+  .concept-art {max-height:46cqw; width:100%; object-fit:contain; border-radius:0}
+  .concept-bar {padding:6% 8%}
+}
+@media(max-width:840px) {
+  .design-studio {grid-template-columns:minmax(0,1fr); gap:16px}
+  .design-projects {display:grid; gap:4px}
+  .design-projects button {font-size:.88rem; padding:8px}
+  .design-projects svg {display:none}
+  .design-projects small {font-size:.76rem}
+  .design-row {gap:2px}
+  .design-row:not(.swatches) button {font-size:.81rem; padding-inline:4px}
+  .design-row b {min-width:46px}
+  .design-apply button {width:100%}
+}
+
+.design-controls .design-projects button {font-size:.92rem; padding:10px; gap:4px}
+.design-projects button svg {flex:none}
+.design-apply > span {margin-right:auto}
+.design-apply > a {font-size:.92rem; margin-right:12px}
+.design-stage .concept-canvas[data-device=Tablet] {max-width:78%; border-radius:17px; border:5px solid #1a2945}
+.concept-canvas[data-font=Serif] .concept-content strong {font-family:Georgia,serif}
+.concept-canvas[data-font=Sans] .concept-content strong {font-family:var(--font-body); font-style:normal}
+.concept-canvas[data-shape=Bulat] button {border-radius:40px}
+.concept-canvas[data-shape=Kotak] button {border-radius:3px}
+.design-studio .concept-full {
+  margin:auto;
+  width:100vw;
+  max-width:100vw;
+  height:100dvh;
+  max-height:100dvh;
+  border:0;
+  padding:0;
+  background:#eaf2ff;
+  color:var(--ink);
+  overscroll-behavior:contain;
+}
+body:has(.concept-full[open]) {overflow:hidden}
+.concept-full .design-stage {min-height:100%; padding:16px 4vw 36px; border-radius:0}
+.concept-full .device-picker {position:sticky; top:0; z-index:2; padding:6px; background:#eaf2ff}
+.design-studio .concept-full .concept-canvas {max-width:min(1120px,128vh)}
+.design-studio .concept-full [data-device=Tablet] {max-width:min(730px,80%)}
+.design-studio .concept-full [data-device=Ponsel] {max-width:350px}
+@media(max-width:480px) {
+  .device-picker {gap:3px}
+  .device-picker span {font-size:.8rem}
+  .device-picker button {width:38px; min-height:40px}
+  .design-controls .design-projects button {font-size:.85rem}
+}
+@media(max-width:380px) {.device-picker span {width:100%}}
+
+.design-studio .concept-content li button {
+  color:inherit; font:inherit; font-weight:600; background:none; padding:0;
+  margin:0; width:100%; justify-content:space-between; text-align:left;
+}
+.concept-content li [aria-expanded=true] svg {rotate:180deg}
+.concept-content .concept-desc {font-size:clamp(.84rem,2cqw,1.02rem); line-height:1.45; padding-bottom:8px}
+.concept-content ol li {padding:0}

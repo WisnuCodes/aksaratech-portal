@@ -1,5 +1,5 @@
 ﻿import { Link } from "react-router-dom";
-import { ArrowUpRight, ChevronDown } from "lucide-react";
+import { ArrowUpRight, ChevronDown } from "../atoms/StudioIcons";
 import { FAQS } from "../../data/catalogData";
 
 export default function FAQSection() {

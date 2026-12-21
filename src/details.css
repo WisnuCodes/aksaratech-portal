@@ -1,0 +1,188 @@
+/* Shared feedback for the public pages. */
+.studio-notices {
+  position:fixed;
+  inset:calc(env(safe-area-inset-top) + 86px) 16px auto;
+  z-index:12000;
+  pointer-events:none;
+}
+.studio-toast {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  width:fit-content;
+  max-width:min(100%,430px);
+  margin-inline:auto;
+  background:#112956;
+  color:#f7fbff;
+  border:1px solid #365688;
+  padding:4px 6px 4px 18px;
+  border-radius:14px;
+  box-shadow:0 8px 24px #10265024;
+  font-size:.93rem;
+  line-height:1.45;
+  pointer-events:auto;
+}
+.studio-toast > svg {flex:none; color:#93f2ce}
+.studio-toast[data-error=true] > svg {color:#ffce32}
+.studio-toast button,.tech-hint button {
+  display:inline-grid;
+  place-items:center;
+  background:none;
+  color:inherit;
+  border:0;
+  width:44px;
+  height:44px;
+  flex:none;
+  cursor:pointer;
+  border-radius:10px;
+}
+.studio-toast button:hover {background:#ffffff18}
+.catalog-addon h3 {position:relative}
+.tech-hint button {
+  width:36px;
+  height:36px;
+  margin-block:-7px;
+  vertical-align:middle;
+  color:#1655e6;
+}
+.tech-hint button:hover,.tech-hint button:focus-visible {background:#e7efff}
+.tech-hint [role=tooltip] {
+  position:absolute;
+  z-index:3;
+  top:calc(100% + 6px);
+  left:0;
+  width:min(345px,100%);
+  padding:14px 16px;
+  background:#112956;
+  color:#f5f9ff;
+  box-shadow:0 6px 20px #0e234129;
+  border-radius:10px;
+  font:450 .91rem/1.55 var(--font-body);
+  letter-spacing:normal;
+}
+.help-results .help-empty {
+  text-align:center;
+  padding:clamp(24px,5vw,54px) 14px;
+  border-bottom:1px solid #d5e1f4;
+}
+.help-empty img {display:block; margin:0 auto 16px}
+.help-results .help-empty button {
+  color:#164ecf;
+  background:#eaf1ff;
+  padding:12px 18px;
+  border-radius:10px;
+  font-weight:600;
+}
+.receipt-heading {display:flex; align-items:center; justify-content:space-between; margin-bottom:8px}
+.receipt-heading button,.order-brief-page .brief-print {color:#1655e6}
+.estimate-details .receipt-heading h3 {margin:0}
+.receipt-heading button {margin-block:-8px}
+.order-brief-page .brief-print {justify-self:start}
+.paper-title {display:none}
+
+/* Native focus, keyboard and touch behaviour, including the platform picker on mobile. */
+.app-layout .studio-main select {
+  appearance:none;
+  padding-inline:14px 38px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 18 18'%3E%3Cpath d='m4 7 5 5 5-5' stroke='%23477add' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-position:right 12px center;
+  background-repeat:no-repeat;
+  text-overflow:ellipsis;
+  cursor:pointer;
+  min-height:46px;
+  max-width:100%;
+}
+.studio-main select:is(:hover,:focus-visible) {border-color:#6996ed}
+.studio-main select:focus-visible {outline:3px solid #8ab2ff; outline-offset:2px}
+@supports (appearance:base-select) {
+  @media (pointer:fine) {
+    .app-layout .studio-main select,.studio-main select::picker(select) {appearance:base-select}
+    .app-layout .studio-main select {align-items:center; text-align:left}
+    .studio-main select::picker-icon {display:none}
+    .studio-main select:open {border-color:#1655e6}
+    .studio-main select::picker(select) {
+      margin-block:6px;
+      padding:6px;
+      border:1px solid #ccdaf3;
+      background:#fcfdff;
+      color:#142950;
+      border-radius:14px;
+      max-height: min(50vh,360px);
+      box-shadow:0 14px 34px #1837631f;
+    }
+    .studio-main select option {padding:11px 12px; border-radius:9px; font:500 .93rem/1.4 var(--font-body)}
+    .studio-main option:is(:hover,:focus-visible) {background:#f0f5fc}
+    .studio-main option:checked {background:#e5efff; color:#144dcc}
+    .studio-main option::checkmark {order:1; margin-left:auto}
+  }
+}
+
+@keyframes studio-enter {from {opacity:0; translate:0 9px}}
+@keyframes studio-lift {50% {translate:0 -5px}}
+@keyframes studio-pulse {50% {opacity:.36}}
+@media screen and (prefers-reduced-motion:no-preference) {
+  .studio-main > :first-child,.studio-toast,.tech-hint [role=tooltip],.help-empty img,.brief-review {
+    animation:studio-enter .26s cubic-bezier(.22,.8,.24,1);
+  }
+  .system-cursor {animation:studio-lift 3.3s ease-in-out 2}
+  .system-light {animation:studio-pulse 1.4s ease-in-out 3}
+  .system-layer {transition:translate .32s ease-out}
+  .studio-main :where(a,button:not(:disabled)),.site-project {transition:translate .15s ease,background-color .17s,color .17s,border-color .17s}
+  .studio-main :where(button:not(:disabled),a):active,.site-project:active {translate:0 1px}
+  .budget-line button i::before {transition:transform .18s ease-out}
+  .budget-track i {transition:width .2s ease-out}
+  @media (hover:hover) {
+    .system-art:hover .system-layer:nth-of-type(4) {translate:0 -8px}
+    .system-art:hover .system-layer:nth-of-type(3) {translate:0 -4px}
+    :is(.studio-actions a,.site-project,.estimate-order,.brief-primary,.design-apply button):hover:not(:active) {translate:0 -2px}
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  html,body,.app-layout * {scroll-behavior:auto !important}
+  .app-layout *, .app-layout *::before, .app-layout *::after {
+    animation:none !important;
+    transition:none !important;
+  }
+}
+
+@media print {
+  @page {margin:16mm}
+  .studio-notices,.back-to-top-control,.scroll-progress-line,.tech-hint {display:none !important}
+  .app-layout:has(.paper-title),.studio-main:has(.paper-title),
+  .packages-page .estimate-layout,.order-brief-card:has(.brief-review),
+  .order-brief-card:has(.brief-review) .brief-fields {display:block !important; min-height:0 !important}
+  .packages-page > :not(#kalkulator),#kalkulator :is(.estimate-heading,.estimate-options,.estimate-benefits,.estimate-art,button,.budget-track),
+  .order-brief-page:has(.brief-review) :is(aside,nav,button,.brief-consent,form > p,form > h2,.brief-fields > p) {display:none !important}
+  .studio-main:has(.paper-title) :is(.packages-page,.order-brief-page,.container,#kalkulator,.estimate-summary,.estimate-total,.estimate-details,.order-brief-card form) {
+    background:white !important;
+    position:static;
+    padding:0;
+    margin:0;
+    border:none;
+    box-shadow:none;
+    max-width:none;
+    color:#102650;
+  }
+  .studio-main .paper-title {display:block; padding-block:12pt; border-block:2pt solid #1655e6; font-size:18pt; font-weight:700; margin-bottom:16pt}
+  #kalkulator .estimate-total * {color:#102650}
+  #kalkulator .estimate-payments {padding-bottom:16pt; margin-bottom:14pt; border-block:1pt solid #bbcae4}
+  .brief-review > div,.estimate-item,.estimate-payments {break-inside:avoid}
+  .order-brief-card .brief-review > div {grid-template-columns:1fr 2fr; padding-block:7pt}
+}
+
+@media screen and (prefers-reduced-motion:no-preference) {
+  .concept-content,.catalog-details,.help-answer,.benefit-detail h3,.flow-detail,.brief-fields,.catalog-table tbody {
+    animation:studio-enter .25s ease-out;
+  }
+  .flow-art,.terms-hero img,.brief-heading img,.error-art,.about-code {animation:studio-lift 3s ease-in-out 1}
+  .flow-art circle,.catalog-art circle {animation:studio-pulse 1.8s ease-in-out 1}
+  .catalog-art,.estimate-art,.concept-art,.studio-footer a svg,.brief-choice .choice-mark,.catalog-addon a svg,.estimate-packages label > svg {
+    transition:translate .24s ease-out,scale .24s ease-out,rotate .24s ease-out;
+  }
+  .brief-choice[aria-pressed=true] .choice-mark {scale:1.08}
+  @media(hover:hover) {
+    .catalog-results article:hover .catalog-art,.estimate-summary:hover .estimate-art {translate:0 -4px}
+    .design-stage:hover .concept-art,.estimate-packages label:hover > svg {scale:1.025}
+    .studio-footer a:hover svg,.catalog-addon a:hover svg {translate:2px -2px}
+  }
+}

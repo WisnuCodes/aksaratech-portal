@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowUpRight, ChevronRight } from "lucide-react";
+import { ArrowUpRight, ChevronRight } from "../components/atoms/StudioIcons";
 import "./workflow.css";
 
 export default function ServiceGuide({ breadcrumb, title, intro, artwork, headerControl, closing, children }) {

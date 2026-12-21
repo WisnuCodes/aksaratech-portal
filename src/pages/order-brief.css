@@ -35,7 +35,12 @@
 .order-brief-page nav[aria-label="Lokasi halaman"] {justify-content: start}
 .order-brief-page nav a {line-height: 44px}
 .order-brief-page nav a:hover {text-decoration: underline}
-.brief-heading {margin: 12px 0 30px}
+.brief-heading {margin: 12px 0 30px; display:flex; align-items:center; justify-content:space-between; gap:24px}
+.brief-heading img {width: min(23%,232px); height:auto; flex:none}
+@media (max-width: 620px) {
+  .brief-heading {display:block}
+  .brief-heading img {display:none}
+}
 .brief-heading h1 {font-size: clamp(2.1rem,3.7vw,3.25rem); letter-spacing: -.05em}
 .brief-heading span {color: var(--prussian-blue)}
 .order-brief-page p {color: var(--muted); line-height: 1.6; text-wrap: pretty}

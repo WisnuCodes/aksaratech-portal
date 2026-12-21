@@ -11,6 +11,10 @@
   RewriteCond %{HTTPS} off
   RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
+  # Static metadata for public routes
+  RewriteRule ^(paket|tentang|alur-sop|eksklusi-server|faq|ketentuan|pesan|admin|404|500|503)/?$ /$1.html [L]
+  RewriteRule ^error(/.*)?$ /error.html [L]
+
   # 2. React Router SPA Fallback Routing
   # Direct physical files/directories are served; all other requests route to index.html
   RewriteRule ^index\.html$ - [L]

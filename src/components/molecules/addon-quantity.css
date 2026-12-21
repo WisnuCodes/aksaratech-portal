@@ -1,0 +1,21 @@
+﻿.addon-quantity {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: .9rem;
+  font-weight: 550;
+}
+.addon-quantity button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #bfcee4;
+  border-radius: 9px;
+  background: #fff;
+  color: #1655e6;
+}
+.addon-quantity button:disabled {opacity: .5; cursor: default}
+.addon-quantity span {min-width: 78px; text-align: center}
+.addon-quantity strong {margin-left: auto; color: #1655e6}

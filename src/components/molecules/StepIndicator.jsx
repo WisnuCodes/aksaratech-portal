@@ -1,4 +1,4 @@
-﻿import { Check } from "lucide-react";
+﻿import { Check } from "../atoms/StudioIcons";
 
 export default function StepIndicator({ steps, currentStep, onStepClick }) {
   return (

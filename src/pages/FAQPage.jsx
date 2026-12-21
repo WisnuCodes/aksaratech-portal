@@ -1,9 +1,10 @@
-import { useEffect, useRef, useState } from "react";
+import { notify } from "../utils/notify";
+import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   ArrowUpRight, Check, ChevronDown, Clock, Copy, CreditCard, Files,
   Layers, Lock, MessageCircle, RefreshCw, Search, Server, ShieldCheck, X
-} from "lucide-react";
+} from "../components/atoms/StudioIcons";
 import { FAQS, BUSINESS_INFO } from "../data/catalogData";
 import ServiceGuide from "./ServiceGuide";
 import "./faq.css";
@@ -31,15 +32,16 @@ function HelpArtwork() {
         <circle cx="7" cy="7" r="1.2" fill="#a4bff5"/>
       </pattern>
       <rect width="340" height="196" fill="url(#help-grid)"/>
-      <g transform="rotate(-7 135 90)">
-        <path id="help-bubble" d="M76 20h119q24 0 24 24v64q0 24-24 24h-80l-36 28v-28q-27 0-27-24V44q0-24 24-24Z" fill="currentColor" color="#1949b8" transform="translate(0 7)"/>
-        <use href="#help-bubble" transform="translate(0 -7)" style={{fill:"#1655e6"}}/>
+      <g transform="rotate(-7 135 90)" color="#1949b8">
+        <path id="help-bubble" d="M76 20h119q24 0 24 24v64q0 24-24 24h-80l-36 28v-28q-27 0-27-24V44q0-24 24-24Z" fill="currentColor" transform="translate(0 7)"/>
+        <use href="#help-bubble" transform="translate(0 -7)" color="#1655e6"/>
+        <path d="M64 58V44q0-12 12-12h24" stroke="#74a4ff" strokeWidth="4" strokeLinecap="round" fill="none"/>
         <path d="M114 61c0-27 44-27 44-2 0 16-22 15-22 30" fill="none" stroke="#fcfdff" strokeWidth="12" strokeLinecap="round"/>
         <circle cx="136" cy="110" r="7" fill="#ffce32"/>
       </g>
       <g transform="rotate(6 234 123)">
         <path d="M195 87h82q18 0 18 18v36q0 18-18 18v20l-27-20h-55q-18 0-18-18v-36q0-18 18-18Z" fill="#fcfdff" stroke="#9cbaf5" strokeWidth="2"/>
-        {[212,236,260].map(x => <circle key={x} cx={x} cy="123" r="7" fill="#2363ed"/>)}
+        {[212,236,260].map(x => <circle key={x} cx={x} cy="123" r="7" fill={x===260?"#ffbf21":"#2363ed"}/>)}
       </g>
       <path d="M266 25v26m-13-13h26M34 146v16m-8-8h16" stroke="#efb214" strokeWidth="5" strokeLinecap="round"/>
     </svg>
@@ -47,19 +49,14 @@ function HelpArtwork() {
 }
 
 function Answer({ faq }) {
-  const [feedback, setFeedback] = useState("");
-  const timer = useRef();
-  useEffect(() => () => clearTimeout(timer.current), []);
 
   async function copyAnswer() {
-    clearTimeout(timer.current);
     try {
       await navigator.clipboard.writeText([faq.q, faq.a, faq.takeaway || faq.highlight].join("\n\n"));
-      setFeedback("Tersalin");
+      notify("Jawaban disalin");
     } catch {
-      setFeedback("Pilih teks untuk menyalin");
+      notify("Pilih teks untuk menyalin", true);
     }
-    timer.current = setTimeout(() => setFeedback(""), 3000);
   }
 
   return (
@@ -67,7 +64,7 @@ function Answer({ faq }) {
       <p>{faq.a}</p>
       {faq.takeaway && <p className="help-note"><Check size={18}/>{faq.takeaway}</p>}
       <div className="help-tools">
-        <button onClick={copyAnswer} aria-live="polite"><Copy size={16}/>{feedback || "Salin jawaban"}</button>
+        <button onClick={copyAnswer} aria-live="polite"><Copy size={16}/>Salin jawaban</button>
         <a href={whatsapp(faq.q)} target="_blank" rel="noopener noreferrer">
           <MessageCircle size={17}/>Tanya via WhatsApp
         </a>
@@ -168,7 +165,8 @@ export default function FAQPage() {
               </article>
             );
           })}
-          {!results.length && <div className="help-empty">
+          {!results.length && <div className="help-empty" role="status">
+            <img width="158" height="109" src="/empty-search.svg" alt=""/>
             <h3>Belum ada hasil yang cocok</h3>
             <p>Coba kata kunci lain atau cari di semua topik.</p>
             <button onClick={() => {filter("all",""); input.current.focus();}}>Tampilkan semua pertanyaan</button>

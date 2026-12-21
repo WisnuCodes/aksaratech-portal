@@ -1,16 +1,66 @@
-# React + Vite
+![Aksara Tech — Pengembangan web dan dokumentasi teknis](docs/aksara-banner.svg)
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+# Aksara Tech Portal
 
-Currently, two official plugins are available:
+Portal layanan Aksara Tech membantu calon klien membandingkan paket, mencoba desain, dan menghitung biaya proyek sebelum menghubungi tim melalui WhatsApp.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+**[Buka website](https://aksaratech-portal.vercel.app/)** · [Paket dan harga](https://aksaratech-portal.vercel.app/paket) · [Alur kerja](https://aksaratech-portal.vercel.app/alur-sop) · [Tentang kami](https://aksaratech-portal.vercel.app/tentang)
 
-## React Compiler
+## Dari konsep hingga brief
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+| Tahap | Yang bisa dilakukan |
+| --- | --- |
+| Eksplorasi desain | Coba enam demo konsep dalam tampilan desktop, tablet, atau ponsel. Ubah warna, tema, tipografi, dan bentuk tombol. |
+| Perbandingan paket | Pilih dua atau tiga paket untuk membandingkan cakupan, biaya, durasi, dan dokumentasi. |
+| Simulasi anggaran | Atur anggaran dan layanan tambahan. Lihat estimasi waktu, uang muka, pelunasan, dan selisih biaya. |
+| Penyusunan brief | Lengkapi tujuh langkah, periksa ringkasan, lalu cetak atau buka draf pesan di WhatsApp. |
 
-## Expanding the Oxlint configuration
+Demo portofolio merupakan contoh desain. Estimasi biaya dan jadwal perlu dikonfirmasi bersama tim sebelum pengerjaan.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Menjalankan proyek
+
+Gunakan Node.js 22.12 atau lebih baru dan npm. Jalankan perintah berikut dari terminal.
+
+```sh
+git clone https://github.com/WisnuCodes/aksaratech-portal.git
+cd aksaratech-portal
+npm ci
+npm run dev
+```
+
+Buka [localhost:5173](http://localhost:5173) atau alamat yang ditampilkan Vite jika port tersebut sedang digunakan.
+
+| Perintah | Fungsi |
+| --- | --- |
+| `npm run dev` | Menjalankan server pengembangan dengan pembaruan otomatis. |
+| `npm run lint -- src` | Memeriksa kode aplikasi dengan Oxlint. |
+| `npm run build` | Membuat situs statis, metadata tiap halaman, dan sitemap di `dist/`. |
+| `npm run preview` | Meninjau hasil build secara lokal. |
+
+## Arsitektur
+
+Antarmuka menggunakan React 19, React Router 7, Vite 8, CSS, dan ilustrasi SVG lokal. Alur pemesanan publik berjalan di browser tanpa server aplikasi.
+
+Draf formulir disimpan di `localStorage` pada perangkat pengguna. Menghapus data situs juga menghapus draf. Tombol WhatsApp membuka pesan yang masih bisa ditinjau dan diedit sebelum dikirim.
+
+### Panduan pemeliharaan
+
+| Perubahan | Lokasi |
+| --- | --- |
+| Paket, harga, layanan tambahan, dan kontak | [catalogData.js](src/data/catalogData.js) |
+| Perhitungan biaya, durasi, dan jumlah tambahan | [projectEstimate.js](src/utils/projectEstimate.js) |
+| Konsep portofolio dan preferensi desain | [designs.js](src/data/designs.js) · [DesignStudio.jsx](src/components/organisms/DesignStudio.jsx) |
+| Validasi formulir dan draf WhatsApp | [useOrderForm.js](src/hooks/useOrderForm.js) · [documentEngine.js](src/utils/documentEngine.js) |
+| Rute dan halaman | [App.jsx](src/App.jsx) · [pages](src/pages) |
+| Judul halaman, metadata, dan sitemap | [seo.js](src/data/seo.js) · [seoPlugin.js](seoPlugin.js) |
+| Animasi banner README | [aksara-banner.svg](docs/aksara-banner.svg) |
+
+## Publikasi
+
+Jalankan `npm run build` lalu publikasikan isi `dist/`. Konfigurasi rute tersedia untuk [Vercel](vercel.json) dan [Apache](public/.htaccess).
+
+Jika domain berubah, perbarui alamat situs di [seo.js](src/data/seo.js), [index.html](index.html), [robots.txt](public/robots.txt), dan [documentEngine.js](src/utils/documentEngine.js). Setelah build, periksa tautan langsung ke halaman paket dan gambar pratinjau [Open Graph](public/aksara-share.png).
+
+---
+
+[Dukungan](https://aksaratech-portal.vercel.app/faq) · [Ketentuan layanan dan privasi](https://aksaratech-portal.vercel.app/ketentuan) · [Mulai proyek](https://aksaratech-portal.vercel.app/pesan)

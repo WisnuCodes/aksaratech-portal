@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { ADDONS } from '../../data/catalogData';
-import { Puzzle, FileText, Code2, Wrench, ChevronDown, ChevronUp } from 'lucide-react';
+import { Puzzle, FileText, Code2, Wrench, ChevronDown, ChevronUp } from '../atoms/StudioIcons';
 import SectionBadge from '../atoms/SectionBadge';
 
 const typeIcons = {

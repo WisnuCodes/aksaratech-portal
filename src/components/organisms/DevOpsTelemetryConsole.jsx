@@ -23,7 +23,7 @@ import {
   RefreshCw,
   Globe,
   ChevronDown
-} from 'lucide-react';
+} from '../atoms/StudioIcons';
 import { getOrderDevOps } from '../../utils/orderStorage';
 import { fetchLiveGitHubCommits, fetchLiveCIStatus, parseGitHubRepo } from '../../utils/githubService';
 

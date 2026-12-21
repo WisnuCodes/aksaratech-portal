@@ -5,5 +5,5 @@ Disallow: /404
 Disallow: /500
 Disallow: /503
 
-Sitemap: https://aksaratech.com/sitemap.xml
+Sitemap: https://aksaratech-portal.vercel.app/sitemap.xml
 

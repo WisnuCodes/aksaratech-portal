@@ -1,6 +1,7 @@
 import "./home.css";
 import { Link } from "react-router-dom";
 import HeroSection from "../components/organisms/HeroSection";
+import Portfolio from "../components/organisms/DesignStudio";
 import WhyChooseUsSection from "../components/organisms/WhyChooseUsSection";
 import PackageShowcase from "../components/organisms/PackageShowcase";
 import TestimonialsSection from "../components/organisms/TestimonialsSection";
@@ -8,7 +9,7 @@ import ServerExclusionBanner from "../components/organisms/ServerExclusionBanner
 import WorkflowSOP from "../components/organisms/WorkflowSOP";
 import TechStackSection from "../components/organisms/TechStackSection";
 import FAQSection from "../components/organisms/FAQSection";
-import { FileText, MessageCircle } from "lucide-react";
+import { FileText, MessageCircle } from "../components/atoms/StudioIcons";
 import { BUSINESS_INFO } from "../data/catalogData";
 
 export default function HomePage({ onSelectPackage }) {
@@ -17,6 +18,8 @@ export default function HomePage({ onSelectPackage }) {
       <HeroSection />
 
       <WhyChooseUsSection />
+
+      <Portfolio onSelectPackage={onSelectPackage} />
 
       <PackageShowcase onSelectPackage={onSelectPackage} />
 

@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowUpRight, Check, ChevronRight, ShieldCheck } from "lucide-react";
+import { ArrowUpRight, Check, ChevronRight, ShieldCheck } from "../components/atoms/StudioIcons";
 import ServiceGuide from "./ServiceGuide";
 
 const stages = [
@@ -89,6 +89,12 @@ function ProjectArtwork() {
             <path d="M36 16h45" stroke="#d0e1fe" strokeWidth="5" strokeLinecap="round"/>
           </g>
         ))}
+      </g>
+      <g transform="translate(277 75) rotate(35)">
+        <rect width="21" height="88" rx="6" fill="#ffca32"/>
+        <path d="M15 0q6 0 6 6v79h-6Z" fill="#efa719"/>
+        <path d="M0 10h21v7H0ZM0 85h21L10.5 106Z" fill="#123778"/>
+        <path d="M0 85h21l-6 12H6Z" fill="#ffe7ba"/>
       </g>
       <path d="M42 143v18m-9-9h18M288 38v18m-9-9h18" stroke="#215bf4" strokeWidth="3"/>
     </svg>

@@ -1,5 +1,5 @@
 ﻿import { Link } from "react-router-dom";
-import { ArrowUpRight, Server } from "lucide-react";
+import { ArrowUpRight, Server } from "../atoms/StudioIcons";
 import { SERVER_EXCLUSIONS } from "../../data/catalogData";
 
 export default function ServerExclusionBanner() {

@@ -1,5 +1,5 @@
 ﻿import { useState } from "react";
-import { ArrowLeft, ArrowRight, Star } from "lucide-react";
+import { ArrowLeft, ArrowRight, Star } from "../atoms/StudioIcons";
 import { TESTIMONIALS } from "../../data/catalogData";
 
 const categories = [...new Set(TESTIMONIALS.map(review => review.tag))];

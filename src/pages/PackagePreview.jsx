@@ -1,9 +1,11 @@
-﻿import { CodeXml, FileText, ShoppingCart } from "lucide-react";
+﻿import { CodeXml, FileText, ShoppingCart, Send, Building, Database, FileCheck, Terminal } from "../components/atoms/StudioIcons";
 
 export default function PackagePreview({ number }) {
+  const Emblem = [Send, ShoppingCart, Building, Database, FileCheck, Terminal][number - 1];
   return (
     <svg viewBox="0 0 320 118" aria-hidden="true" className="catalog-art">
-      <g transform="translate(60 14)">
+      <path d="M30 78h13m-6.5-6.5v13M279 24h9m-4.5-4.5v9" stroke="#679af8" strokeWidth="2"/>
+      <g transform="translate(54 14)">
         <rect x="5" y="6" width="200" height="110" rx="9" fill="#c3d7ff"/>
         <rect width="200" height="110" rx="9" fill="#fcfdff" stroke="#98b8f8"/>
         <path d="M0 18H200" stroke="#c7dcff"/>
@@ -52,6 +54,12 @@ export default function PackagePreview({ number }) {
           </>}
         </g>
       </g>
+      {Emblem && <g transform="translate(256 78) rotate(10)">
+        <rect x="-25" y="-21" width="50" height="50" rx="13" fill="#123778"/>
+        <rect x="-25" y="-25" width="50" height="50" rx="13" fill="#1a5ae9" stroke="#fcfdff" strokeWidth="2"/>
+        <Emblem x="-14" y="-14" size={28} color="#fcfdff"/>
+        <circle cx="19" cy="-19" r="5" fill="#ffca32" stroke="#fcfdff" strokeWidth="1.5"/>
+      </g>}
     </svg>
   );
 }

@@ -1,5 +1,5 @@
 ﻿import { Link } from "react-router-dom";
-import { ArrowUpRight, ChevronDown, Clock } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Clock } from "../atoms/StudioIcons";
 import { PACKAGES } from "../../data/catalogData";
 import { formatRupiah } from "../../utils/documentEngine";
 

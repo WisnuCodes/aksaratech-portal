@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { ArrowUp } from 'lucide-react';
+import { ArrowUp } from '../atoms/StudioIcons';
 
 /**
  * Aksara Tech - Executive Scroll Enhancements
@@ -26,7 +26,8 @@ export default function ScrollEnhancements() {
             setScrollProgress(0);
           }
 
-          setShowBackToTop(currentY > 320);
+          const atFooter = totalHeight - currentY < 72 && document.querySelector('.studio-footer-base');
+          setShowBackToTop(currentY > 320 && !atFooter);
           ticking = false;
         });
         ticking = true;
@@ -44,7 +45,7 @@ export default function ScrollEnhancements() {
   const scrollToTop = () => {
     window.scrollTo({
       top: 0,
-      behavior: 'smooth'
+      behavior: 'auto'
     });
   };
 

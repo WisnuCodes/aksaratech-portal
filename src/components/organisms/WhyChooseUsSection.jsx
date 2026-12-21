@@ -1,5 +1,5 @@
 ﻿import { useState } from "react";
-import { Code2, Files, Wallet, History, Server, Lock, Check } from "lucide-react";
+import { Code2, Files, Wallet, History, Server, Lock, Check } from "../atoms/StudioIcons";
 
 const benefits = [
   [Code2, "Kode sumber", "Kode yang mudah dikembangkan",
@@ -39,7 +39,7 @@ export default function WhyChooseUsSection() {
           </div>
           <div className="benefit-detail" aria-live="polite">
             <Icon size={40} strokeWidth={1.6} aria-hidden="true"/>
-            <h3>{title}</h3>
+            <h3 key={active}>{title}</h3>
             <p>{description}</p>
             <ul>{items.map(item => <li key={item}><Check size={18}/>{item}</li>)}</ul>
           </div>

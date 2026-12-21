@@ -1,165 +1,244 @@
-﻿.site-header {
+:root {--desktop-nav-height: 76px}
+.site-header {
   --nav-ink: #102043;
   --nav-blue: #1655e6;
-  --nav-line: #dbe4f2;
-  --nav-height: 76px;
-  --nav-gutter: clamp(20px,3.5vw,48px);
+  --nav-line: #dce5f3;
+  --bar-height: 66px;
   position: sticky;
   top: 0;
   z-index: 1000;
-  background: #fcfdff;
+  background: #fff;
   color: var(--nav-ink);
   border-bottom: 1px solid var(--nav-line);
 }
-.site-header :is(a,button) {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 44px;
-  gap: 8px;
-  font-size: .94rem;
-  font-weight: 600;
-  line-height: 1.35;
-  transition: background-color .18s, color .18s, border-color .18s;
-}
-.site-header :is(a,button):focus-visible {outline: 3px solid #e99d00; outline-offset: 2px}
-.site-header :is(a,button):active {opacity: .8}
-.site-header svg {flex: none}
-.site-bar, .site-sheet-top {
+.site-header .site-bar, .site-sheet-top, .site-actions, .site-header :is(a,button,summary) {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  min-height: var(--nav-height);
-  gap: 16px;
 }
-.site-bar {max-width: 1296px; margin-inline: auto; padding-inline: var(--nav-gutter)}
-.site-header .site-brand {
-  gap: 11px;
+.site-header .site-bar, .site-sheet-top {
+  max-width: 1296px;
+  min-height: var(--bar-height);
+  justify-content: space-between;
+  gap: 8px;
+}
+.site-header :is(a,button,summary) {
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  font: 600 .94rem/1.35 var(--font-body);
+  letter-spacing: -.015em;
   white-space: nowrap;
-  font-size: 1.16rem;
+  color: inherit;
+  cursor: pointer;
+}
+.site-header :is(a,button,summary):focus-visible {outline: 3px solid #cb8100; outline-offset: 2px}
+.site-header :is(a,button,summary):active {opacity: .75}
+.site-header svg {flex: none}
+.site-header .nav-art {
+  --art-depth: #123778;
+  --art-gold: #ffcf3e;
+  --art-paper: #fff;
+  color: var(--nav-blue);
+}
+.site-header .site-brand {
+  gap: 7px;
+  font-size: clamp(.98rem,3vw,1.2rem);
   letter-spacing: -.045em;
   font-weight: 800;
 }
 .site-brand b {font-weight: inherit; color: var(--nav-blue)}
-.site-brand img {display: block; object-fit: contain; width: 50px; height: auto}
-.site-links, .site-actions {display: flex; align-items: center; gap: 10px}
-.site-links {align-self: stretch; gap: clamp(4px,1.15vw,20px)}
-.site-links a {
-  position: relative;
-  color: #334563;
-  padding-inline: 8px;
-  min-height: var(--nav-height);
-  white-space: nowrap;
-}
-.site-links a::after {
-  content: "";
-  position: absolute;
-  inset: auto 8px 0;
+.site-brand img {display: block; width: clamp(36px,7vw,46px); height: auto}
+.site-links, .site-bar .site-contact {display: none}
+.site-actions {gap: 8px}
+.site-contact svg {color: #078153}
+.site-header .site-contact:hover {color: #08633f}
+.site-header .site-project {
   background: var(--nav-blue);
-  height: 3px;
-  border-radius: 4px 4px 0 0;
-  transform: scaleX(0);
-  transition: transform .2s ease-out;
+  color: white;
+  padding-inline: 18px;
+  border-radius: 10px;
 }
-.site-links a[aria-current], .site-links a:hover {color: var(--nav-blue)}
-.site-links a[aria-current]::after {transform: scaleX(1)}
-.site-header :is(.site-contact,.site-project,.site-toggle) {border-radius: 10px; padding-inline: 16px}
-.site-header :is(.site-contact,.site-toggle) {
-  border: 1px solid #cdd9ec;
-  background: #fcfdff;
-  font-family: inherit;
-  cursor: pointer;
-  color: var(--nav-ink);
-}
-.site-contact svg {color: #098450}
-.site-header .site-contact:hover {background: #ecfaf4; border-color: #85c9ac}
-.site-header .site-project {background: var(--nav-blue); color: #fcfdff}
 .site-header .site-project:is(:hover,[aria-current]) {background: #103eaf}
-.site-bar .site-toggle {display: none}
-.site-header .site-toggle:hover {background: #edf3ff}
-@media (min-width: 1024px) and (max-width: 1150px) {
-  .site-bar {gap: 10px}
-  .site-links {gap: 2px}
-  .site-links a, .site-actions a {font-size: .88rem}
-  .site-actions :is(.site-project,.site-contact) {padding-inline: 12px}
-  .site-brand img {width: 42px}
+.site-header .site-toggle {
+  width: 44px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  margin-right: -8px;
 }
-@media (max-width: 1023px) {
-  .site-header {--nav-height: 66px}
-  .site-links {display: none}
-  .site-bar .site-toggle {display: inline-flex}
-}
-@media (max-width: 640px) {
-  .site-header {--nav-height: 62px; --nav-gutter: 16px}
-  .site-bar, .site-actions {gap: 8px}
-  .site-bar .site-project, .site-bar .site-contact span {display: none}
-  .site-bar .site-contact {width: 44px; padding: 0}
-  .site-header .site-toggle {gap: 5px; padding-inline: 11px; font-size: .88rem}
-  .site-header .site-brand {font-size: 1rem; gap: 8px}
-  .site-brand img {width: 39px}
+.site-header .site-toggle:hover {background: #edf4ff; color: var(--nav-blue)}
+@media (max-width: 599px) {
+  .site-actions .site-project {font-size: .85rem; padding-inline: 12px}
+  .site-actions .site-project svg {display: none}
 }
 @media (max-width: 359px) {
-  .site-header {--nav-gutter: 12px}
-  .site-header .site-brand {font-size: .9rem; gap: 6px}
-  .site-brand img {width: 34px}
-  .site-header .site-toggle {padding-inline: 8px}
+  .site-bar .site-brand span {display: none}
 }
+@media (min-width: 600px) {
+  .site-header {--bar-height: 72px}
+  .site-bar .site-contact {display: flex}
+  .site-actions {gap: 20px}
+}
+@media (min-width: 1024px) {
+  .site-header {--bar-height: var(--desktop-nav-height)}
+  .site-bar .site-toggle {display: none}
+  .site-links {
+    display: flex;
+    gap: clamp(14px,1.85vw,32px);
+    align-items: stretch;
+    align-self: stretch;
+    color: #364968;
+  }
+  .site-links details {position: relative}
+  .site-links > a, .site-links summary {position: relative; height: 100%; font-weight: 550; gap: 5px}
+  .site-links > a {height: auto}
+  .site-links summary::-webkit-details-marker {display: none}
+  .site-links details[open] summary svg {transform: rotate(180deg)}
+  .site-links :is(a,summary):hover, .site-links [aria-current],
+  .site-links details:is([open],:has([aria-current])) summary {color: var(--nav-blue)}
+  .site-links > [aria-current]::after, .site-links details:has([aria-current]) summary::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 -1px;
+    height: 3px;
+    background: var(--nav-blue);
+  }
+  .site-help {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    translate: -50% 0;
+    width: 366px;
+    padding-top: 10px;
+  }
+  .site-help::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 4px;
+    width: 14px;
+    height: 14px;
+    background: white;
+    border-top: 1px solid var(--nav-line);
+    border-left: 1px solid var(--nav-line);
+    transform: translateX(-50%) rotate(45deg);
+  }
+  .site-help-list {
+    display: grid;
+    gap: 3px;
+    max-height: calc(100dvh - var(--bar-height) - 22px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: white;
+    padding: 9px;
+    border: 1px solid var(--nav-line);
+    border-radius: 17px;
+    box-shadow: 0 16px 40px rgb(16 42 90 / .12), 0 3px 8px rgb(16 42 90 / .04);
+  }
+  .site-help a {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    padding: 13px 12px;
+    gap: 13px;
+    color: var(--nav-ink);
+    font-weight: 650;
+    white-space: normal;
+    border-radius: 11px;
+  }
+  .site-help small {
+    display: block;
+    margin-top: 4px;
+    color: #536884;
+    font-size: .82rem;
+    font-weight: 430;
+    letter-spacing: normal;
+  }
+  .site-help-icon {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    color: var(--nav-blue);
+  }
+  .site-help a > svg {color: #8699b5}
+  .site-help a:is(:hover,:focus-visible) {background: #f4f8ff; color: var(--nav-blue)}
+  .site-help a[aria-current] {background: #eaf2ff; color: var(--nav-blue)}
+  .site-help a:is(:hover,:focus-visible) .nav-art {--art-paper: #f4f8ff}
+  .site-help a[aria-current] .nav-art {--art-paper: #eaf2ff}
+  .site-help a:is(:hover,:focus-visible,[aria-current]) > svg {color: var(--nav-blue)}
+  @media (prefers-reduced-motion: no-preference) {
+    .site-help-icon {transition: transform .18s}
+    .site-help a:is(:hover,:focus-visible) .site-help-icon {transform: translateY(-2px)}
+    .site-help a > svg {transition: transform .18s}
+    .site-help a:is(:hover,:focus-visible) > svg {transform: translateX(3px)}
+  }
+}
+@media (min-width: 1024px) and (max-width: 1100px) {
+  .site-links {gap: 14px; font-size:.89rem}
+  .site-actions {gap: 14px}
+  .site-header .site-brand {font-size: 1.1rem}
+}
+
+/* Keep the close control in the same position as the mobile menu trigger. */
 html:has(#site-menu[open]) {overflow: hidden}
 #site-menu {
   position: fixed;
-  inset: 0 0 0 auto;
-  width: min(100%, 420px);
+  inset: 0 0 auto;
+  width: 100%;
   max-width: none;
-  height: 100dvh;
-  max-height: none;
+  max-height: 100dvh;
   margin: 0;
   padding: 0;
-  border: none;
-  background: #fcfdff;
+  border: 0;
+  background: white;
   color: var(--nav-ink);
   overscroll-behavior: contain;
   overflow-y: auto;
 }
-#site-menu::backdrop {background: rgb(10 26 56 / .44)}
-.site-sheet {
-  min-height: 100%;
-  display: flex;
-  flex-direction: column;
-  padding: env(safe-area-inset-top) var(--nav-gutter) max(20px,env(safe-area-inset-bottom));
+#site-menu::backdrop {background: rgb(9 24 54 / .42)}
+.site-sheet-top {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: white;
+  border-bottom: 1px solid var(--nav-line);
 }
-.site-sheet-top {border-bottom: 1px solid var(--nav-line)}
-.site-sheet nav {display: grid; gap: 5px; margin-block: 18px 26px}
+.site-sheet nav {display: grid; padding-block: 8px}
 .site-sheet nav a {
   display: grid;
   grid-template-columns: auto 1fr auto;
   gap: 14px;
-  padding: 14px 12px;
-  border-radius: 12px;
+  padding: 15px 4px;
   font-size: 1rem;
+  scroll-margin-top: 80px;
+  white-space: normal;
 }
-.site-sheet nav svg {color: #4f6587}
-.site-sheet nav a:is([aria-current],:hover) {background: #e9f1ff; color: var(--nav-blue)}
-.site-sheet nav a:is([aria-current],:hover) svg {color: inherit}
-.site-sheet small {color: #506482; font-weight: 400; font-size: .84rem}
-.site-sheet nav small {display: block; margin-top: 4px}
+.site-sheet nav a:nth-child(5) {border-top: 1px solid var(--nav-line)}
+.site-sheet nav a > svg:last-child {color: #536887}
+.site-sheet nav a:is([aria-current],:hover), .site-sheet nav a:is([aria-current],:hover) svg {color: var(--nav-blue)}
 .site-sheet-actions {
   display: grid;
   gap: 10px;
-  margin-top: auto;
-  padding-top: 20px;
+  padding-block: 18px max(18px,env(safe-area-inset-bottom));
   border-top: 1px solid var(--nav-line);
   text-align: center;
 }
 .site-sheet-actions a {min-height: 48px}
-@media(max-height: 690px) {
-  .site-sheet nav {margin-block: 10px}
-  .site-sheet nav a {padding-block: 10px}
-  .site-sheet-actions {padding-top: 12px}
+.site-sheet-actions .site-contact {border: 1px solid var(--nav-line); border-radius: 10px}
+.site-sheet small {color: #506482; font-size: .82rem}
+@media(min-width: 600px) {
+  .site-sheet nav, .site-sheet-actions {grid-template-columns: 1fr 1fr; column-gap: 40px}
+  .site-sheet nav {grid-template-rows: repeat(4,auto); grid-auto-flow: column}
+  .site-sheet nav a:nth-child(5) {border: none}
+  .site-sheet small {grid-column: 1/-1}
 }
 @media(prefers-reduced-motion: no-preference) {
-  #site-menu[open] {animation: site-enter .22s cubic-bezier(.16,1,.3,1)}
-  @keyframes site-enter {from {transform: translateX(100%)}}
-}
-@media(prefers-reduced-motion: reduce) {
-  .site-header :is(a,button), .site-links a::after {transition: none}
+  #site-menu[open], details[open] .site-help {animation: site-enter .2s ease-out}
+  #site-menu[open]::backdrop {animation: site-dim .2s ease-out}
+  .site-header :is(a,button,summary) {transition: background-color .18s,color .18s}
+  .site-project svg, .site-links summary svg {transition: transform .2s}
+  .site-project:hover svg {transform: translate(2px,-2px)}
+  @keyframes site-enter {from {transform: translateY(-10px); opacity: 0}}
+  @keyframes site-dim {from {opacity: 0}}
 }

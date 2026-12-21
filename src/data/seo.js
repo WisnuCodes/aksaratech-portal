@@ -1,0 +1,29 @@
+export const origin = "https://aksaratech-portal.vercel.app";
+
+export const pages = {
+  "/": ["Aksara Tech - Aplikasi Web dan Dokumentasi Teknis", "Jelajahi layanan pengembangan web untuk bisnis dan proyek akademik. Coba enam demo desain dan hitung biaya proyek."],
+  "/paket": ["Paket dan Simulasi Biaya Website | Aksara Tech", "Bandingkan enam paket aplikasi web, tentukan anggaran, dan lihat rincian biaya serta estimasi waktu pengerjaan."],
+  "/tentang": ["Tentang Kami | Aksara Tech", "Kenali layanan Aksara Tech untuk pengembangan aplikasi web, perancangan basis data, dan dokumentasi teknis."],
+  "/alur-sop": ["Alur Kerja dan Revisi Proyek | Aksara Tech", "Pelajari proses pemesanan, penawaran, revisi, dan serah terima kode sumber."],
+  "/eksklusi-server": ["Hosting dan Domain | Aksara Tech", "Pahami layanan server, domain, dan hosting yang dikelola sendiri oleh pemilik website."],
+  "/faq": ["Pertanyaan Umum | Aksara Tech", "Temukan jawaban tentang biaya proyek, revisi, garansi, waktu pengerjaan, dan pembayaran."],
+  "/ketentuan": ["Ketentuan Layanan dan Privasi | Aksara Tech", "Baca ketentuan pengerjaan, kepemilikan kode sumber, privasi data, dan garansi proyek."],
+  "/pesan": ["Mulai Proyek | Aksara Tech", "Susun kebutuhan proyek, pilih fitur dan preferensi desain, lalu tinjau ringkasan sebelum membuka WhatsApp."]
+};
+
+export function metadata(path) {
+  const page = pages[path];
+  const [title, description] = page || ["Halaman internal | Aksara Tech", "Aksara Tech"];
+  return {
+    title, description,
+    canonical: origin + path,
+    robots: page ? "index,follow" : "noindex,nofollow",
+    schema: JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": path === "/tentang" ? "AboutPage" : "WebPage",
+      name: title, description, url: origin + path,
+      isPartOf: { "@type": "WebSite", name: "Aksara Tech", url: origin + "/" },
+      publisher: { "@type": "Organization", name: "Aksara Tech", url: origin + "/", logo: origin + "/brand-icon.png" }
+    })
+  };
+}
