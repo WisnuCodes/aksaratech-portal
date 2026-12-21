@@ -1,15 +1,15 @@
 {
   "short_name": "Aksara Tech",
-  "name": "Aksara Tech Enterpris Solutions",
+  "name": "Aksara Tech Portal",
   "description": "Digital Solutions, Software Engineering, & System Modeling",
   "icons": [
     {
-      "src": "/brand-icon.png",
+      "src": "/icon-192.png",
       "type": "image/png",
       "sizes": "192x192"
     },
     {
-      "src": "/brand-icon.png",
+      "src": "/icon-512.png",
       "type": "image/png",
       "sizes": "512x512"
     }

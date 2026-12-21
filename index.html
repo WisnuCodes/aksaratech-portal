@@ -15,34 +15,30 @@
     <meta property="og:url" content="https://aksaratech-portal.vercel.app/" />
     <meta property="og:title" content="Aksara Tech - Aplikasi Web dan Dokumentasi Teknis" />
     <meta property="og:description" content="Coba desain interaktif dan hitung estimasi biaya serta waktu pengerjaan proyek Anda." />
-    <meta property="og:image" content="https://aksaratech-portal.vercel.app/aksara-share.png" />
+    <meta property="og:image" content="https://aksaratech-portal.vercel.app/social/beranda.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:alt" content="Aksara Tech - Aplikasi web sesuai kebutuhan untuk bisnis dan proyek akademik" />
     <meta property="og:site_name" content="Aksara Tech" />
     <meta property="og:locale" content="id_ID" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Aksara Tech - Aplikasi Web dan Dokumentasi Teknis" />
     <meta name="twitter:description" content="Coba desain interaktif dan hitung estimasi biaya serta waktu pengerjaan proyek Anda." />
-    <meta name="twitter:image" content="https://aksaratech-portal.vercel.app/aksara-share.png" />
+    <meta name="twitter:image" content="https://aksaratech-portal.vercel.app/social/beranda.jpg" />
     <meta name="twitter:image:alt" content="Aksara Tech - Aplikasi web sesuai kebutuhan" />
 
     <!-- PWA & Mobile Icons -->
     <link rel="manifest" href="/manifest.json" />
-    <link rel="apple-touch-icon" href="/brand-icon.png" />
+    <link rel="apple-touch-icon" href="/icon-192.png" />
     
-    <!-- DNS prefetch & Preconnect for high-speed font delivery -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    
-    <!-- Primary typeface -->
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..900&display=swap" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..900&display=swap" media="print" onload="this.media='all'" />
-    <noscript>
-      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..900&display=swap" />
-    </noscript>
-
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/geist.woff2" crossorigin />
+    <script>
+      try {
+        const size = localStorage.getItem("aksara-text-size");
+        if (["112","125","150"].includes(size)) document.documentElement.dataset.textSize = size;
+      } catch {}
+    </script>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='16' fill='%231D63FF' stroke='%230F172A' stroke-width='6'/><path d='M30 75 L50 25 L70 75 M38 58 L62 58' stroke='%23FFFFFF' stroke-width='9' stroke-linecap='round' stroke-linejoin='round' fill='none'/><circle cx='50' cy='25' r='7' fill='%23FFCE32'/></svg>" />
     <link rel="stylesheet" href="/src/intro.css" />
   </head>
@@ -50,19 +46,43 @@
     <!-- Start the home intro while the application bundle loads. -->
     <div id="studio-intro" hidden role="status" aria-label="Memuat Aksara Tech">
       <div class="intro-lockup" aria-hidden="true">
-        <svg viewBox="0 0 440 230" fill="none">
-          <g class="intro-guides" stroke="#90b5f8" stroke-width="1">
-            <path d="M25 41H415M25 188H415M66 223L165 5M147 222L246 5M295 5L377 222"/>
-            <path d="M220 0V230M0 114H440" stroke-dasharray="4 6"/>
+        <svg class="intro-drawing" viewBox="0 0 440 230" fill="none">
+          <defs>
+            <linearGradient id="intro-glint" x2="1" y2=".35">
+              <stop stop-color="white" stop-opacity="0"/>
+              <stop offset=".52" stop-color="white" stop-opacity=".55"/>
+              <stop offset="1" stop-color="white" stop-opacity="0"/>
+            </linearGradient>
+            <clipPath id="intro-cut">
+              <path clip-rule="evenodd" d="M1 147 68 1H149Q208 1 228 52L264 147H177L115 81 85 147ZM115 81H157L138 24Z"/>
+            </clipPath>
+          </defs>
+          <g class="intro-compass" stroke-linecap="round">
+            <path stroke="#b5cffb" stroke-dasharray="2 8" d="M37 168A190 190 0 0 1 403 168"/>
+            <path pathLength="1" stroke="#2162ef" stroke-width="2.5" d="M42 182A184 184 0 0 1 220 -46"/>
+            <path pathLength="1" stroke="#f2b51e" stroke-width="2.5" d="M398 182A184 184 0 0 0 220 -46"/>
+            <path stroke="#477de9" stroke-width="2" d="M11 139H29M411 139H429M220-70V-53M72-9l13 13M368-9 355 4"/>
           </g>
-          <g transform="translate(88 40)">
+          <g class="intro-guides" stroke="#90b5f8" stroke-width="1">
+            <path d="M-60 41H500M-60 187H500M55 260 186-25M140 260 271-25M278-10 381 260"/>
+            <path d="M220-72V262M-56 114H496" stroke-dasharray="4 6"/>
+            <path d="M82 41h14m-7-7v14m257 132h14m-7-7v14" stroke="#1c60ee" stroke-width="2"/>
+            <g fill="#f6faff" stroke="#3979ed" stroke-width="2">
+              <circle cx="156" cy="41" r="4"/><circle cx="89" cy="187" r="4"/>
+              <circle cx="353" cy="187" r="4"/><circle cx="237" cy="41" r="4"/>
+            </g>
+          </g>
+          <g class="intro-mark" transform="translate(88 40)">
             <path class="intro-outline" pathLength="1" fill-rule="evenodd" stroke-linejoin="round"
               d="M1 147 68 1H149Q208 1 228 52L264 147H177L115 81 85 147ZM115 81H157L138 24Z"/>
             <path class="intro-blue" fill="#1d63ff" d="M29 131 79 17H125L74 131Z"/>
             <path class="intro-gold" fill="#ffce32" d="M149 17Q195 18 211 56L237 131H183L148 97H175Z"/>
+            <g clip-path="url(#intro-cut)">
+              <path class="intro-shine" d="M-120-4h84l-68 160h-84Z" fill="url(#intro-glint)"/>
+            </g>
           </g>
         </svg>
-        <strong>AKSARA <span>TECH</span></strong>
+        <strong><span>AKSARA</span> <span>TECH</span></strong>
         <div class="intro-track"></div>
       </div>
     </div>
@@ -78,12 +98,38 @@
           lifetime.abort();
           intro.remove();
         };
-        const reveal = setTimeout(() => intro.classList.add("assembled"), 1150);
+        const release = () => {
+          const logo = document.querySelector(".site-bar .site-brand img");
+          if (!logo || !logo.complete || !logo.naturalWidth) {
+            reveal = setTimeout(release, 60);
+            return;
+          }
+          const drawing = intro.querySelector(".intro-drawing");
+          const from = drawing.getBoundingClientRect();
+          const to = logo.getBoundingClientRect();
+          const dx = to.x + to.width / 2 - from.x - from.width / 2;
+          const dy = to.y + to.height / 2 - from.y - from.height / 2;
+          const scale = to.width / (from.width * .6);
+          intro.classList.add("assembled");
+          // Rise above the headline first, then glide horizontally into the brand.
+          const arc = Array.from({ length: 25 }, (_, i) => {
+            const t = i / 24;
+            const remaining = (1 - t) ** 2;
+            const size = scale + (1 - scale) * remaining;
+            return { transform: `translate(${dx * t}px,${dy * (1 - remaining)}px) scale(${size})` };
+          });
+          const flight = drawing.animate(arc, {
+            duration: 520, easing: "cubic-bezier(.65,0,.2,1)", fill: "forwards"
+          });
+          flight.onfinish = dismiss;
+        };
+        let reveal = setTimeout(release, 1160);
         const fallback = setTimeout(dismiss, 4000);
-        intro.addEventListener("animationend", (event) => {
-          if (event.animationName === "intro-exit") dismiss();
-        });
         intro.addEventListener("click", dismiss);
+        for (const name of ["wheel","touchstart","resize"]) {
+          window.addEventListener(name, dismiss, { signal: lifetime.signal, passive: true });
+        }
+        matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change", dismiss, { signal: lifetime.signal });
         window.addEventListener("keydown", dismiss, { signal: lifetime.signal });
         window.addEventListener("pagehide", dismiss, { signal: lifetime.signal });
       } else {

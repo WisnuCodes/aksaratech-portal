@@ -55,11 +55,15 @@ Draf formulir disimpan di `localStorage` pada perangkat pengguna. Menghapus data
 | Judul halaman, metadata, dan sitemap | [seo.js](src/data/seo.js) · [seoPlugin.js](seoPlugin.js) |
 | Animasi banner README | [aksara-banner.svg](docs/aksara-banner.svg) |
 
+## Pengujian
+
+Lihat [hasil Lighthouse dan pengujian responsif](docs/audit.md) untuk delapan halaman publik.
+
 ## Publikasi
 
 Jalankan `npm run build` lalu publikasikan isi `dist/`. Konfigurasi rute tersedia untuk [Vercel](vercel.json) dan [Apache](public/.htaccess).
 
-Jika domain berubah, perbarui alamat situs di [seo.js](src/data/seo.js), [index.html](index.html), [robots.txt](public/robots.txt), dan [documentEngine.js](src/utils/documentEngine.js). Setelah build, periksa tautan langsung ke halaman paket dan gambar pratinjau [Open Graph](public/aksara-share.png).
+Jika domain berubah, perbarui alamat situs di [seo.js](src/data/seo.js), [index.html](index.html), [robots.txt](public/robots.txt), dan [documentEngine.js](src/utils/documentEngine.js). Setelah build, periksa tautan langsung ke halaman paket dan gambar pratinjau [Open Graph](public/social/beranda.jpg).
 
 ---
 

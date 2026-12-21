@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Koneksi terputus | Aksara Tech</title>
+  <style>
+    * {box-sizing:border-box}
+    body {margin:0; min-height:100svh; display:grid; place-items:center; padding:26px; text-align:center; color:#102650; background:linear-gradient(120deg,#fcfdff,#eaf2ff); font:1.05rem/1.6 system-ui,sans-serif}
+    main {max-width:31rem}
+    strong {letter-spacing:-.04em}
+    span {color:#1655e6}
+    svg {display:block; width:min(100%,320px); margin:24px auto}
+    h1 {font-size:clamp(2rem,6vw,3rem); letter-spacing:-.055em; line-height:1.1; margin:0}
+    p {margin:18px 0 26px; color:#415778}
+    button {font:inherit; font-weight:650; color:white; background:#1655e6; border:0; border-radius:12px; padding:13px 28px; cursor:pointer}
+    button:focus-visible {outline:3px solid #9a5700; outline-offset:4px}
+    small {display:block; min-height:3em; margin-top:15px}
+  </style>
+</head>
+<body>
+  <main>
+    <strong>AKSARA <span>TECH</span></strong>
+    <svg aria-hidden="true" viewBox="0 0 320 188" fill="none">
+      <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="1" fill="#9dbef7"/></pattern>
+      <rect width="320" height="188" fill="url(#dots)"/>
+      <path d="M38 82Q160-32 282 82L193 171Q160 204 127 171Z" fill="#dfebff"/>
+      <g stroke="#1655e6" stroke-width="17" stroke-linecap="round">
+        <path d="M51 70Q160-21 269 70M87 106Q160 44 233 106M122 142Q160 107 198 142"/>
+      </g>
+      <circle cx="160" cy="163" r="12" fill="#102650"/>
+      <path d="M105 18l115 152" stroke="#f1f6ff" stroke-width="28" stroke-linecap="round"/>
+      <path d="M105 18l115 152" stroke="#123778" stroke-width="13" stroke-linecap="round"/>
+      <path d="M39 132h20m-10-10v20m210-18h20m-10-10v20" stroke="#ffbf21" stroke-width="5" stroke-linecap="round"/>
+    </svg>
+    <h1>Koneksi terputus</h1>
+    <p>Halaman belum bisa dimuat. Periksa koneksi internet Anda, lalu coba lagi.</p>
+    <button type="button">Coba lagi</button>
+    <small role="status"></small>
+  </main>
+  <script>
+    const statusLine = document.querySelector("small");
+    function retry() {
+      if (!navigator.onLine) {
+        statusLine.textContent = "Perangkat masih offline.";
+        return;
+      }
+      if (location.pathname === "/offline.html") location.replace("/");
+      else location.reload();
+    }
+    document.querySelector("button").onclick = retry;
+    window.addEventListener("online", () => {
+      statusLine.textContent = "Koneksi kembali tersedia. Silakan coba lagi.";
+    });
+  </script>
+</body>
+</html>

@@ -94,7 +94,7 @@ export default function ErrorPage({ defaultCode = 404, customError = null, onRes
     <div className="error-page">
       <header>
         <Link to="/" onClick={onReset || undefined} aria-label="Beranda Aksara Tech" className="error-brand">
-          <img src="/brand-icon.png" alt="" width="50" height="29"/>
+          <img src="/brand-icon.webp" alt="" width="50" height="29"/>
           <span>AKSARA <b>TECH</b></span>
         </Link>
         <a className="error-support" href={`https://wa.me/${BUSINESS_INFO.waNumber}?text=${encodeURIComponent(message)}`}

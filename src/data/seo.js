@@ -17,6 +17,7 @@ export function metadata(path) {
   return {
     title, description,
     canonical: origin + path,
+    image: origin + "/social/" + (page && path!=="/" ? path.slice(1) : "beranda") + ".jpg",
     robots: page ? "index,follow" : "noindex,nofollow",
     schema: JSON.stringify({
       "@context": "https://schema.org",

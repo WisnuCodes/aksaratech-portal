@@ -1,4 +1,5 @@
-import { useRef } from "react";
+import AnimatedPrice from "../molecules/AnimatedPrice";
+import { useRef, useEffect } from "react";
 import { ArrowLeft, ArrowRight, Check, RotateCcw, Printer, Send, Wallet } from "../atoms/StudioIcons";
 import { useOrderForm } from "../../hooks/useOrderForm";
 import { PACKAGES, ADDONS } from "../../data/catalogData";
@@ -76,6 +77,12 @@ export default function OrderBriefForm({ preselectedPackageId }) {
     calculations, updateField, toggleArrayItem, nextStep, prevStep, goToStep, resetForm, submitToWhatsApp
   } = useOrderForm(preselectedPackageId);
   const dialog = useRef(null);
+  const stepHeading = useRef(null);
+  const previousStep = useRef(currentStep);
+  useEffect(()=>{
+    if (previousStep.current !== currentStep) stepHeading.current?.focus({ preventScroll:true });
+    previousStep.current = currentStep;
+  }, [currentStep]);
   const [,title,description] = steps[currentStep-1];
   const bind = key => ({value: data[key] || "", onChange: event => updateField(key,event.target.value)});
   const note = (key,label,example) => (
@@ -107,7 +114,7 @@ export default function OrderBriefForm({ preselectedPackageId }) {
           <StepIndicator steps={steps} currentStep={currentStep} onStepClick={goToStep}/>
           <div className="brief-estimate" aria-live="polite">
             <div><Wallet size={18}/>Estimasi biaya</div>
-            <strong>{price(calculations.minPrice,calculations.maxPrice)}</strong>
+            <strong>{calculations.minPrice===calculations.maxPrice ? <AnimatedPrice amount={calculations.minPrice}/> : price(calculations.minPrice,calculations.maxPrice)}</strong>
             {data.budget && <small>{data.budget >= calculations.maxPrice ? "Sisa anggaran " : "Melebihi anggaran "}{formatRupiah(Math.abs(data.budget-calculations.maxPrice))}</small>}
             <small>{pkg.shortName}{selectedAddons.length > 0 && " + " + selectedAddons.length + " tambahan"}</small>
           </div>
@@ -121,7 +128,7 @@ export default function OrderBriefForm({ preselectedPackageId }) {
             <span>ID permintaan <b>{data.inquiryId}</b></span>
             <button type="button" onClick={() => dialog.current.showModal()}><RotateCcw size={16}/>Atur ulang</button>
           </div>
-          <h2 aria-live="polite">{title}</h2>
+          <h2 tabIndex={-1} ref={stepHeading}>{title}</h2>
           <p>{description}</p>
           <div key={currentStep} className="brief-fields">
             {currentStep === 1 && <>

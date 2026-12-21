@@ -1,4 +1,5 @@
 import { Building } from '../atoms/StudioIcons';
+import TextSize from "../molecules/TextSize";
 import Brand from '../molecules/Brand';
 import { useEffect, useRef, useState } from "react";
 import { NavLink, useLocation } from "react-router-dom";
@@ -80,6 +81,20 @@ export default function Navbar() {
     };
   }, []);
 
+  function moveHelp(event) {
+    const keys = ["ArrowDown","ArrowUp","Home","End"];
+    if (!keys.includes(event.key)) return;
+    event.preventDefault();
+    const panel = event.currentTarget;
+    panel.open = true;
+    const links = Array.from(panel.querySelectorAll("a"));
+    const current = links.indexOf(document.activeElement);
+    let next = current + (event.key==="ArrowDown" ? 1 : -1);
+    if (event.key==="Home") next = 0;
+    if (event.key==="End" || (current===-1 && event.key==="ArrowUp")) next = links.length-1;
+    links[(next+links.length)%links.length]?.focus();
+  }
+
   function showHelp(event) {
     clearTimeout(closeHelpTimer.current);
     if (event.pointerType === "mouse") event.currentTarget.open = true;
@@ -116,7 +131,7 @@ export default function Navbar() {
           {primary.map(([path, label]) => (
             <NavLink end key={path} to={path} onClick={navigate}>{label}</NavLink>
           ))}
-          <details ref={support} onPointerEnter={showHelp} onPointerLeave={hideHelp}>
+          <details ref={support} onKeyDown={moveHelp} onPointerEnter={showHelp} onPointerLeave={hideHelp}>
             <summary>Bantuan <NavMark name="down"/></summary>
             <div className="site-help">
               <div className="site-help-list">
@@ -132,6 +147,7 @@ export default function Navbar() {
           </details>
         </nav>
         <div className="site-actions">
+          <TextSize/>
           <ContactLink/>
           <ProjectLink onNavigate={navigate}/>
           <button className="site-toggle" type="button" aria-label="Buka menu" aria-haspopup="dialog" aria-expanded={open}

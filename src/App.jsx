@@ -1,4 +1,5 @@
 import { metadata } from "./data/seo";
+import PageSkeleton from './components/common/PageSkeleton';
 import Toast from "./components/common/Toast";
 import React, { useState, useEffect, lazy, Suspense } from 'react';
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
@@ -22,59 +23,19 @@ const TermsPrivacyPage = lazy(() => import('./pages/TermsPrivacyPage'));
 const AdminDashboardPage = lazy(() => import('./pages/AdminDashboardPage'));
 const ErrorPage = lazy(() => import('./pages/ErrorPage'));
 
-// Lightweight page loading fallback
-function PageFallback() {
-  return (
-    <div style={{
-      minHeight: '60vh',
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'center',
-      background: '#F8FAFC'
-    }}>
-      <div style={{
-        display: 'inline-flex',
-        alignItems: 'center',
-        gap: '10px',
-        background: '#FFFFFF',
-        border: '2px solid #0F172A',
-        
-        borderRadius: '8px',
-        padding: '10px 18px',
-        fontWeight: '800',
-        fontSize: '0.88rem',
-        color: '#0F172A'
-      }}>
-        <span style={{
-          width: '12px',
-          height: '12px',
-          borderRadius: '50%',
-          border: '2px solid #1D63FF',
-          borderTopColor: 'transparent',
-          animation: 'spin 0.6s linear infinite'
-        }} />
-        <span>Memuat Halaman Aksara Tech...</span>
-      </div>
-      <style>{`
-        @keyframes spin {
-          to { transform: rotate(360deg); }
-        }
-      `}</style>
-    </div>
-  );
-}
-
 // Scroll to top on route change
 function ScrollToTop() {
   const { pathname, search } = useLocation();
+  const previousPath = React.useRef(pathname);
 
   useEffect(() => {
-    const { title, description, canonical, robots, schema } = metadata(pathname);
+    const { title, description, canonical, robots, schema, image } = metadata(pathname);
     document.title = title;
     document.querySelector('link[rel="canonical"]').href = canonical;
     document.getElementById("site-schema").textContent = schema;
     for (const [key,value] of Object.entries({
       description, robots, "og:title": title, "twitter:title": title, "og:url": canonical,
+      "og:image": image, "twitter:image": image, "og:image:alt": title, "twitter:image:alt": title,
       "og:description": description, "twitter:description": description
     })) {
       document.querySelector(`meta[name="${key}"],meta[property="${key}"]`).content = value;
@@ -82,7 +43,11 @@ function ScrollToTop() {
   }, [pathname]);
 
   useEffect(() => {
-    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    if (previousPath.current !== pathname) {
+      document.getElementById("main-content")?.focus({ preventScroll:true });
+      previousPath.current = pathname;
+    }
+    if (!window.location.hash) window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
   }, [pathname, search]);
 
   return null;
@@ -102,7 +67,7 @@ function AppContent() {
   // 1. Real-time Maintenance Mode check (HTTP 503)
   if (SYSTEM_CONFIG.MAINTENANCE_MODE) {
     return (
-      <Suspense fallback={<PageFallback />}>
+      <Suspense fallback={<PageSkeleton />}>
         <ErrorPage defaultCode={503} />
       </Suspense>
     );
@@ -133,6 +98,7 @@ function AppContent() {
 
   return (
     <div className="app-layout" style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+      <a className="skip-main" href="#main-content">Lewati ke konten utama</a>
       {/* Dynamic Scroll Enhancements: Top Progress Line + Floating Back-to-Top */}
       {!isErrorPage && <ScrollEnhancements />}
 
@@ -140,8 +106,8 @@ function AppContent() {
       {!isErrorPage && !isAdminPage && <Navbar />}
 
       {/* Multi-page Dynamic Body with Suspense code splitting */}
-      <main className={isAdminPage ? undefined : "studio-main"} style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
-        <Suspense fallback={<PageFallback />}>
+      <main id="main-content" tabIndex={-1} className={isAdminPage ? undefined : "studio-main"} style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
+        <Suspense fallback={<PageSkeleton />}>
           <Routes>
             <Route path="/" element={<HomePage onSelectPackage={handleSelectPackage} />} />
             <Route path="/tentang" element={<AboutPage />} />

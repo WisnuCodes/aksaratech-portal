@@ -43,6 +43,7 @@ export default function ScrollEnhancements() {
   }, []);
 
   const scrollToTop = () => {
+    document.querySelector(".site-bar .site-brand")?.focus({preventScroll:true});
     window.scrollTo({
       top: 0,
       behavior: 'auto'
@@ -69,6 +70,8 @@ export default function ScrollEnhancements() {
       {/* 2. Floating Circular Progress & Back-to-Top Button */}
       <button
         type="button"
+        tabIndex={showBackToTop ? 0 : -1}
+        aria-hidden={!showBackToTop}
         onClick={scrollToTop}
         className={`back-to-top-control ${showBackToTop ? 'is-visible' : ''}`}
         aria-label={`Kembali ke atas halaman (${progressPercent}% dibaca)`}

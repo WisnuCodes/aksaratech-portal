@@ -4,8 +4,10 @@ import { pages, metadata, origin } from "./src/data/seo.js";
 
 // Serve route-specific metadata even to crawlers that don't run JavaScript.
 function renderHead(html, path) {
-  const { title, description, canonical, robots, schema } = metadata(path);
+  const { title, description, canonical, robots, schema, image } = metadata(path);
   return html
+    .replace(/(<meta (?:name|property)="(?:og:image|twitter:image)" content=")[^"]*/g, (_,tag)=>tag+image)
+    .replace(/(<meta (?:name|property)="(?:og:image:alt|twitter:image:alt)" content=")[^"]*/g, (_,tag)=>tag+title)
     .replace(/<title>.*?<\/title>/, () => "<title>" + title + "</title>")
     .replace(/(<meta (?:name|property)="(?:og:title|twitter:title)" content=")[^"]*/g, (_, tag) => tag + title)
     .replace(/(<meta (?:name|property)="(?:description|og:description|twitter:description)" content=")[^"]*/g, (_, tag) => tag + description)

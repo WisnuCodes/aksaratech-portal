@@ -1,4 +1,5 @@
-﻿import { notify } from "../../utils/notify";
+import AnimatedPrice from "../molecules/AnimatedPrice";
+import { notify } from "../../utils/notify";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { ArrowDown, ArrowUpRight, Printer, Check, Clock, Building, Send, ShoppingCart, Terminal, FileText, LayoutGrid, RotateCcw, X } from "../atoms/StudioIcons";
@@ -164,7 +165,7 @@ export default function InstantPriceEstimator({ onSelectPackage }) {
                 <path d="M73 55v13l9 5" stroke="#102650" strokeWidth="4" strokeLinecap="round"/>
               </svg>
               <h3>Total estimasi</h3>
-              <strong>{total}</strong>
+              <strong><AnimatedPrice amount={minPrice}/></strong>
               {planning && <>
                 <div className="budget-track"><i style={{width:Math.min(100,minPrice/budget*100)+"%"}}/></div>
                 <Balance total={minPrice} budget={budget}/>
