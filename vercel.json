@@ -12,10 +12,6 @@
           "value": "DENY"
         },
         {
-          "key": "X-XSS-Protection",
-          "value": "1; mode=block"
-        },
-        {
           "key": "Referrer-Policy",
           "value": "strict-origin-when-cross-origin"
         },
@@ -26,17 +22,44 @@
         {
           "key": "Strict-Transport-Security",
           "value": "max-age=63072000; includeSubDomains; preload"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' 'sha256-g7a1iYMXxcY42HZIPJf/47SDrU2XEDX7aYmDg1jocgc=' 'sha256-YCzPywhBYfHNRmqFcFwW3I+a8RyOjZK2P24PVv/PxI4=' 'sha256-dyK+KwK9m5m8Vg9b0YlQf8D8eLneEa6fwYd1ChE+BaA='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"
+        }
+      ]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/sw.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
         }
       ]
     }
   ],
   "rewrites": [
-    { "source": "/paket/:slug(landing-page|umkm-katalog|company-profile|e-commerce|skripsi-akademik|tugas-kuliah-harian)", "destination": "/paket-:slug.html" },
-    { "source": "/:page(paket|portofolio|simulasi|panduan|glosarium|tentang|alur-sop|eksklusi-server|faq|ketentuan|pesan|admin|404|500|503)", "destination": "/:page.html" },
-    { "source": "/error/:path*", "destination": "/error.html" },
     {
-      "source": "/(.*)",
-      "destination": "/index.html"
+      "source": "/paket/:slug(landing-page|umkm-katalog|company-profile|e-commerce|skripsi-akademik|tugas-kuliah-harian)",
+      "destination": "/paket-:slug.html"
+    },
+    {
+      "source": "/:page(paket|portofolio|simulasi|panduan|glosarium|tentang|alur-sop|eksklusi-server|faq|ketentuan|pesan|404|500|503)",
+      "destination": "/:page.html"
+    },
+    {
+      "source": "/error/:path*",
+      "destination": "/error.html"
     }
   ]
 }

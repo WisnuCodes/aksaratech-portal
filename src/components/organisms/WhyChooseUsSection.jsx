@@ -11,7 +11,7 @@ const benefits = [
     "Pilih dokumentasi sesuai kebutuhan proyek dan cakupan paket untuk membantu tim memahami cara kerja aplikasi.",
     ["Spesifikasi kebutuhan perangkat lunak (SRS)", "Deskripsi desain perangkat lunak (SDD)", "Diagram UML dan relasi data (ERD)"]],
   [Wallet, "Biaya proyek", "Harga disepakati sejak awal",
-    "Harga paket maksimal Rp500.000. Kami mencantumkan fitur, jadwal, dan biaya dalam surat penawaran sebelum pengerjaan.",
+    "Harga paket dasar maksimal Rp500.000. Layanan tambahan dihitung terpisah. Kami mencantumkan fitur, jadwal, dan biaya dalam surat penawaran sebelum pengerjaan.",
     ["Uang muka 50% dari nilai proyek", "Pelunasan 50% sebelum serah terima", "Biaya tambahan hanya untuk layanan yang Anda minta"]],
   [History, "Proses revisi", "Hingga tiga putaran revisi",
     "Setelah melihat pratinjau pertama, Anda dapat mengirim catatan perbaikan sesuai ruang lingkup proyek.",

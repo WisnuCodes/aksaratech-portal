@@ -85,7 +85,7 @@ export const HTTP_ERRORS = {
     shortDesc: "Identitas dikenali, namun Anda tidak memiliki izin akses (hak akses ditolak).",
     technicalDetail: "Server memahami permintaan klien tetapi secara mutlak menolak untuk mengotorisasinya. Berbeda dengan 401, autentikasi ulang tidak akan mengubah hasil karena akun tidak memiliki hak istimewa (privilege) yang cukup.",
     possibleCauses: [
-      "Role pengguna Anda (misal: 'User' biasa) tidak memiliki hak akses ke panel '/admin'.",
+      "Peran akun Anda tidak mencakup akses ke halaman ini.",
       "Alamat IP Anda diblokir oleh daftar kontrol akses (IP Whitelist/Blacklist) firewall server.",
       "Akses langsung ke direktori file (.env, skrip internal, file .git) dilarang secara ketat.",
       "Token CSRF (Cross-Site Request Forgery) hilang atau tidak cocok dengan sesi aktif."
@@ -94,7 +94,7 @@ export const HTTP_ERRORS = {
       "Pastikan Anda login menggunakan akun dengan peran (role) yang memiliki wewenang memadai.",
       "Jangan mencoba mengakses direktori sensitif atau berkas terproteksi sistem.",
       "Periksa konfigurasi izin akses Role-Based Access Control (RBAC) pada controller.",
-      "Jika Anda merasa ini kekeliruan, mintalah eskalasi hak izin ke superadmin sistem."
+      "Jika Anda merasa ini kekeliruan, hubungi pengelola layanan."
     ],
     rfcSpec: "RFC 9110 Section 15.5.4",
     severity: "error",

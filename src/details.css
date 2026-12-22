@@ -159,7 +159,7 @@
 
 @media print {
   @page {margin:16mm}
-  .studio-notices,.back-to-top-control,.scroll-progress-line,.tech-hint {display:none !important}
+  .skip-main,.studio-notices,.back-to-top-control,.scroll-progress-line,.tech-hint {display:none !important}
   .app-layout:has(.paper-title),.studio-main:has(.paper-title),
   .packages-page .estimate-layout,.order-brief-card:has(.brief-review),
   .order-brief-card:has(.brief-review) .brief-fields {display:block !important; min-height:0 !important}
@@ -179,7 +179,7 @@
   #kalkulator .estimate-total * {color:#102650}
   #kalkulator .estimate-payments {padding-bottom:16pt; margin-bottom:14pt; border-block:1pt solid #bbcae4}
   .brief-review > div,.estimate-item,.estimate-payments {break-inside:avoid}
-  .order-brief-card .brief-review > div {grid-template-columns:1fr 2fr; padding-block:7pt}
+  .order-brief-card .brief-review > div {grid-template-columns:2fr 3fr; gap:12pt; padding-block:7pt; overflow-wrap:anywhere}
 }
 
 @media screen and (prefers-reduced-motion:no-preference) {
@@ -206,8 +206,7 @@
 .studio-toast button:focus-visible {outline:2px solid white; outline-offset:-4px}
 .studio-toast span {overflow-wrap:anywhere}
 .copy-control > svg {flex:none}
-.help-empty,.order-empty {overflow-wrap:anywhere}
-.admin-page .order-empty {display:grid; justify-items:center; gap:var(--space-2); text-align:center; padding:32px 16px}
+.help-empty {overflow-wrap:anywhere}
 .help-results .help-empty {padding:40px 16px; background:#f6f9ff; border-radius:16px; margin-top:var(--space-2)}
 .help-empty p {margin:8px auto; color:#455b7c}
 .help-empty .help-suggestions {display:flex; flex-wrap:wrap; gap:var(--space-1); justify-content:center; margin:16px auto 24px}

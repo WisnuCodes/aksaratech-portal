@@ -140,7 +140,7 @@ const sections = [
     content: (
       <div className="terms-clause-content">
         <p className="terms-lead-text">
-          Aksara Tech menerapkan transparansi finansial penuh tanpa biaya siluman melalui skema termin pembayaran 50:50 yang terstruktur:
+          Harga paket dasar berkisar antara Rp100.000 dan Rp500.000. Layanan tambahan dapat membuat total melebihi Rp500.000. Biaya akhir mengikuti penawaran yang disepakati dan dibayar dalam dua tahap.
         </p>
 
         <div className="terms-payment-grid">
@@ -170,20 +170,23 @@ const sections = [
   {
     id: 'kerahasiaan',
     number: '5',
-    title: 'Jaminan Kerahasiaan 100% & Data Cleansing Policy',
+    title: 'Kerahasiaan proyek dan penyimpanan draf',
     topic: 'Privasi dan data',
     icon: Lock,
-    summary: 'Perlindungan penuh data sensitif klien dan pembersihan lingkungan pengujian pasca serah terima.',
+    summary: 'Cara portal menyimpan draf dan cara kami menangani berkas proyek.',
     content: (
       <div className="terms-clause-content">
         <p className="terms-lead-text">
-          Aksara Tech menjamin kerahasiaan penuh atas identitas Klien, brief materi bisnis, data sensitif, dan seluruh kode sumber proyek yang dikembangkan.
+          Kami menjaga kerahasiaan identitas, materi bisnis, dan kode sumber Anda. Draf formulir disimpan di browser perangkat ini hingga Anda mengatur ulang formulir atau menghapus data situs.
+        </p>
+        <p>
+          Tombol Buka WhatsApp meneruskan isi draf ke WhatsApp melalui tautan. Tim kami menerima pesan setelah Anda mengirimnya. Hindari memasukkan kata sandi, kunci akses, atau tautan berkas pribadi tanpa pembatasan akses.
         </p>
 
         <div className="terms-callout-box">
           <div className="terms-callout-header">
             <Lock size={18} />
-            <strong className="terms-callout-title">Protokol Sanitasi Data (Data Cleansing Policy):</strong>
+            <strong className="terms-callout-title">Penghapusan data pengujian</strong>
           </div>
           <p className="terms-callout-desc">
             Seluruh berkas pengujian, basis data dummy uji coba, dan kredensial sementara yang tersimpan di lingkungan sistem internal kami akan dibersihkan secara permanen pasca proyek dinyatakan lunas dan serah terima tuntas.
@@ -277,8 +280,8 @@ export default function TermsPrivacyPage() {
 2. Eksklusi Server: Software murni, tidak melayani sewa hosting/domain/cPanel.
 3. Kuota Revisi: Maksimal 3 kali mutlak (minor/mayor dihitung merata).
 4. Termin Pembayaran: DP 50% non-refundable & Pelunasan 50% sebelum serah terima berkas.
-5. Kerahasiaan: Jaminan kerahasiaan 100% & Data Cleansing Policy pasca serah terima.
-6. Garansi Kode: Bebas bug 7 hari kalender pasca rilis master.
+5. Kerahasiaan: Draf tersimpan di browser. Data pengujian dibersihkan setelah pelunasan dan serah terima.
+6. Garansi Kode: Perbaikan bug gratis selama 7 hari kalender setelah serah terima.
 7. Deliverables: Full Master Source Code (.zip), .sql relasional, dan SRS/SDD PDF.`;
 
   return (

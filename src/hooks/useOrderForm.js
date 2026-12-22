@@ -1,4 +1,3 @@
-import { formatWorkdays } from "../utils/displayFormat";
 import { sanitizeText, sanitizeUrl, sanitizePhone } from '../utils/securitySanitizer';
 import { recordActionAttempt } from '../utils/rateLimiter';
 import { useState, useMemo, useEffect } from 'react';
@@ -6,8 +5,6 @@ import { estimateProject } from '../utils/projectEstimate';
 import { PACKAGES } from '../data/catalogData';
 import { generateInquiryId, createWhatsAppPayload } from '../utils/documentEngine';
 import { useLocalStorage } from './useLocalStorage';
-import { createOrder } from '../utils/orderStorage';
-
 const INITIAL_FORM_STATE = {
   inquiryId: '',
   clientName: '',
@@ -17,7 +14,7 @@ const INITIAL_FORM_STATE = {
   selectedPackageId: 'umkm-katalog', // default popular
   projectCategory: 'UMKM & Bisnis',
   projectGoal: '',
-  functionalFeatures: ['Database MySQL & CRUD', 'Formulir Kontak / WA'],
+  functionalFeatures: [],
   customFeatures: '', // Fitur kustom yang diketik sendiri di luar list
   designReadiness: 'Belum Ada (Butuh Dibantu Rancangkan)',
   designReference: '',
@@ -43,8 +40,6 @@ export function useOrderForm(initialPackageId = null) {
   const formData = { ...INITIAL_FORM_STATE, ...draft };
   const [currentStep, setCurrentStep] = useState(1);
   const [errors, setErrors] = useState({});
-  const [isSubmitted, setIsSubmitted] = useState(false);
-
   // Sync initialPackageId if changed from package selector outside
   useEffect(() => {
     if (initialPackageId) {
@@ -134,6 +129,10 @@ export function useOrderForm(initialPackageId = null) {
       }
     }
 
+    if (stepNumber === 5 && formData.assetDriveUrl && !sanitizeUrl(formData.assetDriveUrl)) {
+      newErrors.assetDriveUrl = 'Gunakan tautan HTTP atau HTTPS tanpa nama pengguna dan kata sandi.';
+    }
+
     if (stepNumber === 7) {
       if (!formData.serverExclusionAgreed) {
         newErrors.serverExclusionAgreed = 'Anda wajib menyetujui dan memahami Kebijakan Eksklusi Server Aksara Tech.';
@@ -205,10 +204,8 @@ export function useOrderForm(initialPackageId = null) {
     });
     setCurrentStep(1);
     setErrors({});
-    setIsSubmitted(false);
   };
 
-    // Submit and launch WhatsApp
   const submitToWhatsApp = () => {
     if (!validateStep(7)) return;
 
@@ -225,12 +222,13 @@ export function useOrderForm(initialPackageId = null) {
       return;
     }
 
-        // 3. Sanitize inputs against XSS and SQL injection patterns
+    // 3. Sanitize inputs against XSS and SQL injection patterns
     const sanitizedData = {
       ...formData,
       clientName: sanitizeText(formData.clientName),
       clientPhone: sanitizePhone(formData.clientPhone),
       projectTitle: sanitizeText(formData.projectTitle),
+      designReference: sanitizeText(formData.designReference),
       projectGoal: sanitizeText(formData.projectGoal),
       customFeatures: sanitizeText(formData.customFeatures),
       customModuleRequest: sanitizeText(formData.customModuleRequest),
@@ -239,38 +237,6 @@ export function useOrderForm(initialPackageId = null) {
     };
 
     const waUrl = createWhatsAppPayload(sanitizedData, selectedPackage, selectedAddons, calculations);
-    setIsSubmitted(true);
-
-    // Register inquiry to central orderStorage database
-    try {
-      const activeInquiryId = sanitizedData.inquiryId || generateInquiryId();
-      createOrder({
-        id: activeInquiryId,
-        orderNumber: 'MENUNGGU-DP',
-        statusType: 'INQUIRY',
-        clientName: sanitizedData.clientName || activeInquiryId,
-        clientPhone: sanitizedData.clientPhone || '-',
-        clientEmail: sanitizedData.clientEmail || '-',
-        projectTitle: sanitizedData.projectTitle || 'Proyek Website Kustom Aksara Tech',
-        category: sanitizedData.projectCategory || 'UMKM & Bisnis',
-        packageId: selectedPackage.id,
-        packageName: selectedPackage.name,
-        packagePrice: selectedPackage.minPrice,
-        addons: selectedAddons.map(a => ({ name: a.name, price: a.minPrice })),
-        totalInvestment: calculations.minPrice,
-        dpAmount: calculations.dpMin,
-        dpStatus: 'MENUNGGU VERIFIKASI DP 50%',
-        orderDate: new Date().toLocaleDateString('id-ID', { dateStyle: 'long' }),
-        estimatedCompletion: formatWorkdays(calculations.minDays, calculations.maxDays),
-        currentStageNumber: 1,
-        revisionQuotaTotal: 3,
-        revisionQuotaUsed: 0,
-        developerNotes: 'Formulir brief teknis telah diajukan via website. Menunggu verifikasi DP termin 1 (50%) untuk memulai antrean pengerjaan.',
-        deliverablesPreview: selectedPackage.deliverables || ['Master Source Code (.zip)', 'Database Relasional (.sql)']
-      });
-    } catch {
-      // Storage fallback handled silently
-    }
 
     // Open WhatsApp in new tab
     window.open(waUrl, '_blank', 'noopener,noreferrer');
@@ -280,7 +246,6 @@ export function useOrderForm(initialPackageId = null) {
     formData,
     currentStep,
     errors,
-    isSubmitted,
     selectedPackage,
     selectedAddons,
     calculations,

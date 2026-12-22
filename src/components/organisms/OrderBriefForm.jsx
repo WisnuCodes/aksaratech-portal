@@ -14,7 +14,7 @@ const steps = [
   ["Kontak", "Kontak dan nama proyek", "Kami menggunakan data ini untuk menghubungi Anda dan menyiapkan penawaran."],
   ["Paket layanan", "Pilih paket layanan", "Bandingkan harga dan waktu pengerjaan. Estimasi biaya mengikuti pilihan Anda."],
   ["Tujuan", "Tujuan proyek", "Pilih kategori yang paling sesuai dengan penggunaan aplikasi."],
-  ["Fitur", "Fitur yang dibutuhkan", "Pilih semua fitur yang Anda perlukan. Kami akan meninjau cakupannya bersama Anda."],
+  ["Fitur", "Fitur yang dibutuhkan", "Pilih fitur yang Anda perlukan. Pilihan di sini tidak mengubah estimasi. Biaya tambahan dihitung pada langkah 6."],
   ["Materi dan desain", "Materi dan desain", "Beri tahu kami materi yang sudah tersedia dan tampilan yang Anda inginkan."],
   ["Layanan tambahan", "Layanan tambahan", "Lewati langkah ini jika paket utama sudah cukup. Pilihan tambahan akan masuk ke estimasi biaya."],
   ["Ringkasan", "Periksa permintaan Anda", "Pilih langkah sebelumnya untuk mengubah isian. Setelah Anda setuju, tinjau draf pesan di WhatsApp sebelum mengirimnya."]
@@ -104,7 +104,7 @@ export default function OrderBriefForm({ preselectedPackageId }) {
       <header className="brief-heading">
         <div>
           <h1>Mulai <span>proyek Anda</span></h1>
-          <p>Lengkapi kebutuhan proyek, lalu tinjau draf sebelum mengirimnya melalui WhatsApp.</p>
+          <p>Draf disimpan di browser ini. Tinjau isinya sebelum membuka WhatsApp dan hindari mencantumkan kata sandi.</p>
         </div>
         <img src="/project-brief.svg" width="232" height="128" alt=""/>
       </header>
@@ -197,7 +197,8 @@ export default function OrderBriefForm({ preselectedPackageId }) {
               {data.designReadiness?.startsWith("Belum Ada") ?
                 <p>Kami bisa membantu menyiapkan tata letak awal dan contoh konten. Anda belum perlu melampirkan berkas.</p> :
                 <label className="brief-field">Tautan materi (opsional)
-                  <input type="url" placeholder="https://drive.google.com/..." {...bind("assetDriveUrl")}/>
+                  <input type="url" placeholder="https://drive.google.com/..." aria-invalid={!!errors.assetDriveUrl} {...bind("assetDriveUrl")}/>
+                  {errors.assetDriveUrl && <small role="alert">{errors.assetDriveUrl}</small>}
                   <small>Bagikan tautan Google Drive, Dropbox, Figma, atau OneDrive dengan izin lihat untuk tim kami.</small>
                 </label>
               }
@@ -231,7 +232,7 @@ export default function OrderBriefForm({ preselectedPackageId }) {
               <Review data={data} pkg={pkg} addons={selectedAddons} costs={calculations}/>
               <p>Garansi perbaikan bug kode berlaku selama 7 hari kalender.</p>
               {agreement("serverExclusionAgreed","Saya memahami bahwa sewa hosting, pembelian domain, dan pemeliharaan server fisik atau cloud tidak termasuk dalam layanan Aksara Tech.")}
-              {agreement("termsAgreed","Saya menyetujui ketentuan layanan Aksara Tech, termasuk maksimal 3 kali revisi, DP 50% yang tidak dapat dikembalikan setelah pengerjaan kode dimulai, dan jaminan kerahasiaan data 100%.")}
+              {agreement("termsAgreed","Saya menyetujui ketentuan layanan Aksara Tech, termasuk maksimal 3 kali revisi, DP 50% yang tidak dapat dikembalikan setelah pengerjaan kode dimulai, dan kebijakan privasi.")}
             </>}
           </div>
           <div className="brief-actions">

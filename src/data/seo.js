@@ -22,7 +22,10 @@ export const pages = {
 export function metadata(path) {
   path = path.replace(/\/$/, "") || "/";
   const page = pages[path];
-  const [title, description] = page || ["Halaman internal | Aksara Tech", "Aksara Tech"];
+  const errorTitle = /^\/(?:error(?:\/|$)|500$|503$)/.test(path)
+    ? "Terjadi kesalahan"
+    : "404 · Halaman tidak ditemukan";
+  const [title, description] = page || [errorTitle + " | Aksara Tech", errorTitle];
   return {
     title, description,
     canonical: origin + path,

@@ -29,7 +29,7 @@ export default function seoPlugin() {
       handler({ dir }) {
         const html = readFileSync(join(dir, "index.html"), "utf8");
         const paths = Object.keys(pages);
-        for (const path of [...paths.slice(1), "/admin", "/404", "/500", "/503", "/error"]) {
+        for (const path of [...paths.slice(1), "/404", "/500", "/503", "/error"]) {
           writeFileSync(join(dir, path.slice(1).replace("/", "-") + ".html"), renderHead(html, path));
         }
         const urls = paths.map(path => "  <url><loc>" + origin + path + "</loc></url>").join("\n");

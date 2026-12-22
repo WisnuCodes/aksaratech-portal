@@ -23,19 +23,13 @@ export function sanitizeText(str) {
 
 export function sanitizeUrl(url) {
   if (typeof url !== 'string') return '';
-  const trimmed = url.trim();
-
-  // Allow only legitimate http or https protocols (strictly blocks javascript:, vbscript:, and data: schemes)
-  if (/^https?:\/\/[a-zA-Z0-9\-._~:/?#[\]@!$&'()*+,;=]+$/i.test(trimmed)) {
-    return trimmed;
+  try {
+    const link = new URL(url.trim());
+    if (!["http:", "https:"].includes(link.protocol) || link.username || link.password) return "";
+    return link.href;
+  } catch {
+    return "";
   }
-
-  // If user pasted a drive/cloud link without protocol prefix, normalize safely
-  if (/^(?:drive\.google\.com|dropbox\.com|onedrive\.live\.com)\//i.test(trimmed)) {
-    return `https://${trimmed}`;
-  }
-
-  return '';
 }
 
 export function sanitizePhone(phone) {

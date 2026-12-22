@@ -13,22 +13,20 @@
 
   # Static metadata for public routes
   RewriteRule ^paket/(landing-page|umkm-katalog|company-profile|e-commerce|skripsi-akademik|tugas-kuliah-harian)/?$ /paket-$1.html [L]
-  RewriteRule ^(paket|portofolio|simulasi|panduan|glosarium|tentang|alur-sop|eksklusi-server|faq|ketentuan|pesan|admin|404|500|503)/?$ /$1.html [L]
+  RewriteRule ^(paket|portofolio|simulasi|panduan|glosarium|tentang|alur-sop|eksklusi-server|faq|ketentuan|pesan|404|500|503)/?$ /$1.html [L]
   RewriteRule ^error(/.*)?$ /error.html [L]
 
-  # 2. React Router SPA Fallback Routing
-  # Direct physical files/directories are served; all other requests route to index.html
-  RewriteRule ^index\.html$ - [L]
-  RewriteCond %{REQUEST_FILENAME} !-f
-  RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteRule . /index.html [L]
+  ErrorDocument 404 /404.html
 </IfModule>
 
 # 3. HTTP Security Headers
 <IfModule mod_headers.c>
   Header always set X-Content-Type-Options "nosniff"
   Header always set X-Frame-Options "DENY"
-  Header always set X-XSS-Protection "1; mode=block"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'sha256-g7a1iYMXxcY42HZIPJf/47SDrU2XEDX7aYmDg1jocgc=' 'sha256-YCzPywhBYfHNRmqFcFwW3I+a8RyOjZK2P24PVv/PxI4=' 'sha256-dyK+KwK9m5m8Vg9b0YlQf8D8eLneEa6fwYd1ChE+BaA='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"
+  <Files "sw.js">
+    Header set Cache-Control "no-cache"
+  </Files>
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
 </IfModule>
@@ -47,6 +45,6 @@
   ExpiresByType image/png "access plus 1 year"
   ExpiresByType image/svg+xml "access plus 1 year"
   ExpiresByType text/css "access plus 1 month"
-  ExpiresByType application/javascript "access plus 1 month"
+  ExpiresByType application/javascript "access plus 0 seconds"
 </IfModule>
 

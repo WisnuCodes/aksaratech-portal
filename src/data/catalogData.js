@@ -318,7 +318,7 @@ export const WORKFLOW_STEPS = [
   {
     step: 4,
     title: "Pembayaran DP 50% & Pemrosesan Kode Program",
-    desc: "Penulisan source code, database (.sql), dan dokumen rekayasa formal (SRS/SDD/UML) resmi dimulai setelah penerimaan Uang Muka (DP) minimum 50% dari total nilai penawaran."
+    desc: "Penulisan source code, database (.sql), dan dokumen rekayasa formal (SRS/SDD/UML) resmi dimulai setelah penerimaan uang muka (DP) 50% dari total nilai penawaran."
   }
 ];
 
@@ -365,7 +365,7 @@ export const FAQS = [
     category: "Timeline",
     badge: "Estimasi Waktu",
     q: "Berapa lama estimasi pengerjaan proyek?",
-    a: "Estimasi waktu pengerjaan berkisar antara 1 hingga 10 hari kerja, tergantung paket yang dipilih (Tugas Kuliah Harian: 1–3 hari, Landing Page: 3–5 hari, UMKM: 4–7 hari, Compro: 5–8 hari, E-Commerce: 6–9 hari, Skripsi/Akademik: 5–10 hari).",
+    a: "Paket dasar memerlukan 1–10 hari kerja. Layanan tambahan dapat memperpanjang jadwal. Estimasi per paket (Tugas Kuliah Harian: 1–3 hari, Landing Page: 3–5 hari, UMKM: 4–7 hari, Compro: 5–8 hari, E-Commerce: 6–9 hari, Skripsi/Akademik: 5–10 hari).",
     highlight: "1 HINGGA 10 HARI KERJA",
     takeaway: "Timeline transparan dan terpantau dengan tahapan terukur: Kick-off, Development, Preview, dan Final Delivery.",
     takeawayType: "primary"
@@ -385,9 +385,9 @@ export const FAQS = [
     category: "Keamanan",
     badge: "Kerahasiaan Data",
     q: "Apakah data dan kode sumber proyek saya dijamin aman?",
-    a: "Ya, 100% Confidentiality. Kami menjamin kerahasiaan penuh atas identitas, materi proyek, dan kode sumber Anda. Sesuai Data Cleansing Policy kami, seluruh berkas pendukung dan kredensial pengujian di sistem internal kami akan dibersihkan secara berkala pasca proyek dinyatakan lunas dan serah terima tuntas.",
-    highlight: "100% CONFIDENTIAL & DATA CLEANSING",
-    takeaway: "Kerahasiaan identitas dan integritas kode terjamin mutlak. Berkas pengujian dibersihkan berkala pasca serah terima.",
+    a: "Kami menjaga kerahasiaan materi dan kode sumber proyek. Draf disimpan di browser Anda. Saat membuka WhatsApp, isi draf diteruskan ke WhatsApp. Tim kami menerima pesan setelah Anda mengirimnya.",
+    highlight: "Kerahasiaan proyek",
+    takeaway: "Atur ulang formulir jika memakai perangkat bersama. Jangan cantumkan kata sandi dalam brief.",
     takeawayType: "success"
   },
   {

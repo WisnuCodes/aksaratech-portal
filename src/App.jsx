@@ -26,7 +26,6 @@ const WorkflowPage = lazy(() => import('./pages/WorkflowPage'));
 const OrderBriefPage = lazy(() => import('./pages/OrderBriefPage'));
 const FAQPage = lazy(() => import('./pages/FAQPage'));
 const TermsPrivacyPage = lazy(() => import('./pages/TermsPrivacyPage'));
-const AdminDashboardPage = lazy(() => import('./pages/AdminDashboardPage'));
 const ErrorPage = lazy(() => import('./pages/ErrorPage'));
 
 // Scroll to top on route change
@@ -105,9 +104,8 @@ function AppContent() {
   if (location.pathname === "/paket" && location.hash === "#kalkulator") {
     return <Navigate to={"/simulasi" + location.search} replace/>;
   }
-  const isAdminPage = location.pathname === "/admin";
   const currentPath = location.pathname.replace(/\/$/, "") || "/";
-  const isErrorPage = !isAdminPage && !Object.hasOwn(pages, currentPath);
+  const isErrorPage = !Object.hasOwn(pages, currentPath);
 
   return (
     <div className="app-layout" style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
@@ -116,10 +114,10 @@ function AppContent() {
       {!isErrorPage && <ScrollEnhancements />}
 
       {/* Full-width sticky Navbar - only rendered for standard portal pages */}
-      {!isErrorPage && !isAdminPage && <Navbar />}
+      {!isErrorPage && <Navbar />}
 
       {/* Multi-page Dynamic Body with Suspense code splitting */}
-      <main id="main-content" tabIndex={-1} className={isAdminPage ? undefined : "studio-main"} style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
+      <main id="main-content" tabIndex={-1} className="studio-main" style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
         <Suspense fallback={<PageSkeleton />}>
           <Routes>
             <Route path="/" element={<HomePage />} />
@@ -137,7 +135,6 @@ function AppContent() {
             <Route path="/lacak" element={<Navigate to="/pesan" replace />} />
             <Route path="/faq" element={<FAQPage />} />
             <Route path="/ketentuan" element={<TermsPrivacyPage />} />
-            <Route path="/admin" element={<AdminDashboardPage />} />
             <Route path="/error" element={<ErrorPage defaultCode={404} />} />
             <Route path="/error/:code" element={<ErrorPage />} />
             <Route path="/404" element={<ErrorPage defaultCode={404} />} />
@@ -150,7 +147,7 @@ function AppContent() {
       </main>
 
       {/* Corporate Footer - only rendered for standard portal pages */}
-      {!isErrorPage && !isAdminPage && <Footer />}
+      {!isErrorPage && <Footer />}
     </div>
   );
 }

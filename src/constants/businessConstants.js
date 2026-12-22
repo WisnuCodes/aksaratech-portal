@@ -32,10 +32,3 @@ export const PRICE_BOUNDARIES = {
   ADDON_MIN: 35000,
   ADDON_MAX: 75000,
 };
-
-export const DOCUMENT_PREFIXES = {
-  INQUIRY: "INQ-AT",
-  OFFER: "OFFER-AT",
-  INVOICE: "INV-AT",
-  ORDER: "ORD-AT",
-};

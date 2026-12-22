@@ -49,7 +49,7 @@ Antarmuka menggunakan React 19, React Router 7, Vite 8, CSS, dan ilustrasi SVG l
 
 Daftar [teknologi layanan](https://aksaratech-portal.vercel.app/tentang#teknologi) mencakup pilihan untuk proyek klien, termasuk Rust, Next.js, dan MongoDB. Dependensi portal tercantum di [package.json](package.json).
 
-Draf formulir disimpan di `localStorage` pada perangkat pengguna. Menghapus data situs juga menghapus draf. Tombol WhatsApp membuka pesan yang masih bisa ditinjau dan diedit sebelum dikirim.
+Draf formulir disimpan di `localStorage` pada perangkat pengguna. Menghapus data situs juga menghapus draf. Tombol WhatsApp membuka pesan yang masih bisa ditinjau dan diedit sebelum dikirim. Portal tidak mencatat pesanan di basis data atau menyinkronkan brief ke layanan lain. Tim menerima pesan setelah pengguna mengirimnya melalui WhatsApp.
 
 ### Panduan pemeliharaan
 
@@ -67,7 +67,7 @@ Draf formulir disimpan di `localStorage` pada perangkat pengguna. Menghapus data
 
 ## Pengujian
 
-Jalankan `npm run lint -- src`, `npm run build`, lalu `npm run preview`. Pada hasil build, periksa alur berikut.
+Jalankan `npm test`, `npm run lint -- src tests`, `npm run build`, lalu `npm run preview`. Pada hasil build, periksa alur berikut.
 
 - Buka tautan langsung ke detail paket dan muat ulang halaman.
 - Pilih paket di simulasi, ubah layanan tambahan, lalu periksa total serta pembagian pembayaran.
@@ -81,7 +81,7 @@ Lihat [arsip audit Lighthouse](docs/audit.md) untuk delapan halaman publik dan [
 
 Jalankan `npm run build` lalu publikasikan isi `dist/`. Konfigurasi rute tersedia untuk [Vercel](vercel.json) dan [Apache](public/.htaccess).
 
-Jika domain berubah, perbarui alamat situs di [seo.js](src/data/seo.js), [index.html](index.html), [robots.txt](public/robots.txt), dan [documentEngine.js](src/utils/documentEngine.js). Setelah build, periksa tautan langsung ke halaman paket dan gambar pratinjau [Open Graph](public/social/beranda.jpg).
+Jika domain berubah, perbarui alamat situs di [seo.js](src/data/seo.js), [index.html](index.html), dan [robots.txt](public/robots.txt). Setelah build, periksa tautan langsung ke halaman paket dan gambar pratinjau [Open Graph](public/social/beranda.jpg).
 
 ---
 

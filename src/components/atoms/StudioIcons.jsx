@@ -30,8 +30,6 @@ export const ExternalLink = props => draw(props, "M13 3h8v8m0-8L10 14M8 5H5q-2 0
 export const List = props => draw(props, "M9 5h12M9 12h12M9 19h12M3 5h1m-1 7h1m-1 7h1");
 export const LayoutGrid = props => draw(props, "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z","M3 3h7v7H3zM14 14h7v7h-7z");
 export const Search = props => draw(props, "M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0ZM16 16l5.5 5.5","M18 10.5a7.5 7.5 0 0 1-15 0Z");
-export const Loader2 = props => draw(props, "M12 2A10 10 0 1 1 2 12M3 8l.2-.5");
-export const Play = props => draw(props, "M6 3.5 21 12 6 20.5Z","M6 3.5 21 12 6 20.5Z");
 export const Star = props => draw(props, "m12 2 3.1 6.4 7 1-5 5 .9 7-6-3.3-6 3.3.9-7-5-5 7-1Z");
 
 // Time, trust and feedback
@@ -56,9 +54,7 @@ const page = "M5 2h10l5 5v15H5ZM14 2v6h6";
 const fold = "M14 2v6h6Z";
 export const FileText = props => draw(props, page+"M9 12h7m-7 4h5",fold);
 export const FileCheck = props => draw(props, page+"M9 15l2.3 2.2L16 12",fold);
-export const FileCheck2 = FileCheck;
 export const FileCode2 = props => draw(props, page+"M10 12l-2.5 3 2.5 3m5-6 2.5 3-2.5 3",fold);
-export const FileSpreadsheet = props => draw(props, page+"M9 12h7v6H9Zm0 3h7m-3.5-3v6",fold);
 export const Files = props => draw(props, "M8 2h9l4 4v12H8ZM3 6v16h13M12 9h5m-5 4h3","M3 6h5v12h8v4H3Z");
 export const Copy = props => draw(props, "M9 8h10q2 0 2 2v9q0 2-2 2H9q-2 0-2-2v-9q0-2 2-2ZM3 16V3h13","M7 8h14v13H7Z");
 export const Printer = props => draw(props, "M6 8V3h12v5M6 17H2V8h20v9h-4M6 14h12v7H6Zm11-3h1","M2 8h20v6H2Z");
@@ -71,14 +67,8 @@ export const Building = props => draw(props, "M2 22h20M4 22V5l10-3v20m0-13 6 2v1
 // Communication and editing
 export const MessageCircle = props => draw(props, "M12 3C6 3 2 6.4 2 11.5q0 4 3.5 6.5L4 22l6-2q12 1 12-8.5C22 6.4 18 3 12 3ZM8 11.5h.1m3.9 0h.1m3.9 0h.1","M4 22l2-5 13 1-9 2Z");
 export const Send = props => draw(props, "M2 10 22 2l-8 20-3-9ZM11 13 22 2","M11 13 22 2l-8 20Z");
-export const Phone = props => draw(props, "M3 4l5-2 3 6-3 3q2 4 6 5l2-3 6 3-2 5C10 23 1 14 3 4Z");
-export const Share2 = props => draw(props, "M8 11l8-5m-8 7 8 5M8 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0ZM22 5a3 3 0 1 1-6 0 3 3 0 1 1 6 0Zm0 14a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z");
-export const Edit3 = props => draw(props, "M3 21l1-5L17 3l4 4L8 20ZM14 6l4 4m-5 11h8","M3 21l1-5L17 3l4 4L8 20Z");
 export const Trash2 = props => draw(props, "M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7","M5 6h14l-1 15H6Z");
-export const Eye = props => draw(props, "M2 12Q12-3 22 12 12 27 2 12ZM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z");
 export const Save = props => draw(props, "M3 3h14l4 4v14H3ZM8 3v5h7V3M7 21v-8h10v8","M7 13h10v8H7Z");
-export const LogOut = props => draw(props, "M10 3H3v18h7M9 12h13m-5-5 5 5-5 5");
-export const FolderPlus = props => draw(props, "M2 5h8l3 3h9v12H2ZM12 11v6m-3-3h6","M2 8h20v12H2Z");
 
 // Software and infrastructure
 export const Code2 = props => draw(props, "M7 6 1.8 12 7 18M17 6l5.2 6-5.2 6M14 3l-4 18");
@@ -89,7 +79,6 @@ export const Database = props => draw(props, "M3 6a9 3.5 0 1 1 18 0 9 3.5 0 1 1-
 export const Terminal = props => draw(props, "M2 4h20v16H2ZM6 9l3 3-3 3m6 0h5","M2 4h20v16H2Z");
 export const Activity = props => draw(props, "M1 13h5l4-10 4 18 4-10 2 2h3");
 export const GitBranch = props => draw(props, "M6 3v12m3 3q10 0 10-9M9 18a3 3 0 1 1-6 0 3 3 0 1 1 6 0ZM22 6a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z");
-export const GitCommit = props => draw(props, "M1 12h6m10 0h6M7 12a5 5 0 1 1 10 0 5 5 0 1 1-10 0Z");
 export const Globe = props => draw(props, ring+"M2 12h20M12 2q-9 10 0 20 9-10 0-20",ring);
 const sky = "M6 18C0 18 0 9 6 9 8 1 19 3 19 10c5 1 4 8-1 8";
 export const Cloud = props => draw(props, sky+"Z",sky);
