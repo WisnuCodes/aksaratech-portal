@@ -1,4 +1,5 @@
-import { notify } from "../utils/notify";
+import WhatsAppIcon from "../components/atoms/WhatsAppIcon";
+import CopyButton from "../components/molecules/CopyButton";
 import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import './terms.css';
@@ -9,11 +10,8 @@ import {
   RefreshCw,
   Lock,
   CheckCircle2,
-  Copy,
-  Check,
   Printer,
   ChevronRight,
-  MessageCircle,
   FileCheck,
   CreditCard,
   Building,
@@ -86,7 +84,7 @@ const sections = [
 
         <div className="terms-callout-box subtle">
           <p className="terms-callout-desc">
-            <strong>Software Maintenance Harian (Rp 50.000/hari):</strong> Murni terbatas pada pemeliharaan baris kode, penanganan error logika, refactoring script, dan penyesuaian fungsi aplikasi — <em>bukan</em> pemeliharaan mesin server fisik atau cloud pihak ketiga.
+            <strong>Software Maintenance Harian (Rp50.000/hari):</strong> Murni terbatas pada pemeliharaan baris kode, penanganan error logika, refactoring script, dan penyesuaian fungsi aplikasi — <em>bukan</em> pemeliharaan mesin server fisik atau cloud pihak ketiga.
           </p>
         </div>
       </div>
@@ -264,7 +262,7 @@ const sections = [
 
 export default function TermsPrivacyPage() {
   const [active, setActive] = useState("all");
-  const [status, setStatus] = useState("");
+
   const layout = useRef(null);
 
   function choose(id) {
@@ -274,8 +272,7 @@ export default function TermsPrivacyPage() {
     }
   }
 
-  async function copySummary() {
-    const summary = `[KETENTUAN LAYANAN RESMI AKSARA TECH]
+  const summary = `[KETENTUAN LAYANAN RESMI AKSARA TECH]
 1. Kontak Tunggal: WA ${BUSINESS_INFO.phoneDisplay} (${BUSINESS_INFO.phoneInternational})
 2. Eksklusi Server: Software murni, tidak melayani sewa hosting/domain/cPanel.
 3. Kuota Revisi: Maksimal 3 kali mutlak (minor/mayor dihitung merata).
@@ -283,15 +280,6 @@ export default function TermsPrivacyPage() {
 5. Kerahasiaan: Jaminan kerahasiaan 100% & Data Cleansing Policy pasca serah terima.
 6. Garansi Kode: Bebas bug 7 hari kalender pasca rilis master.
 7. Deliverables: Full Master Source Code (.zip), .sql relasional, dan SRS/SDD PDF.`;
-    try {
-      await navigator.clipboard.writeText(summary);
-      setStatus("Tersalin");
-      notify("Ringkasan ketentuan disalin");
-    } catch {
-      setStatus("Gagal menyalin");
-      notify("Tidak dapat menyalin ringkasan.", true);
-    }
-  }
 
   return (
     <div className="terms-page">
@@ -304,11 +292,8 @@ export default function TermsPrivacyPage() {
             <h1>Ketentuan layanan <br/><span>dan kebijakan privasi</span></h1>
             <p>Pelajari cakupan layanan, pembayaran, revisi, dan cara Aksara Tech menjaga data serta hak Anda atas kode sumber.</p>
             <div className="terms-actions">
-              <button type="button" onClick={copySummary} onBlur={() => setStatus("")}>
-                {status === "Tersalin" ? <Check size={17}/> : <Copy size={17}/>}
-                <span>{status || "Salin ringkasan"}</span>
-              </button>
-              <button type="button" onClick={() => window.print()}><Printer size={17}/>Cetak</button>
+              <CopyButton data-action="primary" text={summary} message="Ringkasan ketentuan disalin">Salin ringkasan</CopyButton>
+              <button data-action="secondary" type="button" onClick={() => window.print()}><Printer size={17}/>Cetak</button>
             </div>
           </div>
           <img src="/terms-document.svg" alt="" width="390" height="280"/>
@@ -348,8 +333,8 @@ export default function TermsPrivacyPage() {
           <section className="terms-acceptance">
             <h2>Persetujuan ketentuan layanan</h2>
             <p>Dengan mengirimkan lembar brief kebutuhan dan menyelesaikan pembayaran Uang Muka (DP 50%), Klien dinyatakan telah membaca, memahami, dan menyetujui seluruh ketentuan tata kelola operasional Aksara Tech di atas secara mutlak.</p>
-            <a href={"https://wa.me/"+BUSINESS_INFO.waNumber+"?text=Halo%20Aksara%20Tech,%20saya%20ingin%20berkonsultasi%20terkait%20Ketentuan%20Layanan%20dan%20SOP%20Kerja."}
-              target="_blank" rel="noopener noreferrer"><MessageCircle size={18}/>Tanya via WhatsApp</a>
+            <a data-action="contact" href={"https://wa.me/"+BUSINESS_INFO.waNumber+"?text=Halo%20Aksara%20Tech,%20saya%20ingin%20berkonsultasi%20terkait%20Ketentuan%20Layanan%20dan%20SOP%20Kerja."}
+              target="_blank" rel="noopener noreferrer"><WhatsAppIcon/>Tanya via WhatsApp</a>
           </section>
         </div>
       </div>

@@ -1,10 +1,51 @@
-﻿import { notify } from "../utils/notify";
+﻿import CopyButton from "../components/molecules/CopyButton";
 import { useEffect, useState } from "react";
 import { Link, useLocation, useParams } from "react-router-dom";
-import { ArrowLeft, ChevronDown, Copy, MessageCircle, RefreshCw, WifiOff } from "../components/atoms/StudioIcons";
 import { getHttpError } from "../data/httpErrorCatalog";
 import { BUSINESS_INFO } from "../data/catalogData";
 import "./error-page.css";
+
+import {
+  ArrowLeft, ChevronDown, RefreshCw, WifiOff,
+  AlertCircle, KeyRound, CreditCard, Lock, ArrowRight, FileText, Globe, Clock,
+  GitBranch, Trash2, List, FileCheck, CloudUpload, ExternalLink, Files, Calculator,
+  MessageCircle, Send, FileCode2, Database, Layers, History, ArrowUp, Activity,
+  ShieldCheck, Server, Puzzle, CloudOff, Wrench, Clock3, CodeXml, Terminal,
+  Save, RotateCcw, Plus, ArrowDown
+} from "../components/atoms/StudioIcons";
+
+function Teapot() {
+  return <path d="M22 36h37v12q0 12-18 12T22 48V36l-9-8 3 17 6 3m37-10q18-9 9 6l-9 5M27 31h27m-14-6h2" fill="none" stroke="white" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round"/>;
+}
+
+const symbols = {
+  400:AlertCircle, 401:KeyRound, 402:CreditCard, 403:Lock, 405:ArrowRight,
+  406:FileText, 407:Globe, 408:Clock, 409:GitBranch, 410:Trash2, 411:List,
+  412:FileCheck, 413:CloudUpload, 414:ExternalLink, 415:Files, 416:Calculator,
+  417:MessageCircle, 418:Teapot, 421:Send, 422:FileCode2, 423:Database, 424:Layers, 425:History,
+  426:ArrowUp, 428:RefreshCw, 429:Activity, 431:CodeXml, 451:ShieldCheck,
+  500:Server, 501:Puzzle, 502:CloudOff, 503:Wrench, 504:Clock3, 505:Terminal,
+  506:ArrowDown, 507:Save, 508:RotateCcw, 510:Plus, 511:WifiOff
+};
+
+function StatusDrawing({code}) {
+  const SymbolIcon = symbols[code] || AlertCircle;
+  return (
+    <g strokeLinejoin="round">
+      <rect x="54" y="39" width="372" height="143" rx="20" fill="#123b96"/>
+      <rect x="54" y="31" width="372" height="143" rx="20" fill="#f8fbff" stroke="#8bb5ff" strokeWidth="2"/>
+      <path d="M54 65h372" stroke="#bdd3f7" strokeWidth="2"/>
+      {[76,91,106].map(x=><circle key={x} cx={x} cy="49" r="4" fill={x===76?"#ffbe1a":"#a6c4fb"}/>)}
+      <path d="M322 49h80" stroke="#c1d6fb" strokeWidth="8" strokeLinecap="round"/>
+      <text x="87" y="151" fontSize="92" fontWeight="780" letterSpacing="-4" fill="#1655e6">{code}</text>
+      <g transform="translate(302 79)">
+        <rect width="82" height="82" rx="18" fill={code>=500?"#102650":"#1655e6"}/>
+        <SymbolIcon x="17" y="17" size={48} color="white" strokeWidth={1.65}/>
+        <circle cx="76" cy="5" r="12" fill="#ffca32" stroke="white" strokeWidth="3"/>
+      </g>
+    </g>
+  );
+}
 
 const messages = {
   404: ["Halaman tidak ditemukan", "Tautan ini mungkin sudah berubah atau alamatnya kurang tepat. Periksa kembali alamatnya atau kembali ke beranda."],
@@ -47,7 +88,7 @@ function ErrorArtwork({ code }) {
           <path d="M214 121q13-12 26 0" stroke="#102e69" strokeWidth="5" fill="none" strokeLinecap="round"/>
         </>
       ) : (
-        <text x="240" y="160" textAnchor="middle" fontSize="158" fontWeight="800" letterSpacing="-7" fill="#1655e6">{code}</text>
+        <StatusDrawing code={code}/>
       )}
     </svg>
   );
@@ -77,17 +118,12 @@ export default function ErrorPage({ defaultCode = 404, customError = null, onRes
     };
   }, []);
 
-  async function copyLog() {
-    try {
-      await navigator.clipboard.writeText(JSON.stringify({
-        incidentId, httpStatus: error.code, errorName: error.name, category: error.category,
-        rfcSpec: error.rfcSpec, targetEndpoint: location.pathname, timestamp: timestamp.toISOString(),
-        localTimeWIB, networkState, causes: error.possibleCauses, actions: error.recommendedActions
-      }, null, 2));
-      notify("Log disalin");
-    } catch {
-      notify("Salin detail secara manual", true);
-    }
+  function logText() {
+    return JSON.stringify({
+      incidentId, httpStatus: error.code, errorName: error.name, category: error.category,
+      rfcSpec: error.rfcSpec, targetEndpoint: location.pathname, timestamp: timestamp.toISOString(),
+      localTimeWIB, networkState, causes: error.possibleCauses, actions: error.recommendedActions
+    }, null, 2);
   }
 
   return (
@@ -108,8 +144,8 @@ export default function ErrorPage({ defaultCode = 404, customError = null, onRes
         <p>{description}</p>
         {!online && <p className="error-offline" role="status"><WifiOff size={18}/>Periksa koneksi internet Anda.</p>}
         <div className="error-actions">
-          <Link to="/" onClick={onReset || undefined}><ArrowLeft size={18}/>Kembali ke beranda</Link>
-          <button onClick={onReset || (() => window.location.reload())}><RefreshCw size={17}/>Muat ulang</button>
+          <Link data-action="primary" to="/" onClick={onReset || undefined}><ArrowLeft size={18}/>Kembali ke beranda</Link>
+          <button data-action="secondary" onClick={onReset || (() => window.location.reload())}><RefreshCw size={17}/>Muat ulang</button>
         </div>
         <details className="error-details">
           <summary>Detail teknis <ChevronDown size={17}/></summary>
@@ -122,7 +158,7 @@ export default function ErrorPage({ defaultCode = 404, customError = null, onRes
               <dt>Koneksi</dt><dd>{networkState} · {localTimeWIB}</dd>
               <dt>Referensi</dt><dd>{error.rfcSpec}</dd>
             </dl>
-            <button onClick={copyLog} aria-live="polite"><Copy size={16}/>Salin log</button>
+            <CopyButton text={logText} message="Log disalin">Salin log</CopyButton>
           </div>
         </details>
       </section>

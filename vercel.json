@@ -31,7 +31,8 @@
     }
   ],
   "rewrites": [
-    { "source": "/:page(paket|tentang|alur-sop|eksklusi-server|faq|ketentuan|pesan|admin|404|500|503)", "destination": "/:page.html" },
+    { "source": "/paket/:slug(landing-page|umkm-katalog|company-profile|e-commerce|skripsi-akademik|tugas-kuliah-harian)", "destination": "/paket-:slug.html" },
+    { "source": "/:page(paket|portofolio|simulasi|panduan|glosarium|tentang|alur-sop|eksklusi-server|faq|ketentuan|pesan|admin|404|500|503)", "destination": "/:page.html" },
     { "source": "/error/:path*", "destination": "/error.html" },
     {
       "source": "/(.*)",

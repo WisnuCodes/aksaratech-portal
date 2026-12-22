@@ -15,7 +15,7 @@ export function useScrollAnimation() {
     if (typeof window === 'undefined') return;
 
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const selector = '.reveal-on-scroll, .reveal-stagger, .reveal-fade, .reveal-scale, .counter-tick';
+    const selector = '.reveal-on-scroll, .reveal-stagger, .reveal-fade, .reveal-scale, .counter-tick, .home-page > :is(.studio-band, .studio-close) > .container';
     const elements = document.querySelectorAll(selector);
 
     const animateCounter = (el) => {

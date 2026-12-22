@@ -1,3 +1,4 @@
+import { formatPriceRange as price, formatWorkdays } from "../../utils/displayFormat";
 import AnimatedPrice from "../molecules/AnimatedPrice";
 import { useRef, useEffect } from "react";
 import { ArrowLeft, ArrowRight, Check, RotateCcw, Printer, Send, Wallet } from "../atoms/StudioIcons";
@@ -32,9 +33,7 @@ const featureOptions = [
   "Laporan & Rekapitulasi Data (Cetak / Ekspor)", "Optimasi SEO On-Page Dasar"
 ];
 
-function price(min, max) {
-  return min === max ? formatRupiah(min) : formatRupiah(min) + " – " + formatRupiah(max);
-}
+
 
 function Choice({ selected, onClick, children }) {
   return (
@@ -56,7 +55,7 @@ function Review({ data, pkg, addons, costs }) {
     ["Referensi", data.designReference], ["Modul khusus", data.customModuleRequest],
     ["Catatan", data.specialNotes], ["Paket", pkg.name + " · " + price(pkg.minPrice,pkg.maxPrice)],
     ...addons.map(item => [item.name,price(item.minPrice,item.maxPrice)]),
-    ["Pengerjaan", costs.minDays + "–" + costs.maxDays + " hari kerja"],
+    ["Pengerjaan", formatWorkdays(costs.minDays, costs.maxDays)],
     ["Total estimasi", price(costs.minPrice,costs.maxPrice)],
     ["Terbilang", costs.minPrice === costs.maxPrice && terbilangRupiah(costs.minPrice)],
     ["DP 50%", price(costs.dpMin,costs.dpMax)],
@@ -160,7 +159,7 @@ export default function OrderBriefForm({ preselectedPackageId }) {
                 {PACKAGES.map(item => (
                   <Choice key={item.id} selected={data.selectedPackageId===item.id} onClick={() => updateField("selectedPackageId",item.id)}>
                     {item.name}<b>{price(item.minPrice,item.maxPrice)}</b>
-                    <small>{item.minDays}–{item.maxDays} hari kerja · Hingga 3 revisi</small>
+                    <small>{formatWorkdays(item.minDays, item.maxDays)} · Hingga 3 revisi</small>
                     <small>{item.description}</small>
                   </Choice>
                 ))}
@@ -207,7 +206,7 @@ export default function OrderBriefForm({ preselectedPackageId }) {
                 {data.designPreference ? <>
                   <DesignStudio value={data.designPreference} onChange={value=>updateField("designPreference",value)}/>
                   <button type="button" onClick={()=>updateField("designPreference",null)}>Hapus preferensi</button>
-                </> : <div><button type="button" onClick={()=>updateField("designPreference",preset())}>Coba gaya dan warna</button></div>}
+                </> : <div><button data-action="secondary" type="button" onClick={()=>updateField("designPreference",preset())}>Coba gaya dan warna</button></div>}
               </div>
               {note("designReference","Referensi desain (opsional)","Warna, gaya visual, atau situs yang Anda sukai.")}
             </>}
@@ -236,10 +235,10 @@ export default function OrderBriefForm({ preselectedPackageId }) {
             </>}
           </div>
           <div className="brief-actions">
-            {currentStep > 1 ? <button type="button" onClick={prevStep}><ArrowLeft size={17}/>Kembali</button> : <small>* Wajib diisi</small>}
+            {currentStep > 1 ? <button data-action="secondary" type="button" onClick={prevStep}><ArrowLeft size={17}/>Kembali</button> : <small>* Wajib diisi</small>}
             {currentStep === steps.length ?
-              <button type="submit" className="brief-primary"><Send size={17}/>Buka WhatsApp</button> :
-              <button type="submit" className="brief-primary">Lanjut ke {steps[currentStep][0].toLowerCase()} <ArrowRight size={18}/></button>}
+              <button data-action="primary" type="submit" className="brief-primary"><Send size={17}/>Buka WhatsApp</button> :
+              <button data-action="primary" type="submit" className="brief-primary">Lanjut ke {steps[currentStep][0].toLowerCase()} <ArrowRight size={18}/></button>}
           </div>
         </form>
       </section>
@@ -247,8 +246,8 @@ export default function OrderBriefForm({ preselectedPackageId }) {
         <h2 id="reset-title">Atur ulang formulir?</h2>
         <p>Semua isian draf ini akan dihapus dan ID permintaan baru akan dibuat.</p>
         <div className="brief-actions">
-          <button type="button" onClick={() => dialog.current.close()}>Batal</button>
-          <button type="button" className="brief-primary" onClick={() => {dialog.current.close(); resetForm();}}>Atur ulang</button>
+          <button data-action="secondary" type="button" onClick={() => dialog.current.close()}>Batal</button>
+          <button data-action="danger" type="button" className="brief-primary" onClick={() => {dialog.current.close(); resetForm();}}>Atur ulang</button>
         </div>
       </dialog>
     </>

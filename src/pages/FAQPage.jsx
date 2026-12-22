@@ -1,9 +1,10 @@
-import { notify } from "../utils/notify";
+import WhatsAppIcon from "../components/atoms/WhatsAppIcon";
+import CopyButton from "../components/molecules/CopyButton";
 import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import {
-  ArrowUpRight, Check, ChevronDown, Clock, Copy, CreditCard, Files,
-  Layers, Lock, MessageCircle, RefreshCw, Search, Server, ShieldCheck, X
+  ArrowUpRight, Check, ChevronDown, Clock, CreditCard, Files,
+  Layers, Lock, RefreshCw, Search, Server, ShieldCheck, X
 } from "../components/atoms/StudioIcons";
 import { FAQS, BUSINESS_INFO } from "../data/catalogData";
 import ServiceGuide from "./ServiceGuide";
@@ -48,25 +49,32 @@ function HelpArtwork() {
   );
 }
 
-function Answer({ faq }) {
-
-  async function copyAnswer() {
-    try {
-      await navigator.clipboard.writeText([faq.q, faq.a, faq.takeaway || faq.highlight].join("\n\n"));
-      notify("Jawaban disalin");
-    } catch {
-      notify("Pilih teks untuk menyalin", true);
-    }
+function Highlight({ text, words }) {
+  if (!words.length) return text;
+  const lower = text.toLowerCase();
+  const parts = [];
+  let start = 0;
+  for (let i = 0; i < text.length;) {
+    const word = words.find(term => lower.startsWith(term, i));
+    if (!word) { i++; continue; }
+    parts.push(text.slice(start, i), <mark key={i}>{text.slice(i, i + word.length)}</mark>);
+    i += word.length;
+    start = i;
   }
+  return [...parts, text.slice(start)];
+}
+
+function Answer({ faq, words }) {
+
 
   return (
     <div className="help-answer">
-      <p>{faq.a}</p>
-      {faq.takeaway && <p className="help-note"><Check size={18}/>{faq.takeaway}</p>}
+      <p><Highlight text={faq.a} words={words}/></p>
+      {faq.takeaway && <p className="help-note"><Check size={18}/><span><Highlight text={faq.takeaway} words={words}/></span></p>}
       <div className="help-tools">
-        <button onClick={copyAnswer} aria-live="polite"><Copy size={16}/>Salin jawaban</button>
+        <CopyButton text={() => [faq.q, faq.a, faq.takeaway || faq.highlight].join("\n\n")} message="Jawaban disalin">Salin jawaban</CopyButton>
         <a href={whatsapp(faq.q)} target="_blank" rel="noopener noreferrer">
-          <MessageCircle size={17}/>Tanya via WhatsApp
+          <WhatsAppIcon/>Tanya via WhatsApp
         </a>
       </div>
     </div>
@@ -82,10 +90,10 @@ function Contact() {
           <p className="help-hours">Tim kami siap membantu pukul 08.00–22.00 WIB.</p>
         </div>
         <div className="studio-actions">
-          <a href={whatsapp("saya ingin berkonsultasi tentang kebutuhan proyek.")} target="_blank" rel="noopener noreferrer">
-            <MessageCircle size={18}/>Konsultasi gratis
+          <a data-action="accent" href={whatsapp("saya ingin berkonsultasi tentang kebutuhan proyek.")} target="_blank" rel="noopener noreferrer">
+            <WhatsAppIcon/>Konsultasi gratis
           </a>
-          <Link to="/paket">Lihat paket <ArrowUpRight size={18}/></Link>
+          <Link data-action="secondary" to="/paket">Lihat paket <ArrowUpRight size={18}/></Link>
         </div>
       </div>
     </section>
@@ -98,7 +106,7 @@ export default function FAQPage() {
   const [expanded, setExpanded] = useState([FAQS[0].id]);
   const input = useRef(null);
 
-  const words = query.trim().toLowerCase().split(/\s+/);
+  const words = query.trim().toLowerCase().split(/\s+/).filter(Boolean).sort((a,b)=>b.length-a.length);
   const results = FAQS.filter(faq => {
     if (topic !== "all" && faq.category !== topic) return false;
     const label = topics.find(([key]) => key === faq.category)?.[1];
@@ -123,7 +131,7 @@ export default function FAQPage() {
       headerControl={
         <div className="help-search" role="search">
           <Search size={20}/>
-          <input ref={input} aria-label="Cari pertanyaan atau jawaban" type="search"
+          <input id="cari-faq" ref={input} aria-label="Cari pertanyaan atau jawaban" type="search"
             placeholder="Cari pertanyaan atau topik" value={query}
             onChange={event => filter(topic,event.target.value)}/>
           {query && <button aria-label="Hapus pencarian" onClick={() => {filter(topic,""); input.current.focus();}}><X size={18}/></button>}
@@ -153,23 +161,30 @@ export default function FAQPage() {
           </div>
           {results.map(faq => {
             const open = expanded.includes(faq.id);
+            const visibleText = [faq.q,faq.a,faq.takeaway].join(" ").toLowerCase();
+            const extra = [faq.badge,faq.highlight,topics.find(([key])=>key===faq.category)?.[1]]
+              .filter(label=>label && words.some(word=>!visibleText.includes(word) && label.toLowerCase().includes(word)));
             return (
               <article key={faq.id}>
                 <h3>
                   <button aria-expanded={open} aria-controls={faq.id}
                     onClick={() => setExpanded(open ? expanded.filter(id => id !== faq.id) : [...expanded,faq.id])}>
-                    {faq.q}<ChevronDown size={20}/>
+                    <span>{extra.length>0 && <small className="help-match"><Highlight text={extra.join(" · ")} words={words}/></small>}<Highlight text={faq.q} words={words}/></span><ChevronDown size={20}/>
                   </button>
                 </h3>
-                <div id={faq.id} hidden={!open}>{open && <Answer faq={faq}/>}</div>
+                <div id={faq.id} hidden={!open}>{open && <Answer faq={faq} words={words}/>}</div>
               </article>
             );
           })}
           {!results.length && <div className="help-empty" role="status">
             <img width="158" height="109" src="/empty-search.svg" alt=""/>
-            <h3>Belum ada hasil yang cocok</h3>
-            <p>Coba kata kunci lain atau cari di semua topik.</p>
-            <button onClick={() => {filter("all",""); input.current.focus();}}>Tampilkan semua pertanyaan</button>
+            <h3>{query.trim() ? <>Tidak ada hasil untuk “{query.trim()}”</> : "Belum ada hasil yang cocok"}</h3>
+            <p>Coba kata kunci yang lebih singkat atau pilih topik berikut.</p>
+            <div className="help-suggestions">
+              {["Hosting","Revisi","Garansi"].map(word =>
+                <button key={word} type="button" onClick={()=>filter("all",word)}>{word}</button>)}
+            </div>
+            <button type="button" data-action="secondary" onClick={() => {filter("all",""); input.current.focus();}}>Tampilkan semua pertanyaan</button>
           </div>}
         </div>
       </section>

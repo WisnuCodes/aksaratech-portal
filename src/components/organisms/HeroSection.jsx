@@ -1,36 +1,97 @@
+import { formatRupiah } from "../../utils/displayFormat";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowUpRight, FileCode2, RefreshCw, ShieldCheck, Wallet } from "../atoms/StudioIcons";
+import { ArrowUpRight, FileCode2, Laptop, Smartphone, RefreshCw, ShieldCheck, Wallet } from "../atoms/StudioIcons";
 import WhatsAppIcon from "../atoms/WhatsAppIcon";
 import { BUSINESS_INFO } from "../../data/catalogData";
 
 const terms = [
-  [Wallet, "Paket hingga", "Rp" + BUSINESS_INFO.maxPackagePrice.toLocaleString("id-ID")],
+  [Wallet, "Paket hingga", formatRupiah(BUSINESS_INFO.maxPackagePrice)],
   [FileCode2, "Hak milik", "kode sumber"],
   [RefreshCw, "Hingga", BUSINESS_INFO.revisionMax + " kali revisi"],
   [ShieldCheck, "Garansi bug", "7 hari"]
 ];
 
 function SystemIllustration() {
+  const [mobile, setMobile] = useState(false);
+  const [manual, setManual] = useState(false);
+
+  useEffect(() => {
+    if (manual) return;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let timer;
+    function syncRotation() {
+      window.clearInterval(timer);
+      if (!document.hidden && !reducedMotion.matches) {
+        timer = window.setInterval(() => setMobile(current => !current), 5500);
+      }
+    }
+    syncRotation();
+    reducedMotion.addEventListener("change", syncRotation);
+    document.addEventListener("visibilitychange", syncRotation);
+    return () => {
+      window.clearInterval(timer);
+      reducedMotion.removeEventListener("change", syncRotation);
+      document.removeEventListener("visibilitychange", syncRotation);
+    };
+  }, [manual]);
+
+  function chooseDevice(isMobile) {
+    setManual(true);
+    setMobile(isMobile);
+  }
+
   return (
+    <div className="system-preview">
     <svg className="system-art" viewBox="0 0 540 440" aria-hidden="true">
       <defs>
         <pattern id="draft" width="18" height="18" patternUnits="userSpaceOnUse">
           <circle cx="9" cy="9" r="1" fill="#acc5ee" />
         </pattern>
         <linearGradient id="plate" x2="1" y2="1">
-          <stop stopColor="#6caaff" /><stop offset="1" stopColor="#1349df" />
+          <stop stopColor="#78b3ff" /><stop offset=".48" stopColor="#3577f6" /><stop offset="1" stopColor="#103ec8" />
         </linearGradient>
+        <linearGradient id="hero-base" x2=".3" y2="1">
+          <stop stopColor="#2364d9"/><stop offset="1" stopColor="#0e327c"/>
+        </linearGradient>
+        <linearGradient id="hero-glass" x2=".9" y2="1">
+          <stop stopColor="#fff"/><stop offset="1" stopColor="#eef5ff"/>
+        </linearGradient>
+        <filter id="hero-shadow" x="-40%" y="-40%" width="180%" height="180%">
+          <feGaussianBlur stdDeviation="10"/>
+        </filter>
         <path id="deck" d="M26 0H274Q300 0 300 26V202Q300 228 274 228H26Q0 228 0 202V26Q0 0 26 0Z" />
       </defs>
       <g className="art-guides">
         <rect width="540" height="440" fill="url(#draft)" />
         <path stroke="#86aff5" strokeDasharray="4 5" fill="none" d="M0 146 279 0M0 300 540 18M0 420 540 138M0 106 540 388M0 246 370 440M130 0 540 215"/>
       </g>
-      <path d="m57 310 243 123 185-99-244-121Z" fill="#174ec6" opacity=".08"/>
-      {[148,82,16].map((y,i) => (
+      {mobile ? (
+        <g className="phone-preview" transform="rotate(8 270 220)">
+          <rect x="166" y="47" width="208" height="370" rx="36" fill="#103574" opacity=".22" filter="url(#hero-shadow)"/>
+          <path d="M168 108v28m0 14v28m204-62v46" stroke="#123778" strokeWidth="6" strokeLinecap="round"/>
+          <rect x="169" y="32" width="202" height="386" rx="33" fill="#103574"/>
+          <rect x="169" y="22" width="202" height="386" rx="33" fill="url(#plate)" stroke="#8dbdff" strokeWidth="2"/>
+          <rect x="178" y="31" width="184" height="368" rx="26" fill="url(#hero-glass)"/>
+          <rect x="239" y="38" width="62" height="10" rx="5" fill="#123778"/>
+          <circle cx="293" cy="43" r="2.4" fill="#80adff"/>
+          <circle cx="201" cy="72" r="8" fill="#ffbf21"/>
+          <path d="M219 72h44m61-4h17m-17 8h17" stroke="#174299" strokeWidth="5" strokeLinecap="round"/>
+          <rect x="193" y="99" width="154" height="128" rx="16" fill="url(#plate)"/>
+          <path d="m248 143-20 20 20 20m44-40 20 20-20 20m-13-53-18 66" stroke="white" strokeWidth="9" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
+          <rect x="194" y="247" width="104" height="12" rx="6" fill="#173781"/>
+          <path d="M198 279h143m-143 16h121m-121 16h80" stroke="#bdd5ff" strokeWidth="8" strokeLinecap="round"/>
+          <rect x="193" y="333" width="154" height="34" rx="10" fill="#ffca32"/>
+          <path d="M250 350h40m-7-7 7 7-7 7" stroke="#143778" strokeWidth="4" fill="none"/>
+          <path d="M245 387h50" stroke="#123778" strokeWidth="5" strokeLinecap="round"/>
+        </g>
+      ) : <>
+      <use href="#deck" transform="translate(239 177) matrix(.86 .46 -.86 .46 0 0)" fill="#173978" opacity=".22" filter="url(#hero-shadow)"/>
+      {[144,82,20].map((y,i) => (
         <g className="system-layer" key={y} transform={`translate(239 ${y}) matrix(.86 .46 -.86 .46 0 0)`}>
+          {i>0 && <use href="#deck" transform="translate(26 26) scale(.95)" fill="#072766" opacity=".32" filter="url(#hero-shadow)"/>}
           <use href="#deck" transform="translate(11 11)" fill={["#0d2868","#1044c1","#96baff"][i]} />
-          <use href="#deck" fill={["#123b96","url(#plate)","#fbfdff"][i]} stroke={i===2?"#9cbfff":"#669aff"} strokeWidth="2"/>
+          <use href="#deck" fill={["url(#hero-base)","url(#plate)","url(#hero-glass)"][i]} stroke={i===2?"#9cbfff":"#669aff"} strokeWidth="2"/>
           {i===2 && <>
             <path d="M0 44H300" stroke="#c6d8f4" strokeWidth="2"/>
             {[24,40,56].map(x=><circle key={x} cx={x} cy="22" r="5" fill={x===24?"#ffbd21":"#adcbff"}/>)}
@@ -44,27 +105,24 @@ function SystemIllustration() {
           </>}
         </g>
       ))}
-      {[100,166].map(y=><path key={y} d={`M57 ${y+37}v43m425 -88v43`} stroke="#2765ed" strokeDasharray="4 4" />)}
-      <g className="system-cursor" transform="translate(86 146) rotate(-12)" strokeLinejoin="round">
+      {[20,82].map(y=><path key={y} d={`M56 ${y+119}v40M484 ${y+152}v40`} stroke="#699af4" strokeDasharray="4 4" />)}
+      </>}
+      <g className="system-cursor" transform={mobile ? "translate(311 304) rotate(-12)" : "translate(86 146) rotate(-12)"} strokeLinejoin="round">
         <path d="M0 7v70l20-17 16 30 16-9-17-30 26-6Z" fill="#102f77"/>
         <path d="M0 0v70l20-17 16 30 16-9-17-30 26-6Z" fill="#ffca32" stroke="#fcfdff" strokeWidth="4"/>
         <path d="M-9-10l-9-10m25 6 4-14M-16 5l-15 1" stroke="#1655e6" strokeWidth="4" strokeLinecap="round"/>
       </g>
-      <g transform="translate(448 233)">
-        <ellipse cy="77" rx="53" ry="21" fill="#0e2d6e" opacity=".18"/>
-        {[48,24,0].map(y => (
-          <g key={y} transform={`translate(0 ${y})`}>
-            <path d="M-48 0v20a48 18 0 0 0 96 0V0Z" fill="#164ac1" stroke="#a6cbff" strokeWidth="2"/>
-            <ellipse rx="48" ry="18" fill="#f7fbff" stroke="#a6cbff" strokeWidth="2"/>
-            <path d="M-36 18q8 5 19 6" fill="none" stroke="#89b8ff" strokeWidth="4" strokeLinecap="round"/>
-            <circle className="system-light" cx="29" cy="22" r="3.6" fill="#ffca32"/>
-          </g>
-        ))}
-        <ellipse rx="33" ry="10" fill="#dfebff"/>
-        <ellipse rx="16" ry="5" fill="#8fb6ff"/>
-      </g>
       {[[65,62],[470,354],[432,48],[93,362]].map(([x,y])=><path key={x} transform={`translate(${x} ${y})`} d="M-7 0H7M0-7V7" stroke="#2460dc" strokeWidth="2"/>)}
     </svg>
+    <div className="hero-devices" role="group" aria-label="Pratinjau desain responsif">
+      <button type="button" aria-pressed={!mobile} onClick={()=>chooseDevice(false)}>
+        <Laptop size={18}/> Desktop
+      </button>
+      <button type="button" aria-pressed={mobile} onClick={()=>chooseDevice(true)}>
+        <Smartphone size={18}/> Ponsel
+      </button>
+    </div>
+    </div>
   );
 }
 
@@ -74,12 +132,12 @@ export default function HeroSection() {
       <div className="container studio-grid">
         <div>
           <h1>Aplikasi web <span>sesuai kebutuhan.</span></h1>
-          <p>Aksara Tech membantu Anda membangun aplikasi untuk bisnis dan proyek akademik, dari rancangan basis data hingga dokumentasi teknis.</p>
+          <p>Kelola bisnis atau proyek akademik Anda dengan aplikasi web yang mudah digunakan di ponsel dan desktop.</p>
           <div className="studio-actions">
-            <Link to="/pesan">Mulai proyek <ArrowUpRight size={17}/></Link>
-            <a href={`https://wa.me/${BUSINESS_INFO.waNumber}?text=Halo%20Aksara%20Tech,%20saya%20ingin%20konsultasi%20proyek.`} target="_blank" rel="noopener noreferrer"><WhatsAppIcon/> Konsultasi WhatsApp</a>
+            <Link data-action="primary" to="/pesan">Mulai proyek <ArrowUpRight size={17}/></Link>
+            <a data-action="contact" href={`https://wa.me/${BUSINESS_INFO.waNumber}?text=Halo%20Aksara%20Tech,%20saya%20ingin%20konsultasi%20proyek.`} target="_blank" rel="noopener noreferrer"><WhatsAppIcon/> Konsultasi WhatsApp</a>
           </div>
-          <a className="portfolio-jump" href="#portofolio">Coba desain interaktif <ArrowUpRight size={16}/></a>
+          <Link className="portfolio-jump" to="/portofolio">Jelajahi portofolio <ArrowUpRight size={16}/></Link>
         </div>
         <SystemIllustration />
       </div>

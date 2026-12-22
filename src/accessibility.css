@@ -52,15 +52,15 @@ body:has(.text-dialog[open]) {overflow:hidden}
   .studio-intro .studio-grid h1 {font-size:clamp(4.1rem,3.9vw,4.55rem)}
   .studio-intro .studio-grid p {font-size:1.22rem}
   .studio-intro .system-art {max-height:510px; max-width:610px}
-  .home-page .studio-intro {min-height:min(910px,calc(100svh - 77px))}
-  .home-page .studio-band {--space:clamp(88px,5vw,122px)}
+  .home-page .studio-intro {min-height:min(880px,calc(100svh - 77px))}
+  .home-page {--space:clamp(76px,4vw,88px)}
 }
 @media(orientation:landscape) and (min-width:850px) and (max-width:1366px) {
-  .studio-intro .studio-grid {padding-block:clamp(32px,5vh,54px); gap:3%}
+  .studio-intro .studio-grid {padding-block:clamp(44px,6vh,64px) clamp(28px,4vh,44px); gap:3%}
   .studio-intro .system-art {max-height:50svh}
   .studio-intro .studio-actions a {padding-inline:14px}
   .studio-intro .studio-grid h1 {font-size:clamp(2.4rem,4.7vw,4rem)}
-  .home-page .studio-band {--space:60px}
+  .home-page {--space:60px}
   .app-layout .estimate-summary {top:82px}
 }
 @media(max-width:1140px) {

@@ -1,3 +1,4 @@
+import { formatPriceRange } from "../utils/displayFormat.js";
 // Master Catalog Data & Business Rules for Aksara Tech
 export const BUSINESS_INFO = {
   name: "AKSARA TECH",
@@ -20,6 +21,7 @@ export const PACKAGES = [
     number: 1,
     name: "Landing Page Korporat",
     shortName: "Landing Page",
+    summary: "Satu halaman responsif untuk promosi produk atau kampanye bisnis.",
     category: "High-Conversion Campaign",
     description: "1 Halaman web komersial eksklusif berstandar enterprise dengan tata letak responsif optimal, dirancang untuk konversi kampanye promosi bisnis.",
     minPrice: 200000,
@@ -43,6 +45,7 @@ export const PACKAGES = [
     number: 2,
     name: "Website UMKM & Katalog Produk Digital",
     shortName: "UMKM & Katalog",
+    summary: "Etalase produk dengan pencarian dan pemesanan lewat WhatsApp.",
     category: "Sistem Dinamis Database",
     description: "3 hingga 5 Halaman web terstruktur elegan dilengkapi etalase produk interaktif, pencarian real-time, manajemen katalog produk, dan tombol checkout order WhatsApp.",
     minPrice: 300000,
@@ -66,6 +69,7 @@ export const PACKAGES = [
     number: 3,
     name: "Company Profile Korporat",
     shortName: "Company Profile",
+    summary: "Profil perusahaan dengan 5–8 halaman dan formulir kontak.",
     category: "Standard Enterprise",
     description: "5 hingga 8 Halaman korporat berkelas eksekutif dengan arsitektur sistem modern, navigasi mendalam profil perusahaan, visi-misi, serta formulir pesan interaktif.",
     minPrice: 400000,
@@ -89,6 +93,7 @@ export const PACKAGES = [
     number: 4,
     name: "E-Commerce / Toko Daring",
     shortName: "E-Commerce Store",
+    summary: "Toko daring dengan kategori produk, keranjang, dan checkout WhatsApp.",
     category: "Standard Store",
     description: "Sistem keranjang belanja online interaktif dengan manajemen katalog produk komprehensif, multi-kategori, dan alur checkout otomatis terhubung ke WhatsApp bisnis.",
     minPrice: 450000,
@@ -112,6 +117,7 @@ export const PACKAGES = [
     number: 5,
     name: "Tugas Kuliah / Project Mahasiswa / Modul Akademik",
     shortName: "Modul Skripsi",
+    summary: "Aplikasi web sesuai rancangan penelitian, lengkap dengan SRS, SDD, dan UML.",
     category: "Mahasiswa & Akademisi",
     description: "Perancangan & pengembangan sistem berbasis web sesuai bab, rancangan sistem, & tugas kuliah, dibangun dengan arsitektur modern (MVC Framework / PHP Native / TypeScript) lengkap dokumen SRS & SDD formal dan diagram UML lengkap.",
     minPrice: 500000,
@@ -140,6 +146,7 @@ export const PACKAGES = [
     number: 6,
     name: "Tugas Kuliah Sederhana (Modul Tugas Harian)",
     shortName: "Tugas Harian",
+    summary: "Modul praktikum atau proyek kuliah sederhana dengan penjelasan kode.",
     category: "Praktikum & Modul Harian",
     description: "Pembuatan modul tugas harian, praktikum, atau mini-project kuliah (Front-End / Back-End / Full-Stack Sederhana) dengan clean code, sistem login (bisa multi-role), & komentar penjelas di setiap fungsi untuk memudahkan saat ditanya dosen.",
     minPrice: 100000,
@@ -166,7 +173,6 @@ export const ADDONS = [
     number: 1,
     name: "Pembuatan Dokumen SRS & SDD Tambahan",
     description: "Penyusunan dokumen rekayasa perangkat lunak Software Requirements Specification (SRS) & Software Design Document (SDD) terperinci.",
-    priceDisplay: "Rp 50.000",
     minPrice: 50000,
     maxPrice: 50000,
     complexity: "Menengah / Standar",
@@ -177,7 +183,6 @@ export const ADDONS = [
     number: 2,
     name: "Pembuatan UML & Diagram Sistem Lengkap",
     description: "Pemodelan lengkap: Class Diagram, ERD Database, Use Case, Activity, & Sequence Diagram sesuai sistem.",
-    priceDisplay: "Rp 50.000",
     minPrice: 50000,
     maxPrice: 50000,
     complexity: "Menengah / Standar",
@@ -188,7 +193,6 @@ export const ADDONS = [
     number: 3,
     name: "Penambahan Halaman Baru",
     description: "Pembuatan halaman web tambahan di luar paket standar utama berdasarkan permintaan khusus Klien.",
-    priceDisplay: "Rp 35.000 / hal",
     minPrice: 35000,
     maxPrice: 35000,
     complexity: "Sederhana / Mudah",
@@ -199,7 +203,6 @@ export const ADDONS = [
     number: 4,
     name: "Optimasi SEO On-Page Lanjutan",
     description: "Pengaturan meta tags korporat, OpenGraph social card, sitemap XML, robots.txt, serta heading.",
-    priceDisplay: "Rp 40.000",
     minPrice: 40000,
     maxPrice: 40000,
     complexity: "Sederhana / Mudah",
@@ -210,7 +213,6 @@ export const ADDONS = [
     number: 5,
     name: "Fitur Multi-Bahasa (Localization)",
     description: "Penerjemahan dan konfigurasi antarmuka website ke dalam Bahasa Inggris atau bahasa asing lain.",
-    priceDisplay: "Rp 45.000",
     minPrice: 45000,
     maxPrice: 45000,
     complexity: "Menengah / Sedang",
@@ -221,7 +223,6 @@ export const ADDONS = [
     number: 6,
     name: "Integrasi Database MySQL & CRUD",
     description: "Perancangan dan pemodelan basis data relasional, tabel data, serta fitur CRUD pada sistem.",
-    priceDisplay: "Rp 60.000",
     minPrice: 60000,
     maxPrice: 60000,
     complexity: "Menengah / Sedang",
@@ -232,7 +233,6 @@ export const ADDONS = [
     number: 7,
     name: "Custom Request Modul Khusus",
     description: "Pengembangan modul fitur kustom spesifik di luar paket standar berdasarkan kebutuhan operasional.",
-    priceDisplay: "Rp 50.000",
     minPrice: 50000,
     maxPrice: 50000,
     complexity: "Menengah / Custom",
@@ -243,7 +243,6 @@ export const ADDONS = [
     number: 8,
     name: "Sistem Autentikasi Login & Multi-Role",
     description: "Penambahan fitur login/register & manajemen multi-level role (Admin, User, Manager, Supervisor).",
-    priceDisplay: "Rp 65.000",
     minPrice: 65000,
     maxPrice: 65000,
     complexity: "Kompleks / Rumit",
@@ -254,7 +253,6 @@ export const ADDONS = [
     number: 9,
     name: "Integrasi Payment Gateway Otomatis",
     description: "Penghubungan sistem pembayaran otomatis (Midtrans, Xendit, atau QRIS Instant) sesuai modul API.",
-    priceDisplay: "Rp 75.000",
     minPrice: 75000,
     maxPrice: 75000,
     complexity: "Sangat Rumit",
@@ -265,35 +263,39 @@ export const ADDONS = [
     number: 10,
     name: "Software Maintenance & Code Enhancement (Harian)",
     description: "Layanan pemeliharaan sistem harian, perbaikan bug/error kode, pembaruan skrip, dan code enhancement.",
-    priceDisplay: "Rp 50.000 / hari",
     minPrice: 50000,
     maxPrice: 50000,
     complexity: "Tarif Harian",
     type: "Maintenance"
   }
-];
+].map(item => ({
+  ...item,
+  priceDisplay: formatPriceRange(item.minPrice, item.maxPrice)
+    + (item.id === "addon-new-page" ? "/halaman" : item.id === "addon-maintenance-daily" ? "/hari" : "")
+}));
 
 export const TECH_STACKS = {
-  backend: [
-    { name: "PHP Native & Laravel Framework", desc: "Arsitektur MVC tangguh, routing modular, dan pemrosesan logika backend bersih." },
-    { name: "Node.js & NestJS Framework", desc: "Enterprise TypeScript, arsitektur modular, and performa asynchronous tinggi." },
-    { name: "Express.js REST API", desc: "Layanan endpoint API fleksibel, cepat, dan ringan." }
-  ],
   frontend: [
-    { name: "JavaScript (ES6+) & TypeScript", desc: "Type-safe frontend logic, pencegahan runtime bug, dan stabilitas tinggi." },
-    { name: "React.js & Next.js Framework", desc: "Komponen modern, rendering cepat (SSR/SPA), dan performa interaktif." },
-    { name: "Angular Framework", desc: "Struktur enterprise SPA berkala besar berbasis TypeScript." },
-    { name: "Vue.js / Vite & Modern CSS", desc: "Bundling kilat, tampilan responsif, dan animasi visual halus." }
+    { name: "JavaScript dan TypeScript", desc: "JavaScript menjalankan interaksi seperti pencarian dan filter. TypeScript membantu pengembang menemukan kesalahan tipe data saat menulis kode." },
+    { name: "React dan Next.js", desc: "React menyusun tampilan dari komponen yang bisa digunakan kembali. Next.js membantu menyiapkan halaman di server atau saat proses build." },
+    { name: "Angular", desc: "Menyatukan navigasi, formulir, dan pengelolaan data pada aplikasi dengan banyak halaman." },
+    { name: "Vue.js, Vite, dan CSS", desc: "Vue mengatur interaksi, Vite menyiapkan berkas aplikasi, dan CSS menyesuaikan tata letak untuk berbagai ukuran layar." }
+  ],
+  backend: [
+    { name: "Rust", desc: "Kami menggunakan Rust untuk layanan dan alat pengolahan data yang memerlukan kinerja tinggi dengan penggunaan memori yang efisien." },
+    { name: "PHP dan Laravel", desc: "Memproses formulir, memeriksa hak akses, dan menghubungkan aplikasi dengan basis data." },
+    { name: "Node.js dan NestJS", desc: "Menjalankan JavaScript di server dan memisahkan fungsi seperti katalog, pesanan, dan akun ke dalam modul." },
+    { name: "Express.js dan REST API", desc: "Menyediakan jalur pertukaran data antara tampilan aplikasi dan server, misalnya untuk mengambil daftar produk." }
   ],
   database: [
-    { name: "MySQL / MariaDB & PostgreSQL", desc: "Database relasional ACID-compliant, perancangan skema terstandarisasi." },
-    { name: "MongoDB / Mongoose", desc: "Penyimpanan dokumen NoSQL yang dinamis dan fleksibel." },
-    { name: "Redis Caching & Session Store", desc: "Optimasi kecepatan akses data dan pengelolaan sesi pengguna." }
+    { name: "MySQL, MariaDB, dan PostgreSQL", desc: "Menyimpan data yang saling berhubungan dalam tabel, seperti pelanggan, pesanan, dan pembayaran." },
+    { name: "MongoDB dan Mongoose", desc: "Menyimpan data berbentuk dokumen dan mengatur strukturnya, misalnya untuk produk dengan atribut yang berbeda." },
+    { name: "Redis", desc: "Menyimpan sesi pengguna atau salinan sementara data yang sering diakses agar aplikasi dapat merespons lebih cepat." }
   ],
   modeling: [
-    { name: "Draw.io & Lucidchart", desc: "Pemodelan visual Class Diagram, ERD, Use Case, Activity, & Sequence Diagram." },
-    { name: "Standar Dokumen Rekayasa Formal", desc: "Penyusunan dokumen Software Requirements (SRS) & Software Design (SDD) terstruktur." },
-    { name: "Git Version Control", desc: "Manajemen repositori kode sumber kolaboratif, aman, dan terlacak." }
+    { name: "Draw.io dan Lucidchart", desc: "Menggambarkan alur kerja, hubungan data, dan interaksi pengguna melalui diagram UML dan ERD." },
+    { name: "SRS dan SDD", desc: "SRS mencatat kebutuhan aplikasi. SDD menjelaskan rancangan teknis yang memenuhi kebutuhan tersebut." },
+    { name: "Git", desc: "Mencatat riwayat perubahan kode agar pengembang bisa meninjau perbedaan versi dan bekerja bersama." }
   ]
 };
 
@@ -301,7 +303,7 @@ export const WORKFLOW_STEPS = [
   {
     step: 1,
     title: "Meninjau Katalog Layanan & Plafon Tarif",
-    desc: "Customer mempelajari paket deliverables, spesifikasi fungsional, estimasi durasi (1–10 hari kerja), dan plafon tarif resmi (maks Rp 500.000) tanpa biaya tersembunyi."
+    desc: "Customer mempelajari paket deliverables, spesifikasi fungsional, estimasi durasi (1–10 hari kerja), dan plafon tarif resmi (maks Rp500.000) tanpa biaya tersembunyi."
   },
   {
     step: 2,
@@ -400,7 +402,10 @@ export const FAQS = [
   }
 ];
 
-export const TESTIMONIALS = [
+// Only move a review here once its source, date and permission to publish are confirmed.
+export const TESTIMONIALS = [];
+
+export const REVIEW_PREVIEWS = import.meta.env?.DEV ? [
   {
     id: "testi-1",
     name: "Rian Prawira",
@@ -465,13 +470,13 @@ export const TESTIMONIALS = [
     rating: 5,
     tag: "Maintenance Koding",
     date: "Mei 2026",
-    quote: "Layanan maintenance koding Rp 50.000/hari sangat solutif untuk refactoring kode lama dan perbaikan bug sistem. Komunikasi via WhatsApp korporat sangat responsif dan solutif."
+    quote: "Layanan maintenance koding Rp50.000/hari sangat solutif untuk refactoring kode lama dan perbaikan bug sistem. Komunikasi via WhatsApp korporat sangat responsif dan solutif."
   }
-];
+] : [];
 
 export const TRUST_METRICS = [
   { value: "1 – 10 Hari", label: "Disiplin Timeline Pengerjaan", detail: "Jadwal terukur per paket" },
   { value: "Maks 3x", label: "Kuota Revisi Mutlak", detail: "Terstruktur tanpa ambigu" },
-  { value: "Rp 500.000", label: "Plafon Maksimal Resmi", detail: "Tarif transparan & adil" },
+  { value: "Rp500.000", label: "Plafon Maksimal Resmi", detail: "Tarif transparan & adil" },
   { value: "100%", label: "Jaminan Kerahasiaan", detail: "Data cleansing policy pasca lunas" }
 ];

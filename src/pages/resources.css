@@ -1,0 +1,36 @@
+.package-scope p {
+  line-height:1.65; color:#455b7c; margin-top:12px; max-width:65ch;
+}
+.package-scope h2 {font-size:clamp(1.25rem,2vw,1.6rem); line-height:1.25; letter-spacing:-.035em}
+.package-overview,.package-scope {
+  display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);
+  align-items:start; gap:clamp(32px,6vw,96px);
+}
+.package-overview {align-items:center}
+.package-overview .catalog-art {max-height:none; background:radial-gradient(#bad0fb 1px,transparent 1px) center/16px 16px}
+.package-detail .catalog-heading nav {flex-wrap:wrap}
+.package-quote,.package-quote span,.package-scope li,.package-scope a {
+  display:flex; align-items:center; gap:8px;
+}
+.package-quote {flex-wrap:wrap; margin:24px 0; gap:8px 24px; color:#475f83; font-variant-numeric:tabular-nums}
+.package-quote strong {font-size:1.55rem; color:#1655e6}
+.package-scope {padding-block:clamp(32px,5vw,72px)}
+.package-scope dl {margin-top:24px}
+.package-scope dl div {
+  display:grid; grid-template-columns:30% 1fr; padding-block:16px; border-top:1px solid var(--line); gap:16px;
+}
+.package-scope dt {font-weight:600}
+.package-scope dd,.package-scope li {color:#405676; line-height:1.6}
+.package-scope ul {padding:0; margin:16px 0 32px}
+.package-scope li {margin-top:12px; align-items:flex-start}
+.package-scope li svg {margin-top:4px; flex:none; color:#1655e6}
+.package-scope a {display:inline-flex; color:#134ac7; min-height:44px; font-weight:600}
+.package-scope a:hover {text-decoration:underline; text-underline-offset:4px}
+@media(max-width:850px) {
+  .package-scope {grid-template-columns:1fr}
+  .package-overview {grid-template-columns:1fr}
+  .package-overview .catalog-art {display:none}
+}
+@media(max-width:480px) {
+  .package-scope dl div {grid-template-columns:1fr; gap:4px}
+}

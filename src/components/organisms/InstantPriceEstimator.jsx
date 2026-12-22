@@ -1,3 +1,5 @@
+import TechHint from "../molecules/TechHint";
+import { formatWorkdays } from "../../utils/displayFormat";
 import AnimatedPrice from "../molecules/AnimatedPrice";
 import { notify } from "../../utils/notify";
 import { useState } from "react";
@@ -26,12 +28,12 @@ function Filters({ label, options, active, select }) {
   );
 }
 
-export default function InstantPriceEstimator({ onSelectPackage }) {
+export default function InstantPriceEstimator({
+  onSelectPackage, packageId, setPackageId, packageFilter, setPackageFilter
+}) {
   const navigate = useNavigate();
-  const [packageId, setPackageId] = useState(initialPackage);
   const [addonIds, setAddonIds] = useState([]);
   const [quantities, setQuantities] = useState({});
-  const [packageFilter, setPackageFilter] = useState("all");
   const [addonFilter, setAddonFilter] = useState("all");
   const [storageError, setStorageError] = useState(false);
   const [budget,setBudget] = useState(350000);
@@ -44,7 +46,7 @@ export default function InstantPriceEstimator({ onSelectPackage }) {
   const extras = ADDONS.filter(item => addonFilter === "all" || item.type === addonFilter);
   const { addons, minPrice, dpMin, minDays, maxDays } = estimateProject(pkg, addonIds, quantities);
   const total = formatRupiah(minPrice);
-  const duration = minDays + "–" + maxDays + " hari kerja";
+  const duration = formatWorkdays(minDays, maxDays);
 
   function toggle(id) {
     setAddonIds(ids => ids.includes(id) ? ids.filter(value => value !== id) : [...ids,id]);
@@ -98,10 +100,7 @@ export default function InstantPriceEstimator({ onSelectPackage }) {
     <section id="kalkulator" className="estimator-section">
       <div className="container">
         <div className="estimate-heading">
-          <div>
-            <h2 className="estimator-title">Simulasi biaya <span>dan waktu</span></h2>
-            <p>Geser anggaran atau pilih paket. Biaya dan waktu pengerjaan langsung diperbarui.</p>
-          </div>
+          <h2 className="estimator-title">Rincian simulasi</h2>
           <button type="button" onClick={reset}><RotateCcw size={16}/>Atur ulang</button>
         </div>
         <div className="estimate-layout">
@@ -122,7 +121,7 @@ export default function InstantPriceEstimator({ onSelectPackage }) {
                   <Icon size={22}/>
                   <span>{item.shortName}</span>
                   <strong>{formatRupiah(item.minPrice)}</strong>
-                  <small><Clock size={14}/>{item.minDays}–{item.maxDays} hari kerja</small>
+                  <small><Clock size={14}/>{formatWorkdays(item.minDays, item.maxDays)}</small>
                 </label>
                 );
               })}
@@ -141,6 +140,7 @@ export default function InstantPriceEstimator({ onSelectPackage }) {
                       <span>{item.name}<small>{item.description}</small></span>
                       <strong>{item.priceDisplay}</strong>
                     </label>
+                    <TechHint term={item.id}/>
                     {selected && <AddonQuantity item={selected} onChange={count => setQuantities(prev => ({...prev,[item.id]:count}))}/>}
                   </div>
                 );
@@ -152,18 +152,24 @@ export default function InstantPriceEstimator({ onSelectPackage }) {
           </div>
           <aside id="ringkasan-biaya" className="estimate-summary" aria-label="Ringkasan simulasi">
             <div className="paper-title">Aksara Tech / Simulasi proyek</div>
+            <div className="estimate-details">
+              <div className="receipt-heading">
+                <h3>Estimasi proyek</h3>
+                <button type="button" onClick={()=>window.print()}><Printer size={17}/>Cetak</button>
+              </div>
+              <div className="receipt-columns"><span>Layanan</span><span>Biaya</span></div>
+              <div className="estimate-item"><span>{pkg.shortName}</span><b>{formatRupiah(pkg.minPrice)}</b></div>
+              {addons.map(item => (
+                <div key={item.id} className="estimate-item">
+                  <span>{item.name}</span>
+                  <b>{formatRupiah(item.minPrice)}</b>
+                  <button type="button" aria-label={"Hapus " + item.name} onClick={() => toggle(item.id)}><X size={16}/></button>
+                </div>
+              ))}
+              {!addons.length && <p>Belum ada layanan tambahan.</p>}
+            </div>
             <div className="estimate-total" aria-live="polite" aria-atomic="true">
-              <svg className="estimate-art" viewBox="0 0 100 96" aria-hidden="true" fill="none">
-                <g transform="rotate(10 50 46)">
-                  <rect x="14" y="15" width="68" height="64" rx="11" fill="#729eff"/>
-                  <rect x="14" y="10" width="68" height="64" rx="11" fill="#f3f8ff"/>
-                  <path d="M14 31h68V21q0-11-11-11H25q-11 0-11 11Z" fill="#4285ff"/>
-                  <path d="M31 5v12M65 5v12" stroke="#ffcf3b" strokeWidth="6" strokeLinecap="round"/>
-                  {[38,53].map(y=>[24,39,54].map(x=><rect key={x} x={x} y={y} width="10" height="10" rx="2" fill={x===39&&y===38?"#1655e6":"#b9d2ff"}/>))}
-                </g>
-                <circle cx="73" cy="68" r="22" fill="#ffd047" stroke="#153e91" strokeWidth="3"/>
-                <path d="M73 55v13l9 5" stroke="#102650" strokeWidth="4" strokeLinecap="round"/>
-              </svg>
+
               <h3>Total estimasi</h3>
               <strong><AnimatedPrice amount={minPrice}/></strong>
               {planning && <>
@@ -176,22 +182,9 @@ export default function InstantPriceEstimator({ onSelectPackage }) {
                 <div>Pelunasan 50%<b>{formatRupiah(minPrice-dpMin)}</b></div>
               </div>
             </div>
-            <div className="estimate-details">
-              <div className="receipt-heading">
-                <h3>Rincian biaya</h3>
-                <button type="button" onClick={()=>window.print()}><Printer size={17}/>Cetak</button>
-              </div>
-              <div className="estimate-item"><span>{pkg.shortName}</span><b>{formatRupiah(pkg.minPrice)}</b></div>
-              {addons.map(item => (
-                <div key={item.id} className="estimate-item">
-                  <span>{item.name}</span>
-                  <b>{formatRupiah(item.minPrice)}</b>
-                  <button type="button" aria-label={"Hapus " + item.name} onClick={() => toggle(item.id)}><X size={16}/></button>
-                </div>
-              ))}
-              {!addons.length && <p>Belum ada layanan tambahan.</p>}
-              <button type="button" className="estimate-order" onClick={proceed}>Lanjut ke formulir <ArrowUpRight size={18}/></button>
-              <button type="button" className="estimate-wa" onClick={consult}><WhatsAppIcon/>Konsultasi WhatsApp</button>
+            <div className="estimate-details receipt-actions">
+              <button type="button" data-action="primary" className="estimate-order" onClick={proceed}>Lanjut ke formulir <ArrowUpRight size={18}/></button>
+              <button type="button" data-action="contact" className="estimate-wa" onClick={consult}><WhatsAppIcon/>Konsultasi WhatsApp</button>
               {storageError && <p role="alert">Pilihan belum tersimpan. Izinkan penyimpanan di browser atau konsultasikan rincian lewat WhatsApp.</p>}
               <p>Biaya akhir mengikuti surat penawaran Aksara Tech.</p>
             </div>

@@ -1,4 +1,5 @@
-﻿import { Link } from "react-router-dom";
+import TechHint from "../components/molecules/TechHint";
+import { Link } from "react-router-dom";
 import { Activity, ArrowUpRight, Check, ChevronDown, CloudUpload, Globe, Minus, Server } from "../components/atoms/StudioIcons";
 import { BUSINESS_INFO } from "../data/catalogData";
 import { formatRupiah } from "../utils/documentEngine";
@@ -89,7 +90,7 @@ export default function ServerExclusionPage() {
         <div className="container server-split">
           <div>
             <h2>Siapa yang mengelola <span>server?</span></h2>
-            <p>Kode sumber dan basis data sepenuhnya milik Anda. Anda bebas memilih penyedia hosting dan mengelola akun sendiri.</p>
+            <p>Kode sumber dan basis data sepenuhnya milik Anda. Anda bebas memilih penyedia hosting<TechHint term="hosting"/> dan mengelola akun sendiri.</p>
             <Link to="/paket">Bandingkan paket <ArrowUpRight size={18}/></Link>
           </div>
           <div>

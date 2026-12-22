@@ -1,0 +1,135 @@
+.service-guide .portfolio {padding-block:clamp(28px,3vw,48px) var(--space)}
+.portfolio .design-studio {
+  margin:0;
+  grid-template-columns:minmax(0,1fr) clamp(360px,33%,400px);
+  gap:24px;
+  align-items:stretch;
+}
+.concept-gallery {
+  grid-column:1/-1;
+  display:grid;
+  grid-template-columns:repeat(6,minmax(0,1fr));
+  gap:10px;
+}
+.concept-gallery button {
+  text-align:left;
+  justify-content:flex-start;
+  gap:12px;
+  padding:12px;
+  background:white;
+  border:1px solid var(--line);
+  border-radius:12px;
+  font-size:.94rem;
+  transition:border-color .16s,background-color .16s;
+}
+.concept-gallery button:hover {border-color:#91b3fc}
+.concept-gallery button[aria-pressed=true] {
+  border-color:var(--prussian-blue);
+  box-shadow:inset 0 0 0 1px var(--prussian-blue);
+  background:#edf4ff;
+}
+.project-thumb {width:32%;max-width:56px;flex:none}
+.project-thumb .concept-art {display:block;border-radius:6px}
+.concept-gallery small {display:block;font-size:.8rem;font-weight:450;color:var(--muted);margin-top:3px}
+.portfolio .design-controls {
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  background:white;
+  padding:0 20px 20px;
+  border:1px solid var(--line);
+  border-radius:16px;
+}
+.portfolio .device-picker span {font-size:1.06rem;color:var(--ink);letter-spacing:-.025em}
+.portfolio .preferences-heading {scroll-margin-top:108px}
+.portfolio .design-studio > .design-stage {
+  display:grid;
+  grid-template-rows:auto 1fr;
+  align-items:center;
+  padding:0;
+  overflow:hidden;
+  border:1px solid var(--line);
+  border-radius:16px;
+  background:radial-gradient(#c8d9f2 .8px,transparent 1px) 0 0/16px 16px,#edf4ff;
+}
+.portfolio .design-studio > .design-stage .device-picker {
+  padding:10px 16px;
+  background:white;
+  border-bottom:1px solid var(--line);
+  margin:0;
+}
+.portfolio .design-studio > .design-stage .concept-canvas {
+  width:92%;
+  margin:4% auto;
+}
+.portfolio .design-studio > .design-stage [data-device=Tablet] {max-width:76%}
+.preferences-heading,.portfolio .design-apply span {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.preferences-heading {min-height:65px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.portfolio .preferences-heading h2 {font-size:1.14rem;letter-spacing:-.035em;font-weight:670}
+.preferences-heading button {color:var(--prussian-blue);font-size:.84rem}
+.portfolio .design-row {gap:4px;padding-block:6px;flex-grow:1}
+.portfolio .design-row b {font-size:.86rem;min-width:56px}
+.portfolio .design-row:not(.swatches) button {
+  flex:1;
+  border:1px solid var(--line);
+  border-radius:8px;
+  min-height:38px;
+  font-size:.81rem;
+  padding:4px;
+  font-weight:550;
+}
+.portfolio .design-row:not(.swatches) button:hover {background:#f4f8ff}
+.portfolio .design-row:not(.swatches) [aria-pressed=true] {
+  text-decoration:none;
+  border-color:#8eb3ff;
+  background:#ecf3ff;
+  color:#104edc;
+}
+.portfolio .swatches {justify-content:space-between}
+.portfolio .swatches input {height:32px;width:32px}
+.portfolio .design-apply {
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  border-top:1px solid var(--line);
+  margin-top:8px;
+  padding-top:16px;
+  gap:8px;
+}
+.portfolio .design-apply span {grid-column:1/-1;font-size:.85rem;color:#485c79;margin-bottom:6px}
+.portfolio .design-apply b {color:var(--ink);margin:0}
+.portfolio .design-apply > * {width:100%;min-width:0}
+.portfolio [role=alert] {color:#a42626;font-size:.9rem;margin-top:12px}
+@container (max-width:1100px) {
+  .concept-gallery button {font-size:.86rem;gap:8px;padding:8px}
+}
+@container (max-width:980px) {
+  .concept-gallery {grid-template-columns:repeat(3,minmax(0,1fr))}
+  .project-thumb {max-width:44px}
+}
+@media(max-width:940px) {
+  .portfolio .design-studio {grid-template-columns:minmax(0,1fr);gap:16px}
+  .portfolio .design-controls {padding-inline:16px}
+  .portfolio .swatches {justify-content:flex-start;gap:8px}
+}
+@container (max-width:540px) {
+  .concept-gallery {gap:8px}
+  .concept-gallery button {flex-direction:column;text-align:center;gap:6px;font-size:.8rem;padding:8px 2px}
+  .concept-gallery small {display:none}
+  .project-thumb {width:44px}
+  .portfolio .device-picker span {font-size:.9rem;width:auto}
+  .portfolio .design-studio > .design-stage .device-picker {padding:8px;gap:4px}
+  .portfolio .design-row {gap:4px}
+  .portfolio .design-row b {min-width:48px}
+  .portfolio .swatches {gap:2px}
+  .portfolio .swatches button {width:32px}
+}
+@container (max-width:330px) {
+  .portfolio .design-row b {width:100%}
+  .portfolio .device-picker span {width:100%}
+}

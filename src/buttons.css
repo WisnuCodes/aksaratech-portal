@@ -1,0 +1,220 @@
+﻿/* Action hierarchy is explicit so reordering links never changes their emphasis. */
+body .app-layout :is(a, button)[data-action] {
+  --face: #fff;
+  --edge: #c5d4eb;
+  --label: #152e56;
+  --hover-face: #f2f7ff;
+  --hover-edge: #88aaf0;
+  --shadow: #163e7910;
+  --height: 48px;
+  --space: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  box-sizing: border-box;
+  max-width: 100%;
+  min-height: var(--height);
+  padding: 10px var(--space);
+  text-align: center;
+  text-decoration: none;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  font: 640 0.95rem/1.35 var(--font-body);
+  letter-spacing: -0.014em;
+  border-radius: 12px;
+  border: 1px solid var(--edge);
+  background: var(--face) linear-gradient(#ffffff12, transparent);
+  color: var(--label);
+  box-shadow:
+    inset 0 1px #ffffff38,
+    0 2px 4px var(--shadow);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    background-color 0.18s,
+    border-color 0.18s,
+    box-shadow 0.18s;
+}
+body .app-layout :is(a, button)[data-action="primary"] {
+  --face: #1454e5;
+  --label: white;
+  --edge: #134fd8;
+  --hover-face: #103fbc;
+  --hover-edge: #103fbc;
+  --shadow: #164ecc33;
+}
+body .app-layout :is(a, button)[data-action="accent"] {
+  --face: #ffce32;
+  --edge: #ffce32;
+  --hover-face: #ffda60;
+  --hover-edge: #ffda60;
+  --label: #102043;
+}
+body .app-layout :is(a, button)[data-action="contact"] {
+  --hover-face: #effbf6;
+  --hover-edge: #80c7a7;
+}
+body .app-layout button[data-action="danger"] {
+  --face: #ba283c;
+  --edge: #ab2136;
+  --hover-face: #971d30;
+  --hover-edge: #971d30;
+  --label: white;
+}
+.app-layout [data-action] > svg {
+  flex: none;
+}
+.app-layout [data-action="contact"] > svg:first-child {
+  color: #078153;
+}
+body .app-layout .site-header [data-action] {
+  --height: 44px;
+  --space: 17px;
+  white-space: nowrap;
+}
+body .app-layout .catalog-buttons [data-action] {
+  --height: 44px;
+  --space: 6px;
+  gap: var(--space-1);
+  font-size: 0.9rem;
+}
+body .app-layout .studio-intro [data-action] {
+  --height: 52px;
+  --space: 22px;
+  font-size: 1rem;
+}
+body .app-layout .flow-actions [data-action] {
+  --space: 14px;
+  --height: 44px;
+}
+.app-layout .flow-actions {
+  gap: var(--space-1);
+}
+body .app-layout .estimate-details [data-action] {
+  --space: 12px;
+}
+body .app-layout .design-apply a[data-action] {
+  margin-right: 0;
+}
+body .app-layout .studio-actions [data-action]:only-child {
+  margin: 0;
+}
+body .app-layout .brief-actions {
+  gap: var(--space-1);
+  flex-wrap: wrap;
+}
+@media (hover: hover) {
+  body .app-layout [data-action]:hover:not(:disabled) {
+    background-color: var(--hover-face);
+    border-color: var(--hover-edge);
+    box-shadow:
+      inset 0 1px #ffffff30,
+      0 2px 5px var(--shadow);
+    text-decoration: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .catalog-buttons button[aria-expanded] svg {transition: transform 0.18s;}
+}
+body .app-layout [data-action]:active:not(:disabled) {
+  opacity: 1;
+  translate: 0 0;
+  box-shadow: inset 0 2px 4px #0e29602b;
+}
+.app-layout :is(button:disabled, [data-action][aria-disabled="true"]) {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+.app-layout :is(button, [data-action])[aria-busy="true"] {
+  cursor: progress;
+}
+body .app-layout [data-action]:focus-visible {
+  outline: 3px solid #a65300;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px white;
+}
+body .app-layout :is(.flow-close, .studio-close) [data-action]:focus-visible {
+  outline-color: #ffce32;
+  box-shadow: 0 0 0 3px #102650;
+}
+
+/* Compact, repeatable actions and selected options keep their own layouts. */
+.app-layout
+  :is(
+    .story-controls,
+    .device-picker,
+    .catalog-toolbar,
+    .brief-meta,
+    .estimate-heading,
+    .help-tools,
+    .help-toolbar
+  )
+  button {
+  border-radius: 10px;
+  transition:
+    background-color 0.18s,
+    color 0.18s,
+    border-color 0.18s;
+}
+.app-layout :is(.estimate-heading, .help-tools, .help-toolbar) button,
+.app-layout .brief-print {
+  padding-inline: 10px;
+  border-radius: 10px;
+}
+.app-layout
+  :is(.catalog-toolbar, .device-picker, .estimate-filters, .help-topics)
+  button[aria-pressed="true"] {
+  background: #1655e6;
+  border-color: #1655e6;
+  color: white;
+  box-shadow:
+    inset 0 1px #ffffff30,
+    0 2px 4px #164ecc1f;
+}
+@media (hover: hover) {
+  .app-layout
+    :is(
+      .story-controls,
+      .device-picker,
+      .brief-meta,
+      .estimate-heading,
+      .help-tools,
+      .help-toolbar
+    )
+    button:hover:not(:disabled, [aria-pressed="true"]),
+  .app-layout .brief-print:hover {
+    background: #eaf2ff;
+    color: #1245be;
+    text-decoration: none;
+  }
+}
+@media (max-width: 1100px) {
+  body .app-layout .studio-intro [data-action] {
+    --space: 14px;
+    font-size: 0.94rem;
+  }
+}
+@media (max-width: 599px) {
+  body .app-layout .site-bar [data-action] {
+    --space: 11px;
+    font-size: 0.85rem;
+  }
+  body .app-layout .site-sheet-actions [data-action] {
+    --height: 48px;
+  }
+  body
+    .app-layout
+    :is(.terms-actions, .brief-actions, .error-actions)
+    [data-action] {
+    --space: 14px;
+    font-size: 0.9rem;
+  }
+  body
+    .app-layout
+    :is(.design-apply, .flow-actions, .studio-actions)
+    [data-action] {
+    width: 100%;
+    --space: 12px;
+  }
+}

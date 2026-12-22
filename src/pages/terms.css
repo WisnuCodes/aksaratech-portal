@@ -10,22 +10,22 @@
 .terms-page :is(a,button,select):focus-visible {outline: 3px solid #cf8500; outline-offset: 2px}
 .terms-page :is(button,select) {cursor: pointer; font: inherit; color: inherit}
 .terms-hero {background: linear-gradient(110deg,#fbfdff,#eaf2ff); border-bottom: 1px solid var(--line)}
-.terms-hero .container {display: flex; align-items: center; justify-content: space-between; padding-block: 24px 40px; gap: 24px}
+.terms-hero .container {display: flex; align-items: center; justify-content: space-between; padding-block: var(--space-3) var(--space-5); gap: var(--space-3)}
 .terms-hero img {width: 34%; height: auto; margin: 18px 4% 0 0}
 .terms-path, .terms-actions, .terms-meta, .terms-meta span, .terms-kicker, .terms-callout-header,
-.terms-payment-header, .terms-step-indicator, .terms-bullet-item {display: flex; align-items: center; gap: 9px}
-.terms-path {font-size: .87rem; color: var(--muted); margin-bottom: 12px}
+.terms-payment-header, .terms-step-indicator, .terms-bullet-item {display: flex; align-items: center; gap: var(--space-1)}
+.terms-path {font-size: .87rem; color: var(--muted); margin-bottom: var(--space-1)}
 .terms-path a {color: var(--blue); display: inline-flex; align-items: center; min-height: 44px}
 .terms-path a:hover {text-decoration: underline}
 .terms-hero h1 {font-size: clamp(2rem,4vw,3.35rem); line-height: 1.1; letter-spacing: -.047em; font-weight: 720}
 .terms-hero h1 span, .terms-kicker, .terms-reader svg {color: var(--blue)}
 .terms-hero p {max-width: 62ch; font-size: clamp(1rem,1.3vw,1.1rem); line-height: 1.65; color: var(--muted); margin: 18px 0 23px}
-.terms-actions {flex-wrap: wrap; gap: 12px}
+.terms-actions {flex-wrap: wrap; gap: var(--space-1)}
 .terms-actions button, .terms-acceptance a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 9px;
+  gap: var(--space-1);
   min-height: 46px;
   padding: 0 18px;
   font-weight: 600;
@@ -36,13 +36,11 @@
   border-radius: 10px;
 }
 .terms-actions button:hover, .terms-acceptance a:hover {background: #edf4ff}
-.terms-actions button:first-child {color: white; background: var(--blue); border-color: transparent}
-.terms-actions button:first-child:hover {background: #1144bd}
 .terms-layout {
   display: grid;
   grid-template-columns: minmax(250px,26%) minmax(0,1fr);
   gap: clamp(32px,5vw,84px);
-  padding-block: 48px 80px;
+  padding-block: var(--space-6) 80px;
   scroll-margin-top: 94px;
 }
 .terms-layout aside {position: sticky; top: 100px; align-self: start; max-height: calc(100dvh - 115px); overflow: auto}
@@ -54,7 +52,7 @@
   align-items: center;
   width: 100%;
   min-height: 46px;
-  gap: 12px;
+  gap: var(--space-1);
   padding: 8px 12px;
   text-align: left;
   border: none;
@@ -64,7 +62,7 @@
   font-weight: 550;
   color: #374b69;
 }
-.terms-index button:first-of-type {margin-bottom: 6px}
+.terms-index button:first-of-type {margin-bottom: var(--space-1)}
 .terms-index button span {width: 18px; color: #647994; font-size: .84rem; font-variant-numeric: tabular-nums}
 .terms-index button:first-of-type span {margin-left: auto}
 .terms-index button:hover {background: #f5f8fe}
@@ -73,22 +71,22 @@
 .terms-index button:focus-visible {outline-offset: -3px}
 .terms-reader {max-width: 790px; line-height: 1.75; color: #354965; overflow-wrap: anywhere}
 .terms-meta {flex-wrap: wrap; justify-content: space-between; color: #596d89; font-size: .84rem; padding-bottom: 18px; gap: 4px}
-.terms-reader article {border-top: 1px solid var(--line); padding-block: 32px 42px; scroll-margin-top: 100px}
-.terms-kicker {font-size: .92rem; font-weight: 650; margin-bottom: 9px}
+.terms-reader article {border-top: 1px solid var(--line); padding-block: var(--space-4) var(--space-5); scroll-margin-top: 100px}
+.terms-kicker {font-size: .92rem; font-weight: 650; margin-bottom: var(--space-1)}
 .terms-reader h2 {font-size: clamp(1.4rem,2.15vw,1.85rem); font-weight: 700; letter-spacing: -.035em; line-height: 1.25; color: var(--ink); text-wrap: balance}
 .terms-summary {font-size: 1.06rem; margin: 12px 0 20px; color: var(--muted)}
 .terms-reader strong {font-weight: 620; color: var(--ink)}
-.terms-clause-content, .terms-steps-grid {display: grid; gap: 20px}
-.terms-callout-box, .terms-payment-card {padding: 20px 24px; background: #f2f7ff; border-radius: 12px}
+.terms-clause-content, .terms-steps-grid {display: grid; gap: var(--space-3)}
+.terms-callout-box, .terms-payment-card {padding: var(--space-3); background: #f2f7ff; border-radius: 12px}
 .terms-callout-box.subtle {padding: 0; background: transparent}
 .terms-reader :is(.terms-callout-header,.terms-payment-header,.terms-step-indicator,.terms-bullet-item) {align-items: flex-start}
 .terms-reader svg {flex: none}
 .terms-clause-content svg {margin-top: 5px}
 .terms-step-desc {padding-left: 25px}
-.terms-payment-grid {display: grid; grid-template-columns: 1fr 1fr; gap: 16px}
-.terms-callout-header, .terms-payment-header {margin-bottom: 8px}
+.terms-payment-grid {display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2)}
+.terms-callout-header, .terms-payment-header {margin-bottom: var(--space-1)}
 .terms-note-text {font-size: .94rem; color: var(--muted)}
-.terms-bullet-list {display: grid; gap: 10px; padding: 0; list-style: none}
+.terms-bullet-list {display: grid; gap: var(--space-1); padding: 0; list-style: none}
 .terms-dot {color: var(--blue)}
 .terms-acceptance {padding: clamp(20px,3vw,36px); background: #102650; border-radius: 16px; color: #e1ebff}
 .terms-acceptance h2 {color: white; font-size: 1.4rem}
@@ -100,19 +98,19 @@ body:has(.terms-page) :is(.back-to-top-label,.back-to-top-percentage) {display: 
   .terms-hero img {margin-right: 0}
 }
 @media (max-width: 850px) {
-  .terms-layout {display: block; padding-block: 0 52px; scroll-margin-top: 74px}
-  .terms-layout aside {top: 72px; padding-block: 14px; background: white; max-height: none; z-index: 2}
+  .terms-layout {display: block; padding-block: 0 var(--space-7); scroll-margin-top: 74px}
+  .terms-layout aside {top: 72px; padding-block: var(--space-2); background: white; max-height: none; z-index: 2}
   .terms-index {display: none}
   .terms-layout select {display: block; width: 100%; height: 48px; border: 1px solid #c6d6ee; background: white; padding-inline: 10px; border-radius: 9px; font-weight: 600}
-  .terms-meta {margin-top: 8px}
-  .terms-reader article {padding-block: 24px 32px; scroll-margin-top: 158px}
+  .terms-meta {margin-top: var(--space-1)}
+  .terms-reader article {padding-block: var(--space-3) var(--space-4); scroll-margin-top: 158px}
 }
 @media (max-width: 680px) {
   .terms-hero img {display: none}
-  .terms-hero .container {padding-block: 10px 26px}
+  .terms-hero .container {padding-block: var(--space-1) var(--space-3)}
   .terms-hero h1 {font-size: clamp(1.65rem,7.8vw,2.25rem)}
-  .terms-hero p, .terms-summary {font-size: 1rem; margin-block: 14px 18px}
-  .terms-actions {gap: 8px}
+  .terms-hero p, .terms-summary {font-size: 1rem; margin-block: var(--space-2) var(--space-2)}
+  .terms-actions {gap: var(--space-1)}
   .terms-actions button {font-size: .87rem; padding-inline: 12px}
   .terms-callout-box, .terms-payment-card {padding: 16px}
 }
@@ -127,7 +125,7 @@ body:has(.terms-page) :is(.back-to-top-label,.back-to-top-percentage) {display: 
   .terms-page .terms-reader {max-width: none; line-height: 1.45}
   .terms-page h1 {font-size: 21pt}
   .terms-page h2 {font-size: 15pt}
-  .terms-page article {padding-block: 16px}
+  .terms-page article {padding-block: var(--space-2)}
   .terms-page :is(.terms-clause-content,.terms-steps-grid,.terms-payment-grid,.terms-bullet-list) {display: block}
   .terms-page :is(.terms-callout-box,.terms-step-card,.terms-payment-card,.terms-acceptance) {padding: 8px 0; break-inside: avoid}
   .terms-page :is(.terms-acceptance,.terms-acceptance h2) {color: black; background: white}

@@ -1,14 +1,12 @@
 .portfolio {scroll-margin-top:80px}
-.portfolio-jump {display:inline-flex; gap:6px; align-items:center; color:var(--prussian-blue); min-height:44px; margin-top:8px; font-weight:600; font-size:.94rem}
-.portfolio-jump:hover {text-decoration:underline}
-.design-studio {container-type:inline-size; display:grid; grid-template-columns:minmax(308px,1fr) minmax(0,2.25fr); gap:clamp(20px,4vw,56px); margin-top:28px; align-items:center}
-.design-studio button {cursor:pointer; display:inline-flex; align-items:center; justify-content:center; background:none; border:0; font:600 .9rem var(--font-body); color:inherit; min-height:44px; padding:0; gap:6px}
-.design-projects {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); margin-bottom:16px; gap:4px}
+.design-studio {container-type:inline-size; display:grid; grid-template-columns:minmax(308px,1fr) minmax(0,2.25fr); gap:clamp(20px,4vw,56px); margin-top:var(--space-4); align-items:center}
+.design-studio button {cursor:pointer; display:inline-flex; align-items:center; justify-content:center; background:none; border:0; font:600 .9rem var(--font-body); color:inherit; min-height:44px; padding:0; gap:var(--space-1)}
+.design-projects {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); margin-bottom:var(--space-2); gap:4px}
 .design-projects button {width:100%; min-width:0; text-align:left; justify-content:space-between; border-bottom:1px solid #d5e1f4; padding:12px; border-radius:0; font-size:1.02rem}
 .design-projects small {display:block; font:400 .85rem var(--font-body); margin-top:4px; color:#485c79}
 .design-studio button:is(:hover,[aria-pressed=true]) {color:var(--prussian-blue)}
 .design-projects button[aria-pressed=true] {background:#eef4ff; border-radius:10px; border-color:transparent}
-.design-row,.device-picker,.design-apply {display:flex; gap:6px; align-items:center; flex-wrap:wrap; font-size:.91rem}
+.design-row,.device-picker,.design-apply {display:flex; gap:var(--space-1); align-items:center; flex-wrap:wrap; font-size:.91rem}
 .design-row b {font-weight:600; min-width:60px}
 .design-row button {font-size:.86rem; padding-inline:6px; color:#465977}
 .design-row:not(.swatches) [aria-pressed=true] {text-decoration:underline 2px; text-underline-offset:6px}
@@ -17,7 +15,7 @@
 .swatches button svg {color:white}
 .swatches input {width:34px; height:36px; cursor:pointer; background:none; border:1px solid #b3c7ed; border-radius:6px; padding:3px}
 .design-stage {border-radius:18px; background:radial-gradient(#bfd4f9 1px,transparent 1.2px) 0 0/15px 15px,#eaf2ff; padding:12px 4% 5%; min-width:0}
-.device-picker {margin-bottom:12px; color:#374e73; font-weight:600}
+.device-picker {margin-bottom:var(--space-1); color:#374e73; font-weight:600}
 .device-picker span {margin-right:auto}
 .device-picker button {width:44px; border:1px solid #cbdaf5; background:#fcfdff; border-radius:9px}
 .device-picker button[aria-pressed=true] {border-color:currentColor}
@@ -38,11 +36,9 @@
 [data-style=Tegas] .concept-content button {border-radius:0}
 .concept-content ol {padding:0; list-style:none}
 .concept-content li {font-size:clamp(.86rem,3cqw,1.5rem); color:inherit; border-bottom:1px solid currentColor; padding:3% 0; line-height:1.2}
-.design-apply {justify-content:space-between; margin-top:22px; gap:14px}
+.design-apply {justify-content:space-between; margin-top:var(--space-3); gap:var(--space-2)}
 .design-apply b {margin-left:6px}
-.design-apply button {background:var(--prussian-blue); color:#fcfdff; border-radius:10px; padding:0 18px}
-.design-apply button:hover {background:#1044b7}
-.brief-design .design-studio {margin-top:12px; grid-template-columns:1fr; gap:14px}
+.brief-design .design-studio {margin-top:var(--space-1); grid-template-columns:1fr; gap:var(--space-2)}
 .brief-design .design-projects {display:grid; gap:4px}
 .brief-design .design-projects button {padding:8px; font-size:.9rem}
 .brief-design .design-projects svg {display:none}
@@ -51,14 +47,14 @@
 .brief-design [data-device=Ponsel] {max-width:240px}
 .brief-design > button,.brief-design > div:not(.design-studio) button {color:var(--prussian-blue)}
 @container (max-width:400px) {
-  .concept-content {grid-template-columns:1fr; gap:14px; padding:5% 8% 8%}
+  .concept-content {grid-template-columns:1fr; gap:var(--space-2); padding:5% 8% 8%}
   .concept-content strong {font-size:10cqw}
-  .concept-content button {margin-top:12px}
+  .concept-content button {margin-top:var(--space-1)}
   .concept-art {max-height:46cqw; width:100%; object-fit:contain; border-radius:0}
   .concept-bar {padding:6% 8%}
 }
 @media(max-width:840px) {
-  .design-studio {grid-template-columns:minmax(0,1fr); gap:16px}
+  .design-studio {grid-template-columns:minmax(0,1fr); gap:var(--space-2)}
   .design-projects {display:grid; gap:4px}
   .design-projects button {font-size:.88rem; padding:8px}
   .design-projects svg {display:none}

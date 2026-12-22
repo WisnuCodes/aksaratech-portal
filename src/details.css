@@ -8,14 +8,16 @@
 .studio-toast {
   display:flex;
   align-items:center;
-  gap:12px;
+  gap:var(--space-1);
+  position:relative;
+  overflow:hidden;
   width:fit-content;
   max-width:min(100%,430px);
   margin-inline:auto;
   background:#112956;
   color:#f7fbff;
   border:1px solid #365688;
-  padding:4px 6px 4px 18px;
+  padding:4px 8px 4px 16px;
   border-radius:14px;
   box-shadow:0 8px 24px #10265024;
   font-size:.93rem;
@@ -46,20 +48,32 @@
   color:#1655e6;
 }
 .tech-hint button:hover,.tech-hint button:focus-visible {background:#e7efff}
-.tech-hint [role=tooltip] {
-  position:absolute;
-  z-index:3;
-  top:calc(100% + 6px);
-  left:0;
-  width:min(345px,100%);
-  padding:14px 16px;
+.term-tip {
+  position:fixed; z-index:12010;
+  width:min(336px,calc(100vw - 32px));
+  padding:16px;
   background:#112956;
   color:#f5f9ff;
   box-shadow:0 6px 20px #0e234129;
-  border-radius:10px;
-  font:450 .91rem/1.55 var(--font-body);
-  letter-spacing:normal;
+  border-radius:12px;
+  font:450 .92rem/1.55 var(--font-body);
 }
+.term-tip::before {
+  position:absolute; content:""; left:clamp(16px,var(--pointer),calc(100% - 16px));
+  top:-5px; width:10px; height:10px; background:inherit;
+  transform:translateX(-50%) rotate(45deg);
+}
+.term-tip[data-above=true]::before {top:auto; bottom:-5px}
+.estimate-extras > div {position:relative}
+.estimate-extras > div > label {padding-right:48px}
+.estimate-extras .tech-hint {position:absolute; top:12px; right:4px}
+.estimate-extras .tech-hint button {margin:0; padding:0; width:40px; height:40px}
+.estimate-extras > div > label span {overflow-wrap:anywhere}
+@media(max-width:1100px) {
+  .estimate-extras > div > label {grid-template-columns:auto minmax(0,1fr)}
+  .estimate-extras > div > label strong {grid-column:2}
+}
+@media(max-height:360px) {.term-tip {max-height:45vh; overflow-y:auto}}
 .help-results .help-empty {
   text-align:center;
   padding:clamp(24px,5vw,54px) 14px;
@@ -73,7 +87,7 @@
   border-radius:10px;
   font-weight:600;
 }
-.receipt-heading {display:flex; align-items:center; justify-content:space-between; margin-bottom:8px}
+.receipt-heading {display:flex; align-items:center; justify-content:space-between; margin-bottom:var(--space-1)}
 .receipt-heading button,.order-brief-page .brief-print {color:#1655e6}
 .estimate-details .receipt-heading h3 {margin:0}
 .receipt-heading button {margin-block:-8px}
@@ -101,7 +115,7 @@
     .studio-main select::picker-icon {display:none}
     .studio-main select:open {border-color:#1655e6}
     .studio-main select::picker(select) {
-      margin-block:6px;
+      margin-block:var(--space-1);
       padding:6px;
       border:1px solid #ccdaf3;
       background:#fcfdff;
@@ -121,11 +135,10 @@
 @keyframes studio-lift {50% {translate:0 -5px}}
 @keyframes studio-pulse {50% {opacity:.36}}
 @media screen and (prefers-reduced-motion:no-preference) {
-  .studio-main > :first-child,.studio-toast,.tech-hint [role=tooltip],.help-empty img,.brief-review {
+  .studio-toast,.help-empty img,.brief-review {
     animation:studio-enter .26s cubic-bezier(.22,.8,.24,1);
   }
   .system-cursor {animation:studio-lift 3.3s ease-in-out 2}
-  .system-light {animation:studio-pulse 1.4s ease-in-out 3}
   .system-layer {transition:translate .32s ease-out}
   .studio-main :where(a,button:not(:disabled)),.site-project {transition:translate .15s ease,background-color .17s,color .17s,border-color .17s}
   .studio-main :where(button:not(:disabled),a):active,.site-project:active {translate:0 1px}
@@ -134,7 +147,6 @@
   @media (hover:hover) {
     .system-art:hover .system-layer:nth-of-type(4) {translate:0 -8px}
     .system-art:hover .system-layer:nth-of-type(3) {translate:0 -4px}
-    :is(.studio-actions a,.site-project,.estimate-order,.brief-primary,.design-apply button):hover:not(:active) {translate:0 -2px}
   }
 }
 @media (prefers-reduced-motion:reduce) {
@@ -183,6 +195,33 @@
   @media(hover:hover) {
     .catalog-results article:hover .catalog-art,.estimate-summary:hover .estimate-art {translate:0 -4px}
     .design-stage:hover .concept-art,.estimate-packages label:hover > svg {scale:1.025}
-    .studio-footer a:hover svg,.catalog-addon a:hover svg {translate:2px -2px}
   }
 }
+
+.studio-toast i {
+  position:absolute; bottom:0; left:0; width:100%; height:3px;
+  background:#89eaca; transform-origin:left;
+}
+.studio-toast[data-error=true] i {background:#ffce32}
+.studio-toast button:focus-visible {outline:2px solid white; outline-offset:-4px}
+.studio-toast span {overflow-wrap:anywhere}
+.copy-control > svg {flex:none}
+.help-empty,.order-empty {overflow-wrap:anywhere}
+.admin-page .order-empty {display:grid; justify-items:center; gap:var(--space-2); text-align:center; padding:32px 16px}
+.help-results .help-empty {padding:40px 16px; background:#f6f9ff; border-radius:16px; margin-top:var(--space-2)}
+.help-empty p {margin:8px auto; color:#455b7c}
+.help-empty .help-suggestions {display:flex; flex-wrap:wrap; gap:var(--space-1); justify-content:center; margin:16px auto 24px}
+.help-results .help-suggestions button {padding:8px 16px; border-radius:24px; min-height:44px}
+.help-results .help-suggestions button:hover {background:#dceaff; text-decoration:none}
+@media(prefers-reduced-motion:no-preference) {
+  .term-tip {animation:tip-in .14s ease-out}
+  .studio-toast i {transition:transform 80ms linear}
+  .studio-toast[data-error=false] > svg path:last-child {
+    stroke-dasharray:90; animation:draw-check .42s ease-out both;
+  }
+  .copy-check path {stroke-dasharray:24; animation:copy-tick .3s ease-out both}
+  @keyframes copy-tick {from {stroke-dashoffset:24} to {stroke-dashoffset:0}}
+  @keyframes draw-check {from {stroke-dashoffset:90} to {stroke-dashoffset:0}}
+  @keyframes tip-in {from {opacity:0}}
+}
+@media print {.studio-notices,.term-tip,.tech-hint {display:none}}

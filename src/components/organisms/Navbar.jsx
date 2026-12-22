@@ -1,9 +1,11 @@
-import { Building } from '../atoms/StudioIcons';
 import TextSize from "../molecules/TextSize";
 import Brand from '../molecules/Brand';
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { NavLink, useLocation } from "react-router-dom";
-import { Home, Packages, Workflow, Questions, Hosting, Terms, NavMark } from "../molecules/NavIcons";
+import {
+  Home, Packages, Workflow, Portfolio, Simulation, OrderGuide, Glossary,
+  About, Questions, Hosting, Terms, NavMark
+} from "../molecules/NavIcons";
 import WhatsAppIcon from "../atoms/WhatsAppIcon";
 import { BUSINESS_INFO } from "../../data/catalogData";
 import "./navbar.css";
@@ -12,9 +14,13 @@ const primary = [
   ["/", "Beranda", Home],
   ["/paket", "Paket layanan", Packages],
   ["/alur-sop", "Alur kerja", Workflow],
-  ["/tentang", "Tentang kami", Building],
+  ["/portofolio", "Portofolio", Portfolio],
+  ["/simulasi", "Simulasi", Simulation],
 ];
 const help = [
+  ["/panduan", "Panduan pemesanan", OrderGuide, "Siapkan materi dan kirim brief"],
+  ["/glosarium", "Glosarium teknis", Glossary, "Arti istilah dalam paket layanan"],
+  ["/tentang", "Tentang kami", About, "Profil dan layanan Aksara Tech"],
   ["/faq", "Pertanyaan umum", Questions, "Biaya, waktu pengerjaan, dan revisi"],
   ["/eksklusi-server", "Hosting dan server", Hosting, "Batas layanan dan biaya hosting"],
   ["/ketentuan", "Ketentuan layanan", Terms, "Hak cipta, garansi, dan privasi data"]
@@ -31,9 +37,31 @@ function ContactLink({ onNavigate, label = "Konsultasi" }) {
   );
 }
 
+const shortcuts = {
+  "/": ["/paket", "Lihat paket"],
+  "/paket": ["/simulasi", "Simulasi"],
+  "/simulasi": ["#ringkasan-biaya", "Total biaya"],
+  "/portofolio": ["/paket", "Paket"],
+  "/panduan": ["/pesan", "Isi brief"],
+  "/glosarium": ["#cari-istilah", "Cari istilah"],
+  "/faq": ["#cari-faq", "Cari FAQ"],
+  "/alur-sop": ["#revisi", "Revisi"],
+  "/tentang": ["/paket", "Paket"],
+  "/ketentuan": ["/faq", "FAQ"],
+  "/eksklusi-server": ["/faq", "FAQ"],
+  "/pesan": [contactUrl, "Bantuan"]
+};
+
+function MobileAction({ path, onNavigate }) {
+  const [href, label] = path.startsWith("/paket/") ? ["/simulasi?paket="+path.split("/")[2], "Simulasi"] : shortcuts[path] || shortcuts["/"];
+  const props = {className:"mobile-action", "data-action":"primary", onClick:onNavigate};
+  if (href.startsWith("/")) return <NavLink {...props} to={href}>{label}</NavLink>;
+  return <a {...props} href={href} target={href===contactUrl ? "_blank" : undefined} rel="noopener noreferrer">{label}</a>;
+}
+
 function ProjectLink({ onNavigate }) {
   return (
-    <NavLink to="/pesan" className="site-project" aria-label="Mulai proyek" onClick={onNavigate}>
+    <NavLink to="/pesan" data-action="primary" className="site-project" aria-label="Mulai proyek" onClick={onNavigate}>
       Mulai proyek
       <NavMark name="project" size={17}/>
     </NavLink>
@@ -47,6 +75,22 @@ export default function Navbar() {
   const closeButton = useRef(null);
   const [open, setOpen] = useState(false);
   const location = useLocation();
+  const links = useRef(null);
+
+  useLayoutEffect(() => {
+    const nav = links.current;
+    const update = () => {
+      const active = nav.querySelector(":scope > [aria-current], details:has([aria-current]) summary");
+      const box = active?.getBoundingClientRect();
+      nav.style.setProperty("--active-width", (box?.width || 0) + "px");
+      if (box) nav.style.setProperty("--active-left", (box.left - nav.getBoundingClientRect().left) + "px");
+    };
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(nav);
+    for (const item of nav.children) observer.observe(item);
+    return () => observer.disconnect();
+  }, [location.pathname]);
 
   useEffect(() => {
     menu.current.close();
@@ -127,9 +171,9 @@ export default function Navbar() {
     <header className="site-header">
       <div className="container site-bar">
         <Brand onNavigate={navigate}/>
-        <nav className="site-links" aria-label="Navigasi utama">
+        <nav ref={links} className="site-links" aria-label="Navigasi utama">
           {primary.map(([path, label]) => (
-            <NavLink end key={path} to={path} onClick={navigate}>{label}</NavLink>
+            <NavLink end={path!=="/paket"} key={path} to={path} onClick={navigate}>{label}</NavLink>
           ))}
           <details ref={support} onKeyDown={moveHelp} onPointerEnter={showHelp} onPointerLeave={hideHelp}>
             <summary>Bantuan <NavMark name="down"/></summary>
@@ -148,6 +192,7 @@ export default function Navbar() {
         </nav>
         <div className="site-actions">
           <TextSize/>
+          <MobileAction path={location.pathname}/>
           <ContactLink/>
           <ProjectLink onNavigate={navigate}/>
           <button className="site-toggle" type="button" aria-label="Buka menu" aria-haspopup="dialog" aria-expanded={open}
@@ -167,7 +212,7 @@ export default function Navbar() {
           </div>
           <nav className="container" aria-label="Navigasi utama">
             {[...primary, ...help].map(([path, label, Icon]) => (
-              <NavLink end key={path} to={path} onClick={navigate}>
+              <NavLink end={path!=="/paket"} key={path} to={path} onClick={navigate}>
                 <Icon size={24}/>
                 <span>{label}</span>
                 <NavMark name="next"/>
@@ -175,8 +220,9 @@ export default function Navbar() {
             ))}
           </nav>
           <div className="container site-sheet-actions">
-            <ProjectLink onNavigate={navigate}/>
-            <ContactLink label="Konsultasi WhatsApp" onNavigate={() => menu.current.close()}/>
+            <MobileAction path={location.pathname} onNavigate={() => menu.current.close()}/>
+            {location.pathname !== "/pesan" && <ProjectLink onNavigate={navigate}/>}
+            {location.pathname !== "/pesan" && <ContactLink label="Konsultasi WhatsApp" onNavigate={() => menu.current.close()}/>}
             <small>{BUSINESS_INFO.phoneDisplay} · 08.00–22.00 WIB</small>
           </div>
         </div>

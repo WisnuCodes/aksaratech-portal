@@ -3,7 +3,7 @@
 .help-layout :is(button,a), .help-note {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--space-1);
 }
 .help-search {
   background: #fff;
@@ -11,7 +11,7 @@
   border-radius: 12px;
   padding-inline: 17px 5px;
   max-width: 640px;
-  margin-top: 22px;
+  margin-top: var(--space-3);
   color: #4c6182;
 }
 .help-search:focus-within {border-color: #1655e6; box-shadow: 0 0 0 3px #1655e61a}
@@ -23,7 +23,11 @@
   font: inherit;
   color: var(--ink);
 }
-.help-search input:focus-visible {outline: none}
+.app-layout .help-search input:focus-visible {outline:none}
+.help-search:has(input:focus-visible) {box-shadow:0 0 0 2px #1655e6}
+@media(forced-colors:active) {
+  .help-search:has(input:focus-visible) {outline:2px solid Highlight}
+}
 .help-search input::placeholder {color: #607393}
 .help-search input::-webkit-search-cancel-button {display: none}
 .help-search button {width: 44px; height: 44px; display: grid; place-items: center}
@@ -38,12 +42,12 @@
 .help-layout :is(a,button) {min-height: 44px; color: var(--prussian-blue); font-size: .94rem; font-weight: 600}
 .help-layout h2 {font-size: 1.25rem; letter-spacing: -.025em}
 .help-topics {position: sticky; top: 96px}
-.help-topics h2 {line-height: 44px; margin-bottom: 14px}
+.help-topics h2 {line-height: 44px; margin-bottom: var(--space-2)}
 .help-topics div {display: grid; gap: 4px}
 .help-topics button {
   min-height: 50px;
   padding: 10px 14px;
-  gap: 13px;
+  gap: var(--space-2);
   text-align: left;
   border-radius: 9px;
   color: var(--muted);
@@ -58,8 +62,8 @@
 .help-results h3 button {
   width: 100%;
   justify-content: space-between;
-  gap: 22px;
-  padding-block: 24px;
+  gap: var(--space-3);
+  padding-block: var(--space-3);
   text-align: left;
   color: var(--ink);
   font-size: clamp(1.02rem,1.42vw,1.18rem);
@@ -76,21 +80,21 @@
   padding: 14px 16px;
   background: #edf4ff;
   color: #294776;
-  margin-block: 16px 8px;
+  margin-block: var(--space-2) var(--space-1);
   font-size: .93rem;
   border-radius: 10px;
 }
 .help-note svg {margin-top: 3px; color: var(--prussian-blue)}
-.help-tools {flex-wrap: wrap; gap: 0 24px}
-.help-tools :is(a,button) {font-size: .88rem; gap: 7px}
+.help-tools {flex-wrap: wrap; gap: 0 var(--space-3)}
+.help-tools :is(a,button) {font-size: .88rem; gap: var(--space-1)}
 .help-tools button {color: var(--muted)}
 .help-tools :is(a,button):hover,.help-toolbar button:hover,.help-empty button:hover {text-decoration: underline; text-underline-offset: 4px}
-.help-empty {padding-block: 36px}
-.help-empty p {margin-block: 10px}
-.flow-close .help-hours {color: #d4e1f9; margin-top: 10px}
+.help-empty {padding-block: var(--space-5)}
+.help-empty p {margin-block: var(--space-1)}
+.flow-close .help-hours {color: #d4e1f9; margin-top: var(--space-1)}
 @media(max-height: 660px) {.help-topics {position: static}}
 @media(max-width: 800px) {
-  .help-layout {grid-template-columns: minmax(0,1fr); gap: 14px; padding-top: 22px}
+  .help-layout {grid-template-columns: minmax(0,1fr); gap: var(--space-2); padding-top: 22px}
   .help-topics {position: static}
   .help-topics div, .help-topics h2 {display: none}
   .help-topics select {
@@ -106,11 +110,17 @@
   }
   .help-toolbar {padding-bottom: 6px; min-height: 51px}
   .help-layout h2 {font-size: 1.08rem}
-  .help-results h3 button {padding-block: 19px; gap: 12px}
+  .help-results h3 button {padding-block: var(--space-2); gap: var(--space-1)}
   .help-answer {padding: 0 0 12px}
-  .help-search {margin-top: 16px; padding-left: 12px}
+  .help-search {margin-top: var(--space-2); padding-left: 12px}
   .help-search input {min-height: 50px}
 }
 @media(prefers-reduced-motion: reduce) {
   .help-layout button, .help-results h3 button svg {transition: none}
 }
+
+#cari-faq {scroll-margin-block-start:120px}
+.help-results mark {background:#ffe69a; color:#102650; border-radius:3px}
+.help-note > span {min-width:0}
+
+.help-match {display:block; font-size:.8rem; font-weight:500; color:#466185; margin-bottom:var(--space-1)}

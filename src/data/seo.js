@@ -1,8 +1,16 @@
+import { PACKAGES } from "./catalogData.js";
 export const origin = "https://aksaratech-portal.vercel.app";
 
 export const pages = {
   "/": ["Aksara Tech - Aplikasi Web dan Dokumentasi Teknis", "Jelajahi layanan pengembangan web untuk bisnis dan proyek akademik. Coba enam demo desain dan hitung biaya proyek."],
-  "/paket": ["Paket dan Simulasi Biaya Website | Aksara Tech", "Bandingkan enam paket aplikasi web, tentukan anggaran, dan lihat rincian biaya serta estimasi waktu pengerjaan."],
+  "/paket": ["Paket Layanan Website | Aksara Tech", "Bandingkan harga, fitur, dan waktu pengerjaan enam paket aplikasi web untuk bisnis dan akademik."],
+  ...Object.fromEntries(PACKAGES.map(pkg => ["/paket/" + pkg.id, [
+    pkg.shortName + " | Paket Aksara Tech", pkg.description
+  ]])),
+  "/portofolio": ["Portofolio Interaktif | Aksara Tech", "Jelajahi enam contoh website dan sesuaikan warna, bentuk, serta tipografi sebelum memulai proyek."],
+  "/simulasi": ["Simulasi Anggaran | Aksara Tech", "Hitung biaya, uang muka, pelunasan, dan waktu pengerjaan untuk paket dan layanan tambahan pilihan Anda."],
+  "/panduan": ["Panduan Pemesanan | Aksara Tech", "Siapkan materi dan ikuti panduan pemesanan dari pemilihan paket hingga pengiriman brief lewat WhatsApp."],
+  "/glosarium": ["Glosarium Teknis | Aksara Tech", "Cari arti istilah pengembangan web, hosting, basis data, dan dokumen teknis dalam bahasa Indonesia."],
   "/tentang": ["Tentang Kami | Aksara Tech", "Kenali layanan Aksara Tech untuk pengembangan aplikasi web, perancangan basis data, dan dokumentasi teknis."],
   "/alur-sop": ["Alur Kerja dan Revisi Proyek | Aksara Tech", "Pelajari proses pemesanan, penawaran, revisi, dan serah terima kode sumber."],
   "/eksklusi-server": ["Hosting dan Domain | Aksara Tech", "Pahami layanan server, domain, dan hosting yang dikelola sendiri oleh pemilik website."],
@@ -12,12 +20,13 @@ export const pages = {
 };
 
 export function metadata(path) {
+  path = path.replace(/\/$/, "") || "/";
   const page = pages[path];
   const [title, description] = page || ["Halaman internal | Aksara Tech", "Aksara Tech"];
   return {
     title, description,
     canonical: origin + path,
-    image: origin + "/social/" + (page && path!=="/" ? path.slice(1) : "beranda") + ".jpg",
+    image: origin + "/social/" + (page && path!=="/" ? path.slice(1).replace("/", "-") : "beranda") + ".jpg",
     robots: page ? "index,follow" : "noindex,nofollow",
     schema: JSON.stringify({
       "@context": "https://schema.org",

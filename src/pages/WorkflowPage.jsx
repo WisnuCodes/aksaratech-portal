@@ -139,9 +139,9 @@ export default function WorkflowPage() {
           <p>{current.description}</p>
           <ul>{current.items.map((item,i) => <li key={i}><Check size={18}/><span>{item}</span></li>)}</ul>
           <div className="flow-actions">
-            <Link to={current.path} reloadDocument={current.path.startsWith("#")}>{current.action}<ArrowUpRight size={18}/></Link>
+            <Link data-action="primary" to={current.path} reloadDocument={current.path.startsWith("#")}>{current.action}<ArrowUpRight size={18}/></Link>
             {selected < stages.length-1 && (
-              <button onClick={showNextStage}>Tahap berikutnya <ChevronRight size={17}/></button>
+              <button data-action="secondary" onClick={showNextStage}>Tahap berikutnya <ChevronRight size={17}/></button>
             )}
           </div>
         </div>

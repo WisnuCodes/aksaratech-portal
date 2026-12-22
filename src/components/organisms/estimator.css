@@ -10,7 +10,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: var(--space-1);
   font: 600 0.92rem var(--font-body);
   min-height: 44px;
   color: var(--ink);
@@ -26,7 +26,7 @@
 .estimate-benefits li {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--space-1);
   flex-wrap: wrap;
 }
 .estimate-heading,
@@ -36,14 +36,19 @@
 .estimate-heading {
   margin-bottom: clamp(24px, 3vw, 40px);
 }
-.estimate-heading span,
 .estimate-benefits svg {
   color: var(--prussian-blue);
 }
-.estimate-heading p {
-  color: var(--estimate-muted);
-  margin-top: 10px;
-  max-width: 65ch;
+.packages-page.simulation-page .estimator-section {
+  padding-top: clamp(24px, 3vw, 44px);
+  background: var(--ice);
+}
+.simulation-page .estimate-heading {
+  margin-bottom: 20px;
+}
+.simulation-page .estimate-heading h2 {
+  font-size: clamp(1.3rem, 2vw, 1.75rem);
+  letter-spacing: -.035em;
 }
 .estimate-heading button {
   color: var(--prussian-blue);
@@ -59,13 +64,13 @@
   border:1px solid var(--line);
   border-radius:18px;
   padding:clamp(16px,2vw,26px);
-  margin-bottom:30px;
+  margin-bottom:var(--space-4);
 }
 .budget-line, .budget-line label, .budget-scale, .budget-extra,
 .budget-feedback, .budget-line button, .budget-feedback > div {
   display:flex;
   align-items:center;
-  gap:10px;
+  gap:var(--space-1);
 }
 .budget-line, .budget-scale, .budget-feedback {justify-content:space-between}
 .budget-line label {font-size:1.18rem; font-weight:700; letter-spacing:-.025em}
@@ -116,18 +121,18 @@
 .budget-inputs input::-moz-range-thumb {background:white; border:4px solid #1655e6; border-radius:50%; width:12px; height:12px}
 .budget-scale {font-size:.8rem; color:var(--estimate-muted)}
 .budget-inputs label {font-size:.9rem; font-weight:600}
-.budget-inputs select {font:inherit; font-size:.94rem; background:#f7faff; color:inherit; border:1px solid #cad9f0; padding:12px; width:100%; border-radius:9px; margin-top:8px; cursor:pointer}
+.budget-inputs select {font:inherit; font-size:.94rem; background:#f7faff; color:inherit; border:1px solid #cad9f0; padding:12px; width:100%; border-radius:9px; margin-top:var(--space-1); cursor:pointer}
 .budget-panel .budget-extra {display:grid; grid-template-columns:auto 1fr auto; border-top:1px solid var(--line); padding-top:18px; font-size:.91rem; font-weight:550}
 .budget-extra b {font-size:.88rem; color:var(--prussian-blue)}
-.budget-feedback {flex-wrap:wrap; background:#edf8f4; padding:12px; border-radius:10px; margin-bottom:16px; font-size:.9rem}
+.budget-feedback {flex-wrap:wrap; background:#edf8f4; padding:12px; border-radius:10px; margin-bottom:var(--space-2); font-size:.9rem}
 .budget-feedback .budget-balance {font-weight:650; color:#08664c}
 .budget-feedback:has([data-over=true]) {background:#fff5e2}
 .budget-feedback [data-over=true] {color:#973e09}
-.budget-feedback > div {flex-wrap:wrap; gap:2px 12px}
+.budget-feedback > div {flex-wrap:wrap; gap:2px var(--space-1)}
 .budget-feedback button {color:#144cca; text-decoration:underline; text-underline-offset:4px}
 .budget-track {margin:14px 0 8px; height:5px; border-radius:8px; background:#ffffff38; overflow:hidden}
 .budget-track i {display:block; height:100%; border-radius:inherit; background:#ffce32}
-.estimate-total .budget-balance {margin-bottom:12px; color:#a2fadb; font-size:.9rem}
+.estimate-total .budget-balance {margin-bottom:var(--space-1); color:#a2fadb; font-size:.9rem}
 .estimate-total [data-over=true] {color:#ffda85}
 .estimate-layout {
   display: grid;
@@ -136,12 +141,12 @@
   align-items: start;
 }
 .estimate-step {
-  margin-bottom: 16px;
+  margin-bottom: var(--space-2);
 }
 .estimate-step h3 {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--space-1);
   font-size: 1.2rem;
 }
 .estimate-step h3 span {
@@ -181,21 +186,21 @@
 .estimate-packages {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  margin-bottom: 36px;
+  gap: var(--space-1);
+  margin-bottom: var(--space-5);
 }
 .estimate-packages label,
 .estimate-extras label {
   display: grid;
   align-items: center;
-  gap: 8px 12px;
-  padding: 18px;
+  gap: var(--space-1) var(--space-1);
+  padding: var(--space-2);
   font-weight: 600;
   line-height: 1.4;
 }
 .estimate-packages label {
   grid-template-columns:auto 1fr auto;
-  gap:12px 10px;
+  gap:var(--space-1) var(--space-1);
   font-size:.96rem;
   border: 1px solid var(--line);
   border-radius: 12px;
@@ -263,7 +268,7 @@
   font-weight: 650;
 }
 .estimate-extras .addon-quantity {
-  padding: 0 18px 14px 49px;
+  padding: 0 16px 16px 48px;
 }
 .estimate-jump {
   display: none;
@@ -280,7 +285,7 @@
 }
 .estimate-total {
   background: linear-gradient(123deg,#102650 12%,#12367b 68%,#174ab8);
-  border-radius: 17px 17px 0 0;
+  border-radius: 12px;
   color: #fbfcff;
   padding: var(--inset);
   isolation: isolate;
@@ -296,7 +301,6 @@
   background: radial-gradient(#759de6 1px, transparent 1.4px) center/13px 13px;
   mask-image: radial-gradient(ellipse at top right, #111, transparent 75%);
 }
-.estimate-art {float:right; width:22%; max-width:96px; margin-left:6px}
 .estimate-total h3 {
   font-size: 1rem;
   font-weight: 500;
@@ -308,11 +312,11 @@
   font-size: clamp(1.75rem, 2.8vw, 2.55rem);
   letter-spacing: -0.04em;
   line-height: 1.25;
-  margin-block: 6px 10px;
+  margin-block: var(--space-1) var(--space-1);
 }
 .estimate-total span {
   display: flex;
-  gap: 8px;
+  gap: var(--space-1);
   align-items: center;
   font-size: 0.95rem;
 }
@@ -322,8 +326,8 @@
 .estimate-payments {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  margin-top: 22px;
+  gap: var(--space-1);
+  margin-top: var(--space-3);
   border-top: 1px solid #ffffff38;
   padding-top: 18px;
   font-size: 0.85rem;
@@ -338,14 +342,14 @@
   padding: var(--inset);
 }
 .estimate-details h3 {
-  margin-bottom: 12px;
+  margin-bottom: var(--space-1);
   font-size: 1.1rem;
 }
 .estimate-item {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding-block: 8px;
+  gap: var(--space-1);
+  padding-block: var(--space-1);
   line-height: 1.4;
   color: var(--estimate-muted);
   font-size: 0.91rem;
@@ -371,47 +375,27 @@
   line-height: 1.5;
   color: var(--estimate-muted);
 }
-.estimate-details > button {
-  width: 100%;
-  min-height: 48px;
-  border-radius: 10px;
-}
-.estimate-details .estimate-order {
-  background: var(--prussian-blue);
-  color: #fff;
-  margin-block: 22px 10px;
-}
-.estimate-details .estimate-order:hover {
-  background: #113db7;
-}
-.estimate-details .estimate-wa {
-  border: 1px solid #cbd8ec;
-}
-.estimate-wa svg {
-  color: #098450;
-}
-.estimate-details .estimate-wa:hover {
-  background: #edfaf4;
-}
+.estimate-details > button {width:100%}
+.estimate-details .estimate-order {margin-block:var(--space-3) var(--space-1)}
 .estimate-details p:last-child {
   text-align: center;
   font-size: 0.8rem;
-  margin-top: 14px;
+  margin-top: var(--space-2);
 }
 .estimate-details [role="alert"] {
   color: #a12743;
-  margin-top: 12px;
+  margin-top: var(--space-1);
 }
 .estimate-benefits {
   justify-content: center;
   list-style: none;
-  gap: 14px 34px;
-  margin-top: 36px;
+  gap: var(--space-2) var(--space-4);
+  margin-top: var(--space-5);
   color: var(--estimate-muted);
   font-size: 0.94rem;
 }
 @media (max-width: 1120px) {
-  .estimate-packages label {padding:14px; gap:8px}
+  .estimate-packages label {padding:14px; gap:var(--space-1)}
   .estimate-packages small {grid-area:3 / 1 / 4 / 4; justify-self:start}
   .estimate-extras label {
     grid-template-columns: auto 1fr;
@@ -435,7 +419,7 @@
     align-items: center;
     margin: 16px auto 0;
     padding: 12px 16px;
-    gap: 8px;
+    gap: var(--space-1);
     font-weight: 600;
     color: #fbfcff;
     background: #102650;
@@ -455,7 +439,7 @@
 }
 @media (max-width: 580px) {
   .estimate-heading {
-    margin-bottom: 22px;
+    margin-bottom: var(--space-3);
   }
   .estimate-step {
     display: grid;
@@ -469,14 +453,14 @@
     padding-inline: 7px;
     font-size: 0.83rem;
   }
-  .budget-inputs {grid-template-columns:minmax(0,1fr); gap:14px}
-  .budget-line label {font-size:1rem; gap:6px}
-  .budget-line button {font-size:.78rem; gap:6px}
-  .budget-panel .budget-extra {grid-template-columns:auto 1fr; gap:4px 10px}
+  .budget-inputs {grid-template-columns:minmax(0,1fr); gap:var(--space-2)}
+  .budget-line label {font-size:1rem; gap:var(--space-1)}
+  .budget-line button {font-size:.78rem; gap:var(--space-1)}
+  .budget-panel .budget-extra {grid-template-columns:auto 1fr; gap:4px var(--space-1)}
   .budget-extra b {grid-column:2}
-  .budget-panel {margin-bottom:22px}
-  .estimate-packages {grid-template-columns:1fr; gap:9px; margin-bottom:26px}
-  .estimate-packages label {grid-template-columns:auto 1fr auto; gap:5px 10px}
+  .budget-panel {margin-bottom:var(--space-3)}
+  .estimate-packages {grid-template-columns:1fr; gap:var(--space-1); margin-bottom:var(--space-3)}
+  .estimate-packages label {grid-template-columns:auto 1fr auto; gap:5px var(--space-1)}
   .estimate-packages label > svg {grid-area:1 / 1 / 3 / 2}
   .estimate-packages input {grid-area:1 / 3 / 3 / 4}
   .estimate-packages strong {grid-area:2 / 2; font-size:.94rem}
@@ -484,7 +468,7 @@
   .estimate-packages small svg {display:none}
   .estimate-extras label {
     padding: 15px;
-    gap: 6px 10px;
+    gap: var(--space-1) var(--space-1);
   }
   .estimate-extras .addon-quantity {
     padding-inline: 15px;
@@ -492,7 +476,7 @@
   .estimate-benefits {
     display: grid;
     justify-content: start;
-    gap: 10px;
+    gap: var(--space-1);
   }
   .estimate-jump {
     font-size: 0.87rem;
@@ -519,7 +503,7 @@
 }
 @media (max-width: 360px) {
   .estimate-packages small {grid-area:3 / 2; justify-self:start}
-  .estimate-art,.budget-line svg {display:none}
+  .budget-line svg {display:none}
   .budget-line {flex-wrap:wrap}
   .estimate-step h3 {
     font-size: 1.03rem;
@@ -564,4 +548,33 @@ body:has(.estimator-section) :is(.back-to-top-label, .back-to-top-percentage) {
     justify-content: space-between;
     grid-column: 1/-1;
   }
+}
+
+.estimate-summary {font-variant-numeric:tabular-nums}
+.receipt-columns {
+  display:flex; justify-content:space-between; padding:10px 0 7px; margin-top:var(--space-2);
+  border-block:1px solid var(--line); color:#536783; font-size:.84rem; font-weight:600;
+}
+.estimate-summary .paper-title + .estimate-details {padding-bottom:16px}
+.estimate-summary .estimate-item {align-items:baseline; flex-wrap:wrap; padding-block:var(--space-1)}
+.estimate-item > span {flex:1 1 6rem; min-width:0; overflow-wrap:anywhere}
+.estimate-summary .estimate-item button {order:-1; margin:-8px -5px -8px -12px; align-self:center}
+.estimate-summary .estimate-item b {margin-left:auto}
+.estimate-summary .estimate-total {
+  margin-inline:var(--inset); padding:18px 20px;
+}
+.estimate-summary .estimate-payments {display:flex; flex-wrap:wrap; justify-content:space-between; gap:var(--space-1); margin-top:var(--space-2); padding-top:14px}
+.estimate-summary .estimate-payments b {font-size:1rem; font-weight:620}
+.estimate-summary .estimate-total strong {font-size:clamp(1.45rem,2.2vw,2rem); overflow-wrap:anywhere}
+.estimate-summary .receipt-actions {padding-top:0}
+.estimate-summary .receipt-actions::before {
+  content:""; display:block; border-top:1px dashed #b6c8e6; margin-top:var(--space-3);
+}
+@media(max-width:420px) {
+  .estimate-summary .estimate-total {padding:16px; margin-inline:12px}
+  .estimate-summary .estimate-payments b {font-size:.93rem}
+}
+@media print {
+  .estimate-summary .estimate-total {margin:0; padding:0}
+  .receipt-actions::before {display:none}
 }

@@ -37,7 +37,7 @@ export default function TextSize() {
             </label>
           )}
         </fieldset>
-        <button className="site-project" type="button" onClick={()=>panel.current.close()}>Selesai</button>
+        <button data-action="primary" className="site-project" type="button" onClick={()=>panel.current.close()}>Selesai</button>
       </div>
     </dialog>
   </>;

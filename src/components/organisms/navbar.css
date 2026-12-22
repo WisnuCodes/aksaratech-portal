@@ -19,11 +19,11 @@
   max-width: 1296px;
   min-height: var(--bar-height);
   justify-content: space-between;
-  gap: 8px;
+  gap: var(--space-1);
 }
 .site-header :is(a,button,summary) {
   justify-content: center;
-  gap: 8px;
+  gap: var(--space-1);
   min-height: 44px;
   font: 600 .94rem/1.35 var(--font-body);
   letter-spacing: -.015em;
@@ -41,7 +41,7 @@
   color: var(--nav-blue);
 }
 .site-header .site-brand {
-  gap: 7px;
+  gap: var(--space-1);
   font-size: clamp(.98rem,3vw,1.2rem);
   letter-spacing: -.045em;
   font-weight: 800;
@@ -49,7 +49,7 @@
 .site-brand b {font-weight: inherit; color: var(--nav-blue)}
 .site-brand img {display: block; width: clamp(36px,7vw,46px); height: auto}
 .site-links, .site-bar .site-contact {display: none}
-.site-actions {gap: 8px}
+.site-actions {gap: var(--space-1)}
 .site-contact svg {color: #078153}
 .site-header .site-contact:hover {color: #08633f}
 .site-header .site-project {
@@ -65,7 +65,7 @@
   background: transparent;
   border: 0;
   border-radius: 8px;
-  margin-right: -8px;
+  flex-shrink:0;
 }
 .site-header .site-toggle:hover {background: #edf4ff; color: var(--nav-blue)}
 @media (max-width: 599px) {
@@ -78,12 +78,13 @@
 @media (min-width: 600px) {
   .site-header {--bar-height: 72px}
   .site-bar .site-contact {display: flex}
-  .site-actions {gap: 20px}
+  .site-actions {gap: var(--space-3)}
 }
 @media (min-width: 1024px) {
   .site-header {--bar-height: var(--desktop-nav-height)}
   .site-bar .site-toggle {display: none}
   .site-links {
+    position: relative;
     display: flex;
     gap: clamp(14px,1.85vw,32px);
     align-items: stretch;
@@ -97,10 +98,13 @@
   .site-links details[open] summary svg {transform: rotate(180deg)}
   .site-links :is(a,summary):hover, .site-links [aria-current],
   .site-links details:is([open],:has([aria-current])) summary {color: var(--nav-blue)}
-  .site-links > [aria-current]::after, .site-links details:has([aria-current]) summary::after {
+  .site-links::after {
     content: "";
     position: absolute;
-    inset: auto 0 -1px;
+    inset: auto auto -1px 0;
+    width: var(--active-width,0);
+    transform: translateX(var(--active-left,0));
+    border-radius: 3px;
     height: 3px;
     background: var(--nav-blue);
   }
@@ -140,7 +144,7 @@
     display: grid;
     grid-template-columns: auto 1fr auto;
     padding: 13px 12px;
-    gap: 13px;
+    gap: var(--space-2);
     color: var(--nav-ink);
     font-weight: 650;
     white-space: normal;
@@ -167,16 +171,10 @@
   .site-help a:is(:hover,:focus-visible) .nav-art {--art-paper: #f4f8ff}
   .site-help a[aria-current] .nav-art {--art-paper: #eaf2ff}
   .site-help a:is(:hover,:focus-visible,[aria-current]) > svg {color: var(--nav-blue)}
-  @media (prefers-reduced-motion: no-preference) {
-    .site-help-icon {transition: transform .18s}
-    .site-help a:is(:hover,:focus-visible) .site-help-icon {transform: translateY(-2px)}
-    .site-help a > svg {transition: transform .18s}
-    .site-help a:is(:hover,:focus-visible) > svg {transform: translateX(3px)}
-  }
 }
 @media (min-width: 1024px) and (max-width: 1100px) {
-  .site-links {gap: 14px; font-size:.89rem}
-  .site-actions {gap: 14px}
+  .site-links {gap: var(--space-2); font-size:.89rem}
+  .site-actions {gap: var(--space-2)}
   .site-header .site-brand {font-size: 1.1rem}
 }
 
@@ -204,22 +202,22 @@ html:has(#site-menu[open]) {overflow: hidden}
   background: white;
   border-bottom: 1px solid var(--nav-line);
 }
-.site-sheet nav {display: grid; padding-block: 8px}
+.site-sheet nav {display: grid; padding-block: var(--space-1)}
 .site-sheet nav a {
   display: grid;
   grid-template-columns: auto 1fr auto;
-  gap: 14px;
+  gap: var(--space-2);
   padding: 15px 4px;
   font-size: 1rem;
   scroll-margin-top: 80px;
   white-space: normal;
 }
-.site-sheet nav a:nth-child(5) {border-top: 1px solid var(--nav-line)}
+.site-sheet nav a:nth-child(6) {border-top: 1px solid var(--nav-line)}
 .site-sheet nav a > svg:last-child {color: #536887}
 .site-sheet nav a:is([aria-current],:hover), .site-sheet nav a:is([aria-current],:hover) svg {color: var(--nav-blue)}
 .site-sheet-actions {
   display: grid;
-  gap: 10px;
+  gap: var(--space-1);
   padding-block: 18px max(18px,env(safe-area-inset-bottom));
   border-top: 1px solid var(--nav-line);
   text-align: center;
@@ -228,17 +226,44 @@ html:has(#site-menu[open]) {overflow: hidden}
 .site-sheet-actions .site-contact {border: 1px solid var(--nav-line); border-radius: 10px}
 .site-sheet small {color: #506482; font-size: .82rem}
 @media(min-width: 600px) {
-  .site-sheet nav, .site-sheet-actions {grid-template-columns: 1fr 1fr; column-gap: 40px}
-  .site-sheet nav {grid-template-rows: repeat(4,auto); grid-auto-flow: column}
-  .site-sheet nav a:nth-child(5) {border: none}
+  .site-sheet nav, .site-sheet-actions {grid-template-columns: 1fr 1fr; column-gap: var(--space-5)}
+  .site-sheet nav {grid-template-rows: repeat(6,auto); grid-auto-flow: column}
+  .site-sheet nav a:nth-child(6) {border: none}
   .site-sheet small {grid-column: 1/-1}
 }
 @media(prefers-reduced-motion: no-preference) {
   #site-menu[open], details[open] .site-help {animation: site-enter .2s ease-out}
   #site-menu[open]::backdrop {animation: site-dim .2s ease-out}
   .site-header :is(a,button,summary) {transition: background-color .18s,color .18s}
-  .site-project svg, .site-links summary svg {transition: transform .2s}
-  .site-project:hover svg {transform: translate(2px,-2px)}
+  .site-links summary svg {transition: transform .2s}
   @keyframes site-enter {from {transform: translateY(-10px); opacity: 0}}
   @keyframes site-dim {from {opacity: 0}}
+}
+
+@media(prefers-reduced-motion:no-preference) {
+  .site-links::after {transition: transform .26s ease, width .22s ease}
+}
+@media(min-width:1024px) {
+  body .app-layout .site-bar .mobile-action[data-action] {display:none}
+}
+@media(max-width:1023px) {
+  body .app-layout .site-bar .site-project[data-action] {display:none}
+}
+body .app-layout .site-sheet-actions .mobile-action[data-action] {
+  background:#edf4ff; border-color:#c7dafb; color:#1247bf; box-shadow:none;
+}
+@media(max-width:350px) {
+  body .app-layout .site-bar .mobile-action[data-action] {--space:7px; font-size:13px}
+}
+
+@media(max-width:800px) {
+  html[data-text-size] body .app-layout .site-bar .mobile-action[data-action] {font-size:.875rem; --space:10px}
+}
+@media(max-width:600px) {
+  html[data-text-size]:not([data-text-size="100"]) body .app-layout .site-bar .mobile-action[data-action] {font-size:14px}
+}
+
+@media(min-width:1024px) and (max-width:1220px) {
+  .site-header .site-bar .site-contact {display:none}
+  .site-links {gap:16px}
 }

@@ -2,21 +2,20 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { PACKAGES, ADDONS } from '../data/catalogData';
-import { formatRupiah } from '../utils/documentEngine';
-import InstantPriceEstimator from '../components/organisms/InstantPriceEstimator';
-import { Clock, CheckCircle2, ChevronRight, ChevronDown, LayoutGrid, List, ArrowUpRight, Calculator, ArrowDown } from '../components/atoms/StudioIcons';
+import { formatPriceRange, formatWorkdays } from "../utils/displayFormat";
+import { Clock, CheckCircle2, ChevronRight, LayoutGrid, List, ArrowUpRight, Calculator, ArrowDown } from '../components/atoms/StudioIcons';
 import PackagePreview from './PackagePreview';
 import './packages.css';
 
 const categories = {ALL:"Semua", BUSINESS:"Bisnis", ACADEMIC:"Akademik"};
 const addonTypes = {All:"Semua", Document:"Dokumen", Feature:"Fitur", Maintenance:"Pemeliharaan"};
-const summaries = {
-  1: "Satu halaman responsif untuk promosi produk atau kampanye bisnis.",
-  2: "Etalase produk dengan pencarian dan pemesanan lewat WhatsApp.",
-  3: "Profil perusahaan dengan 5–8 halaman dan formulir kontak.",
-  4: "Toko daring dengan kategori produk, keranjang, dan checkout WhatsApp.",
-  5: "Aplikasi web sesuai rancangan penelitian, lengkap dengan SRS, SDD, dan UML.",
-  6: "Modul praktikum atau proyek kuliah sederhana dengan penjelasan kode."
+const goals = {
+  1: "Mempromosikan satu produk atau acara",
+  2: "Menampilkan katalog dan menerima pesan WhatsApp",
+  3: "Memperkenalkan perusahaan dan layanannya",
+  4: "Menjual produk dengan keranjang belanja",
+  5: "Membangun aplikasi untuk penelitian",
+  6: "Mengerjakan modul praktikum sederhana"
 };
 
 function matches(pkg, category) {
@@ -24,8 +23,7 @@ function matches(pkg, category) {
 }
 
 function price(pkg) {
-  return pkg.minPrice === pkg.maxPrice ? formatRupiah(pkg.minPrice)
-    : formatRupiah(pkg.minPrice) + " – " + formatRupiah(pkg.maxPrice);
+  return formatPriceRange(pkg.minPrice, pkg.maxPrice);
 }
 
 export default function PackagesPage({ onSelectPackage }) {
@@ -33,9 +31,10 @@ export default function PackagesPage({ onSelectPackage }) {
   const [activeCategoryFilter, setActiveCategoryFilter] = useState('ALL');
   const [activeAddonFilter, setActiveAddonFilter] = useState('All');
   const [viewMode, setViewMode] = useState('grid'); // 'grid' | 'list'
-  const [expandedListPkg, setExpandedListPkg] = useState({});
 
   const [selected, setSelected] = useState([]);
+  const [goal, setGoal] = useState("");
+  const recommended = PACKAGES.find(pkg => pkg.id === goal);
   const comparing = selected.length >= 2;
   const columns = comparing ? PACKAGES.filter(p=>selected.includes(p.id)) : PACKAGES;
 
@@ -54,13 +53,6 @@ export default function PackagesPage({ onSelectPackage }) {
     );
   }
 
-  const toggleExpandPkg = (pkgId) => {
-    setExpandedListPkg(prev => ({
-      ...prev,
-      [pkgId]: !prev[pkgId]
-    }));
-  };
-
   const handleChoosePackage = (pkgId) => {
     if (onSelectPackage) {
       onSelectPackage(pkgId);
@@ -68,7 +60,9 @@ export default function PackagesPage({ onSelectPackage }) {
     navigate('/pesan');
   };
 
+  const simulation = goal ? "/simulasi?paket=" + goal : "/simulasi";
   const filteredPackages = PACKAGES.filter(pkg => matches(pkg, activeCategoryFilter));
+  if (recommended) filteredPackages.sort((a,b)=>Number(b.id===goal)-Number(a.id===goal));
   const filteredAddons = activeAddonFilter === 'All' 
     ? ADDONS 
     : ADDONS.filter(a => a.type === activeAddonFilter);
@@ -76,7 +70,7 @@ export default function PackagesPage({ onSelectPackage }) {
   // Comparison matrix items
   const comparisonRows = [
     { label: 'Tipe Sistem', key: 'systemType' },
-    { label: 'Estimasi Pengerjaan', render: (p) => `${p.minDays}–${p.maxDays} Hari Kerja` },
+    { label: 'Estimasi Pengerjaan', render: (p) => formatWorkdays(p.minDays, p.maxDays) },
     { 
       label: 'Harga paket', render: price },
     { label: 'Jumlah Halaman', render: (p) => p.pages },
@@ -156,23 +150,41 @@ export default function PackagesPage({ onSelectPackage }) {
               <p>Pilih paket bisnis atau akademik. Setiap paket mencakup hingga tiga kali revisi dan garansi bug selama tujuh hari.</p>
             </div>
             <div className="studio-actions">
-              <a href="#kalkulator"><Calculator size={18}/> Simulasi biaya</a>
-              <Link to="/pesan">Isi kebutuhan <ArrowUpRight size={18}/></Link>
+              <Link data-action="primary" to={simulation}><Calculator size={18}/> Simulasi biaya</Link>
+              <Link data-action="secondary" to="/pesan">Isi kebutuhan <ArrowUpRight size={18}/></Link>
             </div>
           </div>
         </div>
       </header>
       <section className="container catalog-body" aria-label="Katalog paket">
+        <div className="package-finder">
+          <div>
+            <label htmlFor="package-goal">Apa tujuan proyek Anda?</label>
+            <p role="status">{recommended ? <>Rekomendasi kami: <Link to={"/paket/"+goal}>{recommended.shortName}</Link> · <Link to={simulation}>Hitung biaya</Link></> : "Pilih tujuan untuk melihat paket yang paling sesuai."}</p>
+          </div>
+          <select id="package-goal" value={goal} onChange={event => {
+            const next = event.target.value;
+            setGoal(next);
+
+            setActiveCategoryFilter("ALL");
+          }}>
+            <option value="">Semua kebutuhan</option>
+            {PACKAGES.map(pkg => <option key={pkg.id} value={pkg.id}>{goals[pkg.number]}</option>)}
+          </select>
+        </div>
         <div className="catalog-row catalog-toolbar">
           <div role="group" aria-label="Kategori paket">
             {Object.entries(categories).map(([key, label]) => (
-              <button key={key} aria-pressed={activeCategoryFilter === key} onClick={() => setActiveCategoryFilter(key)}>
+              <button key={key} aria-pressed={activeCategoryFilter === key} onClick={() => {
+                setActiveCategoryFilter(key);
+                if (recommended && !matches(recommended,key)) setGoal("");
+              }}>
                 {label} <small>{PACKAGES.filter(pkg => matches(pkg,key)).length}</small>
               </button>
             ))}
           </div>
           <div role="group" aria-label="Tampilan paket">
-            <a href="#perbandingan">Bandingkan {selected.length>0 && "("+selected.length+")"} <ArrowDown size={16}/></a>
+            <a data-action="secondary" href="#perbandingan">Bandingkan {selected.length>0 && "("+selected.length+")"} <ArrowDown size={16}/></a>
             {[["grid",LayoutGrid,"Kartu"],["list",List,"Daftar"]].map(([mode,Icon,label]) => (
               <button key={mode} aria-label={label} title={label} aria-pressed={viewMode === mode} onClick={() => setViewMode(mode)}><Icon size={19}/></button>
             ))}
@@ -180,16 +192,17 @@ export default function PackagesPage({ onSelectPackage }) {
         </div>
         <div className={`catalog-results catalog-${viewMode}`}>
           {filteredPackages.map(pkg => (
-            <article key={pkg.id}>
+            <article key={pkg.id} data-recommended={goal===pkg.id}>
               <div className="catalog-cover"><PackagePreview number={pkg.number}/></div>
               <div className="catalog-info">
                 <div className="catalog-meta">
                   <span>Paket 0{pkg.number}</span>
-                  <small><Clock size={15}/>{pkg.minDays}–{pkg.maxDays} hari kerja</small>
+                  <small><Clock size={15}/>{formatWorkdays(pkg.minDays, pkg.maxDays)}</small>
+                  {goal===pkg.id && <b className="package-match"><CheckCircle2 size={15}/>Rekomendasi</b>}
                 </div>
                 <h2>{pkg.shortName}</h2>
                 <strong>{price(pkg)}</strong>
-                <p>{summaries[pkg.number]}</p>
+                <p>{pkg.summary}</p>
                 <label className="compare-choice">
                   <input type="checkbox" checked={selected.includes(pkg.id)}
                     disabled={selected.length===3 && !selected.includes(pkg.id)}
@@ -198,23 +211,10 @@ export default function PackagesPage({ onSelectPackage }) {
                 </label>
               </div>
               <div className="catalog-buttons">
-                <button aria-expanded={!!expandedListPkg[pkg.id]} onClick={() => toggleExpandPkg(pkg.id)}>
-                  Rincian <ChevronDown size={17}/>
-                </button>
-                <button onClick={() => handleChoosePackage(pkg.id)}>Pilih paket <ArrowUpRight size={17}/></button>
+                <Link data-action="secondary" to={"/paket/" + pkg.id} aria-label={"Rincian " + pkg.shortName}>Rincian <ChevronRight size={16}/></Link>
+                <button data-action="primary" onClick={() => handleChoosePackage(pkg.id)}>Pilih paket <ArrowUpRight size={17}/></button>
               </div>
-              {expandedListPkg[pkg.id] && (
-                <div className="catalog-details">
-                  <h3>{pkg.name}</h3>
-                  <p>{pkg.description}</p>
-                  <p>{pkg.pages}</p>
-                  <h3>Fitur utama</h3>
-                  <ul>{pkg.features.map(item => <li key={item}>{item}</li>)}</ul>
-                  <h3>Yang Anda terima</h3>
-                  <ul>{pkg.deliverables.map(item => <li key={item}>{item}</li>)}</ul>
-                  <p>{pkg.docsSummary}</p>
-                </div>
-              )}
+
             </article>
           ))}
         </div>
@@ -249,7 +249,7 @@ export default function PackagesPage({ onSelectPackage }) {
                 ))}
               </tbody>
               <tfoot><tr><th scope="row">Mulai proyek</th>{columns.map(pkg=>
-                <td key={pkg.id}><button aria-label={"Pilih "+pkg.shortName} onClick={()=>handleChoosePackage(pkg.id)}>Pilih paket <ArrowUpRight size={15}/></button></td>
+                <td key={pkg.id}><button data-action="secondary" aria-label={"Pilih "+pkg.shortName} onClick={()=>handleChoosePackage(pkg.id)}>Pilih paket <ArrowUpRight size={15}/></button></td>
               )}</tr></tfoot>
             </table>
           </div>
@@ -270,7 +270,11 @@ export default function PackagesPage({ onSelectPackage }) {
           </div>
         ))}
       </section>
-      <InstantPriceEstimator onSelectPackage={onSelectPackage} />
+      <div className="container budget-invite">
+        <div><h2>Sesuaikan dengan anggaran Anda</h2>
+          <p>Hitung biaya tambahan, uang muka, dan estimasi waktu pengerjaan.</p></div>
+        <Link data-action="primary" to={simulation}><Calculator size={18}/>Buka simulasi</Link>
+      </div>
     </div>
   );
 }

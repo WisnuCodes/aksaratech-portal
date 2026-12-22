@@ -42,7 +42,7 @@ export default function BudgetPlanner({ budget, setBudget, active, setActive, pk
           <input id="budget-limit" type="range" min={min} max={max} step="5000"
             style={{"--progress":(budget-min)/(max-min)*100+"%"}} value={budget}
             aria-valuetext={formatRupiah(budget)} onChange={e=>{setBudget(Number(e.target.value));setActive(true)}}/>
-          <div className="budget-scale"><span>Rp50 ribu</span><span>Rp1,5 juta</span></div>
+          <div className="budget-scale"><span>{formatRupiah(min)}</span><span>{formatRupiah(max)}</span></div>
         </div>
         <div>
           <label htmlFor="budget-goal">Kebutuhan utama</label>
@@ -61,7 +61,7 @@ export default function BudgetPlanner({ budget, setBudget, active, setActive, pk
       </div>}
       <label className="budget-extra">
         <input type="checkbox" checked={!!selected} onChange={()=>toggle(addon.id)}/>
-        <span>{selected?.name || addon.name}</span><b>+ {formatRupiah(selected?.minPrice ?? addon.minPrice)}{!selected && addon.id==="addon-new-page" && " / hal."}</b>
+        <span>{selected?.name || addon.name}</span><b>+ {formatRupiah(selected?.minPrice ?? addon.minPrice)}{!selected && addon.id==="addon-new-page" && "/halaman"}</b>
       </label>
     </div>
   );

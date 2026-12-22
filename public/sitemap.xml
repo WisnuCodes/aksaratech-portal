@@ -2,6 +2,16 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://aksaratech-portal.vercel.app/</loc></url>
   <url><loc>https://aksaratech-portal.vercel.app/paket</loc></url>
+  <url><loc>https://aksaratech-portal.vercel.app/paket/landing-page</loc></url>
+  <url><loc>https://aksaratech-portal.vercel.app/paket/umkm-katalog</loc></url>
+  <url><loc>https://aksaratech-portal.vercel.app/paket/company-profile</loc></url>
+  <url><loc>https://aksaratech-portal.vercel.app/paket/e-commerce</loc></url>
+  <url><loc>https://aksaratech-portal.vercel.app/paket/skripsi-akademik</loc></url>
+  <url><loc>https://aksaratech-portal.vercel.app/paket/tugas-kuliah-harian</loc></url>
+  <url><loc>https://aksaratech-portal.vercel.app/portofolio</loc></url>
+  <url><loc>https://aksaratech-portal.vercel.app/simulasi</loc></url>
+  <url><loc>https://aksaratech-portal.vercel.app/panduan</loc></url>
+  <url><loc>https://aksaratech-portal.vercel.app/glosarium</loc></url>
   <url><loc>https://aksaratech-portal.vercel.app/tentang</loc></url>
   <url><loc>https://aksaratech-portal.vercel.app/alur-sop</loc></url>
   <url><loc>https://aksaratech-portal.vercel.app/eksklusi-server</loc></url>

@@ -1,3 +1,4 @@
+import { formatWorkdays } from "../utils/displayFormat";
 import { sanitizeText, sanitizeUrl, sanitizePhone } from '../utils/securitySanitizer';
 import { recordActionAttempt } from '../utils/rateLimiter';
 import { useState, useMemo, useEffect } from 'react';
@@ -260,7 +261,7 @@ export function useOrderForm(initialPackageId = null) {
         dpAmount: calculations.dpMin,
         dpStatus: 'MENUNGGU VERIFIKASI DP 50%',
         orderDate: new Date().toLocaleDateString('id-ID', { dateStyle: 'long' }),
-        estimatedCompletion: `${calculations.minDays}–${calculations.maxDays} Hari Kerja`,
+        estimatedCompletion: formatWorkdays(calculations.minDays, calculations.maxDays),
         currentStageNumber: 1,
         revisionQuotaTotal: 3,
         revisionQuotaUsed: 0,

@@ -1,4 +1,5 @@
-import { metadata } from "./data/seo";
+import { PACKAGES } from "./data/catalogData";
+import { pages, metadata } from "./data/seo";
 import PageSkeleton from './components/common/PageSkeleton';
 import Toast from "./components/common/Toast";
 import React, { useState, useEffect, lazy, Suspense } from 'react';
@@ -13,6 +14,11 @@ import { SYSTEM_CONFIG } from './constants/systemConfig';
 import './App.css';
 
 // Code-split all subpages so initial homepage bundle remains ultra-lean
+const PortfolioPage = lazy(() => import("./pages/PortfolioPage"));
+const SimulationPage = lazy(() => import("./pages/SimulationPage"));
+const PackageDetail = lazy(() => import("./pages/PackageDetail"));
+const GuidePage = lazy(() => import("./pages/GuidePage"));
+const GlossaryPage = lazy(() => import("./pages/GlossaryPage"));
 const AboutPage = lazy(() => import("./pages/AboutPage"));
 const PackagesPage = lazy(() => import('./pages/PackagesPage'));
 const ServerExclusionPage = lazy(() => import('./pages/ServerExclusionPage'));
@@ -53,6 +59,23 @@ function ScrollToTop() {
   return null;
 }
 
+// Mount inside Suspense so the destination exists even on a cold route load.
+function RouteFeedback() {
+  const {hash, key, pathname} = useLocation();
+  useEffect(() => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches || document.getElementById("studio-intro")) return;
+    const page = document.getElementById("main-content");
+    const fade = page?.animate?.([{opacity:0.55}, {opacity:1}], {
+      duration:180, easing:"ease-out"
+    });
+    return () => fade?.cancel();
+  }, [pathname]);
+  useEffect(() => {
+    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView({block:"start"});
+  }, [hash, key]);
+  return null;
+}
+
 function AppContent() {
   const [selectedPackageId, setSelectedPackageId] = useState(null);
   const location = useLocation();
@@ -73,28 +96,18 @@ function AppContent() {
     );
   }
 
-  // 2. Define valid non-error portal routes
-  const validMainRoutes = [
-    '/',
-    '/tentang',
-    '/paket',
-    '/eksklusi-server',
-    '/alur-sop',
-    '/pesan',
-    '/faq',
-    '/ketentuan',
-    '/admin'
-  ];
-
-  // If path is not a valid main route, or explicitly an error route, render standalone error view without navbar & footer
-  const isErrorPage = 
-    !validMainRoutes.includes(location.pathname) || 
-    location.pathname.startsWith('/error') || 
-    location.pathname === '/404' || 
-    location.pathname === '/500' || 
-    location.pathname === '/503';
-
-  const isAdminPage = location.pathname.startsWith('/admin');
+  if (location.pathname === "/" && location.hash === "#eksklusi-server") {
+    return <Navigate to="/eksklusi-server" replace/>;
+  }
+  if (location.pathname === "/" && location.hash === "#portofolio") {
+    return <Navigate to="/portofolio" replace/>;
+  }
+  if (location.pathname === "/paket" && location.hash === "#kalkulator") {
+    return <Navigate to={"/simulasi" + location.search} replace/>;
+  }
+  const isAdminPage = location.pathname === "/admin";
+  const currentPath = location.pathname.replace(/\/$/, "") || "/";
+  const isErrorPage = !isAdminPage && !Object.hasOwn(pages, currentPath);
 
   return (
     <div className="app-layout" style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
@@ -109,7 +122,13 @@ function AppContent() {
       <main id="main-content" tabIndex={-1} className={isAdminPage ? undefined : "studio-main"} style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
         <Suspense fallback={<PageSkeleton />}>
           <Routes>
-            <Route path="/" element={<HomePage onSelectPackage={handleSelectPackage} />} />
+            <Route path="/" element={<HomePage />} />
+            <Route path="/portofolio" element={<PortfolioPage onSelectPackage={handleSelectPackage}/>}/>
+            <Route path="/simulasi" element={<SimulationPage onSelectPackage={handleSelectPackage}/>}/>
+            <Route path="/panduan" element={<GuidePage/>}/>
+            <Route path="/glosarium" element={<GlossaryPage/>}/>
+            {PACKAGES.map(pkg => <Route key={pkg.id} path={"/paket/" + pkg.id}
+              element={<PackageDetail pkg={pkg} onSelectPackage={handleSelectPackage}/>}/>)}
             <Route path="/tentang" element={<AboutPage />} />
             <Route path="/paket" element={<PackagesPage onSelectPackage={handleSelectPackage} />} />
             <Route path="/eksklusi-server" element={<ServerExclusionPage />} />
@@ -126,6 +145,7 @@ function AppContent() {
             <Route path="/503" element={<ErrorPage defaultCode={503} />} />
             <Route path="*" element={<ErrorPage defaultCode={404} />} />
           </Routes>
+          <RouteFeedback/>
         </Suspense>
       </main>
 

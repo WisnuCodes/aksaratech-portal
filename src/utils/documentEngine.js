@@ -1,3 +1,5 @@
+import { formatRupiah, formatWorkdays } from "./displayFormat.js";
+export { formatRupiah };
 import { describeDesign } from "../data/designs.js";
 // Utility for Indonesian currency formatting, numbers-to-words (Terbilang), and ID generators
 
@@ -13,14 +15,6 @@ export function getPortalBaseUrl() {
   return PRODUCTION_PORTAL_URL;
 }
 
-export function formatRupiah(amount) {
-  if (amount === undefined || amount === null || isNaN(amount)) return "Rp 0";
-  return new Intl.NumberFormat("id-ID", {
-    style: "currency",
-    currency: "IDR",
-    maximumFractionDigits: 0
-  }).format(amount).replace(/\u00a0/g, ' ');
-}
 
 // Convert numbers to Indonesian words (Terbilang)
 export function angkaTerbilang(nilai) {
@@ -121,7 +115,7 @@ export function createWhatsAppPayload(formData, selectedPackage, selectedAddons 
 *II. SPESIFIKASI PAKET DASAR:*
 • Paket Layanan      : ${selectedPackage ? selectedPackage.name : "-"}
 • Arsitektur Sistem  : ${selectedPackage ? selectedPackage.systemType : "-"}
-• Estimasi Waktu     : ${selectedPackage ? `${selectedPackage.minDays} – ${customCalculations?.maxDays ?? selectedPackage.maxDays} Hari Kerja` : "-"}
+• Estimasi Waktu     : ${selectedPackage ? formatWorkdays(selectedPackage.minDays, customCalculations?.maxDays ?? selectedPackage.maxDays) : "-"}
 • Garansi Sistem     : 7 Hari Kalender Pasca Serah Terima (Bebas Bug Kode)
 • Biaya Paket Dasar  : ${formatRupiah(packagePrice)}
 • Serah Terima Berkas:
@@ -326,7 +320,7 @@ export function parseWhatsAppBriefText(rawText) {
     dpAmount: dpAmount,
     dpStatus: 'MENUNGGU VERIFIKASI DP 50%',
     orderDate: new Date().toLocaleDateString('id-ID', { dateStyle: 'long' }),
-    estimatedCompletion: '5–7 Hari Kerja',
+    estimatedCompletion: formatWorkdays(5,7),
     currentStageNumber: 1,
     revisionQuotaTotal: 3,
     revisionQuotaUsed: 0,

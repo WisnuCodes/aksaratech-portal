@@ -11,7 +11,7 @@
 }
 .service-guide .container {max-width: 1296px; padding-inline: var(--gutter)}
 .service-guide :focus-visible {outline: 3px solid #d28c00; outline-offset: 4px}
-.service-guide button {cursor: pointer; font: inherit; color: inherit; background: none; border: 0}
+.service-guide button:where(:not(.design-studio *)) {cursor: pointer; font: inherit; color: inherit; background: none; border: 0}
 .service-guide p {line-height: 1.65; color: var(--muted); text-wrap: pretty}
 .service-guide :is(h1,h2) {letter-spacing: -.045em; line-height: 1.12}
 .service-guide :is(h1,h2) span, .flow-detail a, .flow-detail svg {color: var(--prussian-blue)}
@@ -22,19 +22,19 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 32px;
-  padding-block: 32px 42px;
+  gap: var(--space-4);
+  padding-block: var(--space-4) var(--space-5);
 }
 .flow-intro nav, .flow-actions, .flow-actions > *, .flow-detail li, .flow-rules aside {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--space-1);
 }
-.flow-intro nav {font-size: .9rem; color: var(--muted); margin-bottom: 12px}
+.flow-intro nav {font-size: .9rem; color: var(--muted); margin-bottom: var(--space-1)}
 .flow-intro nav a {line-height: 44px}
 .flow-intro nav a:hover, .flow-detail a:hover {text-decoration: underline; text-underline-offset: 4px}
 .flow-intro h1 {font-size: clamp(2.45rem,4.4vw,4rem)}
-.flow-intro p {font-size: clamp(1rem,1.35vw,1.12rem); max-width: 62ch; margin-top: 14px}
+.flow-intro p {font-size: clamp(1rem,1.35vw,1.12rem); max-width: 62ch; margin-top: var(--space-2)}
 .flow-art {width: min(32%,340px); flex-shrink: 0}
 .flow-guide, .flow-rules .container {
   display: grid;
@@ -57,7 +57,7 @@
 .flow-rail button {
   display: grid;
   grid-template-columns: 54px 1fr 20px;
-  gap: 18px;
+  gap: var(--space-2);
   align-items: center;
   width: 100%;
   min-height: 96px;
@@ -88,8 +88,8 @@
   background: #fff;
 }
 .flow-detail small {font-size: .92rem; font-weight: 600; color: var(--prussian-blue)}
-.flow-detail h2 {margin-block: 10px 14px}
-.flow-detail ul {display: grid; gap: 12px; margin-block: 24px}
+.flow-detail h2 {margin-block: var(--space-1) var(--space-2)}
+.flow-detail ul {display: grid; gap: var(--space-1); margin-block: var(--space-3)}
 .flow-detail li, .flow-rules aside {align-items: flex-start}
 .flow-detail li svg, .flow-rules svg {flex-shrink: 0; margin-top: 4px}
 .flow-actions {
@@ -98,27 +98,26 @@
   border-top: 1px solid var(--line);
   padding-top: 20px;
 }
-.flow-actions > :is(a,button) {font-size: .96rem; font-weight: 600; min-height: 44px; gap: 6px}
+.flow-actions > :is(a,button) {font-size: .96rem; font-weight: 600; min-height: 44px; gap: var(--space-1)}
 .flow-actions button:hover {color: var(--prussian-blue)}
 .flow-rules {background: #eff5ff; scroll-margin-top: 86px}
 .flow-rules .container {grid-template-columns: 1fr 1.45fr}
 .flow-rules h2 {font-size: clamp(2rem,3.3vw,3rem)}
-.flow-rules aside {gap: 14px; margin-top: 34px}
+.flow-rules aside {gap: var(--space-2); margin-top: var(--space-4)}
 .flow-rules svg {margin-top: 0; color: var(--prussian-blue)}
-.flow-rules p {margin-top: 8px}
-.flow-rules li + li {margin-top: 22px; padding-top: 22px; border-top: 1px solid #cfddf2}
+.flow-rules p {margin-top: var(--space-1)}
+.flow-rules li + li {margin-top: var(--space-3); padding-top: 22px; border-top: 1px solid #cfddf2}
 .flow-close {background: #102650}
 .flow-close h2 {color: #fbfcff}
 .flow-close .container {padding-block: var(--space); flex-wrap: wrap}
-.flow-close .studio-actions a:first-child {background: #ffce32; color: var(--ink)}
 @media(max-width: 960px) {
   .flow-guide {grid-template-columns: 1fr 1.75fr}
-  .flow-rail button {gap: 10px}
+  .flow-rail button {gap: var(--space-1)}
   .flow-actions {gap: 4px}
 }
 @media(max-width: 800px) {
-  .flow-guide, .flow-rules .container {grid-template-columns: 1fr; gap: 26px}
-  .flow-rail {display: grid; grid-template-columns: repeat(2,1fr); gap: 8px}
+  .flow-guide, .flow-rules .container {grid-template-columns: 1fr; gap: var(--space-3)}
+  .flow-rail {display: grid; grid-template-columns: repeat(2,1fr); gap: var(--space-1)}
   .flow-rail li::after, .flow-rail svg {display: none}
   .flow-rail button {
     grid-template-columns: auto 1fr;
@@ -131,17 +130,17 @@
   .flow-rail button[aria-pressed=true] {border-color: var(--prussian-blue); background: #edf4ff}
   .flow-rail button > span:first-child {width: 32px; height: 32px; font-size: .84rem}
   .flow-rail small {margin-top: 4px; font-size: .8rem}
-  .flow-rules aside {margin-top: 22px}
+  .flow-rules aside {margin-top: var(--space-3)}
 }
 @media(max-width: 580px) {
   .service-guide {--gutter: 18px; --space: 30px}
-  .flow-intro .container {padding-block: 14px 26px}
+  .flow-intro .container {padding-block: var(--space-2) var(--space-3)}
   .flow-art {display: none}
-  .flow-rail button {font-size: .91rem; padding: 10px 8px; gap: 6px}
+  .flow-rail button {font-size: .91rem; padding: 10px 8px; gap: var(--space-1)}
   .flow-detail {padding: 22px 18px}
   .flow-actions {display: grid; justify-content: stretch; padding-top: 14px}
   .flow-actions > * {justify-content: space-between}
-  .flow-close .container {gap: 22px}
+  .flow-close .container {gap: var(--space-3)}
   .flow-close .studio-actions {width: 100%}
 }
 @media(max-width: 380px) {

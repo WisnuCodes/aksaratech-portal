@@ -1,0 +1,71 @@
+﻿.order-guide {
+  display:grid;
+  grid-template-columns:minmax(0,1.6fr) minmax(340px,1fr);
+  gap:clamp(32px,6vw,88px);
+  padding-block:var(--space);
+  align-items:start;
+}
+.order-guide ol {list-style:none;padding:0}
+.order-guide li {display:flex;gap:20px}
+.order-guide li+li {border-top:1px solid var(--line);padding-top:28px;margin-top:20px}
+.guide-icon {
+  flex:none;display:grid;place-items:center;
+  width:52px;height:52px;border-radius:14px;
+  background:#eaf2ff;color:var(--prussian-blue);
+}
+.order-guide li small {font-size:.87rem;font-weight:600;color:var(--prussian-blue)}
+.order-guide h2 {font-size:clamp(1.3rem,2vw,1.75rem);margin:6px 0 12px}
+.order-guide li a {
+  display:inline-flex;align-items:center;min-height:44px;gap:8px;
+  margin-top:6px;color:#134ac7;font-weight:600;
+}
+.order-guide li a:hover {text-decoration:underline;text-underline-offset:4px}
+.order-guide aside {
+  --pad:clamp(20px,2vw,32px);
+  scroll-margin-top:108px;
+  border:1px solid var(--line);border-radius:18px;background:white;
+  padding:0 var(--pad) 22px;
+  box-shadow:0 12px 32px #10265008;
+}
+@media(min-width:801px) and (min-height:740px) {
+  .order-guide aside {position:sticky;top:96px}
+}
+.guide-progress {
+  padding:var(--pad);margin:0 calc(-1 * var(--pad)) 12px;
+  background:#102a5b;color:#fbfdff;border-radius:17px 17px 0 0;
+}
+.order-guide .guide-progress h2 {margin:0 0 20px;font-size:1.36rem;color:#fbfdff}
+.guide-progress div {display:flex;justify-content:space-between;gap:8px;color:#dae7ff;font-size:.94rem}
+.guide-progress strong {color:#ffd260}
+.guide-progress progress {
+  appearance:none;display:block;width:100%;height:7px;margin-top:10px;
+  border:0;border-radius:8px;overflow:hidden;background:#385280;
+}
+.guide-progress progress::-webkit-progress-bar {background:#385280}
+.guide-progress progress::-webkit-progress-value {background:#ffd260;border-radius:8px}
+.guide-progress progress::-moz-progress-bar {background:#ffd260;border-radius:8px}
+.order-guide label {
+  position:relative;display:flex;align-items:flex-start;gap:12px;
+  padding:13px 0;line-height:1.5;font-size:.95rem;cursor:pointer;
+}
+.order-guide label+label {border-top:1px solid #e7edf8}
+.order-guide input {
+  appearance:none;flex:none;width:20px;height:20px;margin:1px 0 0;
+  border:1.5px solid #879cbe;border-radius:6px;background:white;cursor:pointer;
+}
+.order-guide label:hover input {border-color:var(--prussian-blue)}
+.order-guide input:checked {background:var(--prussian-blue);border-color:var(--prussian-blue)}
+.order-guide label svg {position:absolute;left:2px;top:16px;pointer-events:none;color:white;visibility:hidden}
+.order-guide input:checked + svg {visibility:visible}
+.order-guide aside a {width:100%;margin:14px 0 12px}
+.order-guide aside small {display:block;line-height:1.55;color:var(--muted)}
+@media(max-width:800px) {
+  .order-guide {grid-template-columns:minmax(0,1fr)}
+  .order-guide li {gap:12px}
+  .guide-icon {width:40px;height:40px;border-radius:10px}
+  .guide-icon svg {width:22px}
+}
+@media(forced-colors:active) {
+  .order-guide input {appearance:auto}
+  .order-guide label svg {display:none}
+}

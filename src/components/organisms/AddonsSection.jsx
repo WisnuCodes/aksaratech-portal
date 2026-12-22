@@ -24,7 +24,7 @@ export default function AddonsSection() {
             10 Layanan <span style={{ color: 'var(--prussian-blue)' }}>Add-on</span> &amp; Maintenance
           </h2>
           <p className="section-desc">
-            Modul pelengkap untuk kebutuhan di luar paket standar: dokumen SRS/SDD, UML, fitur kustom, integrasi database, hingga software maintenance koding harian Rp 50.000/hari.
+            Modul pelengkap untuk kebutuhan di luar paket standar: dokumen SRS/SDD, UML, fitur kustom, integrasi database, hingga software maintenance koding harian Rp50.000/hari.
           </p>
         </div>
 

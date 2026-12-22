@@ -1,24 +1,50 @@
-﻿import { useState } from "react";
-import { TECH_STACKS } from "../../data/catalogData";
+﻿import { Link } from "react-router-dom";
+import { ArrowUpRight } from "../atoms/StudioIcons";
+// Local SVGs from Simple Icons 14.15.0 (https://simpleicons.org).
+import react from "../../assets/technology/react.svg";
+import vue from "../../assets/technology/vuedotjs.svg";
+import laravel from "../../assets/technology/laravel.svg";
+import php from "../../assets/technology/php.svg";
+import node from "../../assets/technology/nodedotjs.svg";
+import mysql from "../../assets/technology/mysql.svg";
+import next from "../../assets/technology/nextdotjs.svg";
+import typescript from "../../assets/technology/typescript.svg";
+import rust from "../../assets/technology/rust.svg";
+import mongodb from "../../assets/technology/mongodb.svg";
+import postgresql from "../../assets/technology/postgresql.svg";
+import git from "../../assets/technology/git.svg";
 
-const categories = {frontend:"Antarmuka", backend:"Backend", database:"Basis data", modeling:"Dokumentasi"};
+const logos = [
+  ["React", react],
+  ["Next.js", next],
+  ["Vue.js", vue],
+  ["TypeScript", typescript],
+  ["Node.js", node],
+  ["Rust", rust],
+  ["Laravel", laravel],
+  ["PHP", php],
+  ["MySQL", mysql],
+  ["PostgreSQL", postgresql],
+  ["MongoDB", mongodb],
+  ["Git", git]
+];
 
 export default function TechStackSection() {
-  const [active, setActive] = useState("frontend");
   return (
-    <section id="teknologi" className="studio-band">
+    <section id="teknologi" className="studio-band technology-strip">
       <div className="container">
-        <h2>Teknologi <span>yang kami gunakan</span></h2>
-        <div className="studio-filter" role="group" aria-label="Kategori teknologi">
-          {Object.entries(categories).map(([key, label]) =>
-            <button key={key} aria-pressed={key === active} onClick={() => setActive(key)}>{label}</button>
-          )}
+        <div className="band-heading">
+          <h2>Teknologi <span>yang kami gunakan</span></h2>
+          <Link to="/tentang#teknologi">Lihat detail teknologi <ArrowUpRight size={18}/></Link>
         </div>
-        <div className="stack-list" aria-live="polite">
-          {TECH_STACKS[active].map(item => (
-            <div key={item.name}><h3>{item.name}</h3><p>{item.desc}</p></div>
+        <ul>
+          {logos.map(([name,src]) => (
+            <li key={name}>
+              <img src={src} width="40" height="40" alt=""/>
+              {name}
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );

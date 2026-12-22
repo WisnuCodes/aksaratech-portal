@@ -6,53 +6,193 @@
   <meta name="robots" content="noindex">
   <title>Koneksi terputus | Aksara Tech</title>
   <style>
+    @font-face {font-family:Geist; src:url(/fonts/geist.woff2) format("woff2"); font-weight:100 900; font-display:swap}
     * {box-sizing:border-box}
-    body {margin:0; min-height:100svh; display:grid; place-items:center; padding:26px; text-align:center; color:#102650; background:linear-gradient(120deg,#fcfdff,#eaf2ff); font:1.05rem/1.6 system-ui,sans-serif}
-    main {max-width:31rem}
-    strong {letter-spacing:-.04em}
-    span {color:#1655e6}
-    svg {display:block; width:min(100%,320px); margin:24px auto}
-    h1 {font-size:clamp(2rem,6vw,3rem); letter-spacing:-.055em; line-height:1.1; margin:0}
-    p {margin:18px 0 26px; color:#415778}
-    button {font:inherit; font-weight:650; color:white; background:#1655e6; border:0; border-radius:12px; padding:13px 28px; cursor:pointer}
-    button:focus-visible {outline:3px solid #9a5700; outline-offset:4px}
-    small {display:block; min-height:3em; margin-top:15px}
+    :root {--blue:#1655e6; --ink:#102043; --muted:#465c7c; --inset:clamp(32px,4.2vw,64px)}
+    body {
+      margin:0; min-height:100vh; min-height:100svh; display:grid; place-items:center;
+      padding:clamp(14px,4vw,64px); color:var(--ink); font:1rem/1.6 Geist,"Segoe UI",sans-serif;
+      background:radial-gradient(ellipse at 30% 0%,#fff,transparent 75%),#eff4fd;
+    }
+    main {
+      position:relative; isolation:isolate; display:grid; grid-template-columns:1fr 1fr;
+      width:min(100%,65rem); min-width:0; background:white; border:1px solid #dbe5f6;
+      border-radius:28px; box-shadow:0 30px 80px -35px #19438738,0 4px 12px #19438706;
+    }
+    main::before {
+      content:""; position:absolute; inset:8px 8px 8px 50%; border-radius:21px; z-index:-1;
+      background:radial-gradient(ellipse at 50% 45%,white,transparent 64%),linear-gradient(145deg,#f2f7ff,#e2edff);
+    }
+    header,.brand,.state,button,summary {display:flex; align-items:center; gap:10px}
+    header {grid-column:1/-1; justify-content:space-between; padding:38px 40px 0 var(--inset); flex-wrap:wrap}
+    .brand {font-weight:810; letter-spacing:-.05em; font-size:1.125rem; line-height:1}
+    .brand svg {width:44px}
+    .brand span,h1 span,summary svg {color:var(--blue)}
+    .state {
+      font-size:.8125rem; font-weight:600; color:#62460d; background:#fff; border:1px solid #dae6fb;
+      padding:5px 14px; border-radius:30px; line-height:1.55;
+    }
+    .state::before {content:""; width:7px; height:7px; border-radius:50%; background:#efa716; box-shadow:0 0 0 3px #fff3d4}
+    .ready {color:#086447}
+    .ready::before {background:#10a779; box-shadow:0 0 0 3px #dcf8ed}
+    .art {width:94%; grid-area:2/2/4/3; justify-self:center; align-self:center; margin-bottom:56px}
+    .copy,details {margin-inline:var(--inset)}
+    .copy {padding-block:clamp(44px,5vw,74px) clamp(32px,4vw,56px)}
+    h1 {margin:0; font-size:clamp(3rem,5.3vw,4.5rem); line-height:1.04; letter-spacing:-.058em; font-weight:735}
+    h1 span {display:block}
+    p {margin:20px 0 30px; color:var(--muted); max-width:36ch; font-size:1.0625rem; text-wrap:pretty}
+    button {
+      display:inline-flex; justify-content:center; font:inherit; font-weight:640; color:white; background:#1454e5 linear-gradient(#ffffff12,transparent);
+      border:1px solid #134fd8; border-radius:12px; min-height:50px; padding:12px 26px; cursor:pointer;
+      box-shadow:inset 0 1px #ffffff45,0 4px 9px #1655e624; transition:background .2s;
+    }
+    @media(hover:hover) {button:hover {background-color:#103fbc; box-shadow:0 5px 12px #164ecc33}}
+    :focus-visible {outline:3px solid #1952bd; outline-offset:4px}
+    small {display:block; color:var(--muted); font-size:.9rem}
+    small:not(:empty) {margin-top:14px}
+    details {border-top:1px solid #dee7f6; font-size:.94rem; padding-bottom:14px}
+    summary {cursor:pointer; padding:21px 0; font-weight:600; list-style:none}
+    summary::-webkit-details-marker {display:none}
+    summary svg {flex:none}
+    summary svg:last-child {margin-left:auto; color:#526a90}
+    details[open] summary svg:last-child {transform:rotate(180deg)}
+    summary:hover {color:var(--blue)}
+    ol {margin:0 0 18px; padding-left:24px; color:var(--muted)}
+    li::marker {color:var(--blue); font-weight:650}
+    li+li {margin-top:8px}
+    .connected .lost,.check {display:none}
+    .connected .check {display:inline}
+    @media(max-width:740px) {
+      :root {--inset:clamp(18px,6vw,32px)}
+      main {display:block; max-width:28rem; border-radius:22px}
+      main::before {inset:6px 6px auto; height:min(73vw,38svh,300px); border-radius:16px; background:linear-gradient(#edf4ff,white)}
+      header {padding:22px var(--inset) 0; gap:6px}
+      .brand {font-size:.94rem; gap:6px}
+      .brand svg {width:32px}
+      .state {font-size:.75rem; padding:4px 10px; gap:7px}
+      .art {display:block; width:min(74%,33svh,270px); margin:14px auto}
+      .copy {padding:0 0 26px; text-align:center}
+      h1 {font-size:clamp(1.6rem,8vw,2.25rem); line-height:1.16}
+      h1 span {display:inline}
+      p {margin:12px auto 22px; font-size:.96rem; text-wrap:balance}
+      button {width:100%}
+      details {padding-bottom:2px; font-size:.88rem}
+      summary {padding:18px 0}
+    }
+    @media(prefers-reduced-motion:no-preference) {
+      .signal {animation:float 4s ease-in-out infinite}
+      .ring {transform-origin:230px 210px; animation:ripple 3s ease-out infinite}
+      .check path {stroke-dasharray:1; animation:draw .45s ease-out both}
+      summary svg:last-child {transition:transform .2s}
+      button:active {transform:translateY(1px); box-shadow:inset 0 2px 4px #0e29602b}
+      @keyframes float {50% {transform:translateY(-6px)}}
+      @keyframes ripple {from {transform:scale(.65)} to {transform:scale(1.6);opacity:0}}
+      @keyframes draw {from {stroke-dashoffset:1}}
+    }
   </style>
 </head>
 <body>
   <main>
-    <strong>AKSARA <span>TECH</span></strong>
-    <svg aria-hidden="true" viewBox="0 0 320 188" fill="none">
-      <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="1" fill="#9dbef7"/></pattern>
-      <rect width="320" height="188" fill="url(#dots)"/>
-      <path d="M38 82Q160-32 282 82L193 171Q160 204 127 171Z" fill="#dfebff"/>
-      <g stroke="#1655e6" stroke-width="17" stroke-linecap="round">
-        <path d="M51 70Q160-21 269 70M87 106Q160 44 233 106M122 142Q160 107 198 142"/>
+    <header>
+      <div class="brand">
+        <svg viewBox="0 0 264 148" aria-hidden="true">
+          <path fill="#151e35" fill-rule="evenodd" d="M1 147 68 1H149Q208 1 228 52L264 147H177L115 81 85 147ZM115 81H157L138 24Z"/>
+          <path fill="#1d63ff" d="M29 131 79 17H125L74 131Z"/>
+          <path fill="#ffce32" d="M149 17Q195 18 211 56L237 131H183L148 97H175Z"/>
+        </svg>
+        <div>AKSARA <span>TECH</span></div>
+      </div>
+      <div class="state" role="status">Offline</div>
+    </header>
+    <svg class="art" aria-hidden="true" viewBox="0 0 460 360" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <defs>
+        <pattern id="dots" width="17" height="17" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="1.2" fill="#b4cdfd"/></pattern>
+        <radialGradient id="fade"><stop offset=".62" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+        <mask id="field"><ellipse cx="230" cy="180" rx="250" ry="193" fill="url(#fade)"/></mask>
+        <linearGradient id="edge"><stop stop-color="#1641ad"/><stop offset=".52" stop-color="#1956e6"/><stop offset=".54" stop-color="#3678ff"/><stop offset="1" stop-color="#719fff"/></linearGradient>
+        <linearGradient id="top" x2=".4" y2="1"><stop stop-color="white"/><stop offset="1" stop-color="#e3eeff"/></linearGradient>
+      </defs>
+      <rect width="460" height="360" fill="url(#dots)" mask="url(#field)"/>
+      <g stroke="#9dbfff" stroke-width="1.4" stroke-dasharray="4 7">
+        <path d="M27 191 312 339M436 184 143 338M37 278 393 97M421 269 67 93"/>
       </g>
-      <circle cx="160" cy="163" r="12" fill="#102650"/>
-      <path d="M105 18l115 152" stroke="#f1f6ff" stroke-width="28" stroke-linecap="round"/>
-      <path d="M105 18l115 152" stroke="#123778" stroke-width="13" stroke-linecap="round"/>
-      <path d="M39 132h20m-10-10v20m210-18h20m-10-10v20" stroke="#ffbf21" stroke-width="5" stroke-linecap="round"/>
+      <path stroke="#3879fa" stroke-width="2.5" d="M59 151h16m-8-8v16M352 56h16m-8-8v16M365 300h12m-6-6v12"/>
+      <path stroke="#ffbd19" stroke-width="3" d="M110 59h14m-7-7v14M397 172h16m-8-8v16"/>
+      <path fill="#c9ddff" d="M73 239 211 168Q230 158 249 168L387 239Q408 250 387 261L249 332Q230 342 211 332L73 261Q52 250 73 239"/>
+      <path fill="url(#edge)" d="M82 207V233Q82 242 96 249L211 308Q230 318 249 308L364 249Q378 242 378 233V207Z"/>
+      <path fill="url(#top)" stroke="#8eb3ff" stroke-width="2" d="M96 195 211 136Q230 126 249 136L364 195Q392 209 364 223L249 282Q230 292 211 282L96 223Q68 209 96 195Z"/>
+      <g transform="matrix(1 .51 0 1 110 244)">
+        <circle r="4" fill="#ffca32"/><path stroke="#afceff" stroke-width="6" d="M16 0h1M31 0h1M46 0h1"/>
+      </g>
+      <path stroke="#d3e6ff" stroke-width="4" d="M298 270v8m10-13v8m10-13v8m10-13v8m10-13v8"/>
+      <ellipse class="ring" cx="230" cy="210" rx="70" ry="32" stroke="#76aaff" stroke-width="2"/>
+      <ellipse cx="230" cy="210" rx="70" ry="32" stroke="#b1ccff" stroke-width="2"/>
+      <ellipse cx="230" cy="210" rx="42" ry="18" fill="#ccdeff"/>
+      <g class="signal">
+        <path stroke="#123eab" stroke-width="20" transform="translate(0 6)" d="M128 89Q230 1 332 89M162 123Q230 65 298 123M196 157Q230 129 264 157"/>
+        <path stroke="#2064fb" stroke-width="20" d="M128 89Q230 1 332 89M162 123Q230 65 298 123M196 157Q230 129 264 157"/>
+        <circle cx="230" cy="194" r="14" fill="#123eab"/><circle cx="230" cy="189" r="14" fill="#2064fb"/>
+        <g class="lost">
+          <circle cx="304" cy="157" r="32" fill="#ffca32" stroke="white" stroke-width="6"/>
+          <path stroke="#122853" stroke-width="7" d="m294 147 20 20m0-20-20 20"/>
+        </g>
+        <g class="check">
+          <circle cx="304" cy="157" r="32" fill="#09815f" stroke="white" stroke-width="6"/>
+          <path pathLength="1" stroke="white" stroke-width="6" d="m291 157 9 9 17-19"/>
+        </g>
+      </g>
     </svg>
-    <h1>Koneksi terputus</h1>
-    <p>Halaman belum bisa dimuat. Periksa koneksi internet Anda, lalu coba lagi.</p>
-    <button type="button">Coba lagi</button>
-    <small role="status"></small>
+    <div class="copy">
+      <h1>Koneksi <span>terputus.</span></h1>
+      <p>Periksa koneksi Wi&#8209;Fi atau data seluler Anda, lalu muat ulang halaman ini.</p>
+      <button type="button">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 4v6h-6M4 20v-6h6M20 10a8.3 8.3 0 0 0-15-3M4 14a8.3 8.3 0 0 0 15 3"/>
+        </svg>
+        <span>Coba lagi</span>
+      </button>
+      <small role="status"></small>
+    </div>
+    <details>
+      <summary>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4 2.83q-1 .4-1 1.7M12 17h.01"/>
+        </svg>
+        Masih sulit terhubung?
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </summary>
+      <ol>
+        <li>Pastikan mode pesawat sudah dimatikan.</li>
+        <li>Coba jaringan Wi-Fi lain atau beralih ke data seluler.</li>
+        <li>Jika situs lain bisa dibuka, tunggu sebentar lalu muat ulang halaman ini.</li>
+      </ol>
+    </details>
   </main>
   <script>
     const statusLine = document.querySelector("small");
-    function retry() {
+    const state = document.querySelector(".state");
+    const message = document.querySelector("p");
+    const offlineMessage = message.textContent;
+    function updateConnection(online) {
+      document.querySelector("main").classList.toggle("connected", online);
+      document.querySelector("h1 span").textContent = online ? "kembali." : "terputus.";
+      document.title = online ? "Koneksi kembali | Aksara Tech" : "Koneksi terputus | Aksara Tech";
+      message.textContent = online ? "Jaringan sudah tersedia. Muat ulang untuk melanjutkan." : offlineMessage;
+      document.querySelector("button span").textContent = online ? "Muat ulang" : "Coba lagi";
+      state.classList.toggle("ready", online);
+      state.textContent = online ? "Online" : "Offline";
+      statusLine.textContent = "";
+    }
+    document.querySelector("button").onclick = () => {
       if (!navigator.onLine) {
         statusLine.textContent = "Perangkat masih offline.";
         return;
       }
       if (location.pathname === "/offline.html") location.replace("/");
       else location.reload();
-    }
-    document.querySelector("button").onclick = retry;
-    window.addEventListener("online", () => {
-      statusLine.textContent = "Koneksi kembali tersedia. Silakan coba lagi.";
-    });
+    };
+    window.addEventListener("online", () => updateConnection(true));
+    window.addEventListener("offline", () => updateConnection(false));
   </script>
 </body>
 </html>

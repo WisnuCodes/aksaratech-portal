@@ -1,8 +1,11 @@
 // Drawn on a 24-unit grid. Secondary shapes inherit the surrounding UI colour.
-function draw({ size = 24, strokeWidth = 1.9, ...props }, outline, wash) {
+// Compact metadata, controls, and section headings share one optical scale.
+function draw({ size = 24, strokeWidth, ...props }, outline, wash) {
+  const side = size <= 16 ? 16 : size <= 18 ? 18 : size <= 21 ? 20 : size <= 26 ? 24 : size;
+  const weight = side <= 24 ? 2 : (strokeWidth ?? 1.75);
   return (
-    <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true"
-      fill="none" stroke="currentColor" strokeWidth={strokeWidth}
+    <svg width={side} height={side} viewBox="0 0 24 24" aria-hidden="true"
+      fill="none" stroke="currentColor" strokeWidth={weight}
       strokeLinecap="round" strokeLinejoin="round" {...props}>
       {wash && <path d={wash} stroke="none" fill="currentColor" opacity=".15"/>}
       <path d={outline}/>

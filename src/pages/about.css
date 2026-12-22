@@ -1,9 +1,91 @@
 .about-work {display:grid; grid-template-columns:1fr 1.55fr; gap:clamp(32px,7vw,108px); padding-block:var(--space)}
-.about-work article {display:flex; gap:20px}
-.about-work article + article {border-top:1px solid var(--line); padding-top:24px; margin-top:24px}
+.about-work article {display:flex; gap:var(--space-3)}
+.about-work article + article {border-top:1px solid var(--line); padding-top:24px; margin-top:var(--space-3)}
 .about-work svg {flex:none; color:var(--prussian-blue)}
-.about-work :is(h2,h3,p) + p {margin-top:12px}
-.about-work a {display:inline-flex; align-items:center; gap:6px; margin:12px 24px 0 0; color:var(--prussian-blue); font-weight:600; min-height:44px}
+.about-work :is(h2,h3,p) + p {margin-top:var(--space-1)}
+.about-work a {display:inline-flex; align-items:center; gap:var(--space-1); margin:12px 24px 0 0; color:var(--prussian-blue); font-weight:600; min-height:44px}
 .about-work a:hover {text-decoration:underline}
 .about-terms {background:#f1f6fd}
-@media (max-width:760px) {.about-work {grid-template-columns:1fr; gap:24px}}
+@media (max-width:760px) {.about-work {grid-template-columns:1fr; gap:var(--space-3)}}
+
+.about-story, #about-example {
+  display:grid;
+  grid-template-columns:minmax(0,1.45fr) minmax(360px,1fr);
+  align-items:center;
+  gap:clamp(32px,6vw,88px);
+}
+.about-story,.about-examples .container {padding-block:var(--space)}
+.about-story p,.about-examples p {margin-top:16px;max-width:66ch}
+.about-story aside {
+  border-radius:18px;
+  padding:clamp(20px,2.5vw,32px);
+  background:#102a57;
+  color:#fcfdff;
+}
+.about-story aside h3 {color:inherit;letter-spacing:-.03em;font-size:1.35rem;margin-bottom:18px}
+.about-story dl div {
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px 12px;
+  justify-content:space-between;
+  align-items:center;
+  border-top:1px solid #38517d;
+  padding:16px 0;
+  font-size:.94rem;
+}
+.about-story dl div:last-child {padding-bottom:0}
+.about-story dt,.about-story a,.about-package a {display:inline-flex;gap:8px;align-items:center}
+.about-story dt {color:#d2e1ff}
+.about-story dt svg {color:#ffce42}
+.about-story dd {font-weight:580}
+.about-story a {color:inherit}
+.about-story a:hover,.about-package a:hover {text-decoration:underline;text-underline-offset:4px}
+.about-examples {background:#f0f5ff}
+.about-options {display:flex;flex-wrap:wrap;gap:8px 16px;margin:20px 0 28px;border-bottom:1px solid #cddcf6}
+.about-options button {
+  font-weight:600;
+  min-height:48px;
+  padding:4px 8px;
+  color:var(--muted);
+  border-bottom:3px solid transparent;
+}
+.about-options button:hover,.about-options button[aria-pressed=true] {color:var(--prussian-blue)}
+.about-options button[aria-pressed=true] {border-color:currentColor}
+#about-example h3 {font-size:clamp(1.25rem,1.9vw,1.6rem);letter-spacing:-.035em}
+.about-package {text-align:center}
+.about-package .catalog-art {display:block;width:100%;max-height:145px;margin:auto}
+.about-package a {font-weight:650;min-height:44px;color:var(--prussian-blue);margin-top:8px}
+.about-package p {margin:0 auto;font-size:.94rem}
+@media(max-width:850px) {
+  .about-story,#about-example {grid-template-columns:minmax(0,1fr);gap:24px}
+  .about-story {align-items:start}
+  .about-options {gap:4px}
+  .about-options button {font-size:.91rem;padding-inline:4px;flex:1}
+  .about-work a {margin-right:0;max-width:100%}
+}
+@media(max-width:420px) {
+  .about-story dl div {display:grid;padding-block:12px}
+  .about-story dd {padding-left:26px}
+  .about-options button {font-size:.84rem;padding-inline:0}
+  .about-work article {gap:12px}
+}
+
+.about-tech {border-top:1px solid var(--line);scroll-margin-top:84px}
+.about-tech details {border-bottom:1px solid var(--line)}
+.about-tech summary {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  padding:18px 0;
+  cursor:pointer;
+  list-style:none;
+  font-size:1.1rem;
+  font-weight:650;
+}
+.about-tech summary::-webkit-details-marker {display:none}
+.about-tech details[open] summary,.about-tech summary:hover {color:var(--prussian-blue)}
+.about-tech details[open] svg {rotate:180deg}
+.about-tech dl {display:grid;gap:16px;padding-bottom:24px}
+.about-tech dt {font-weight:600}
+.about-tech dd {color:var(--muted);line-height:1.6;margin-top:4px}

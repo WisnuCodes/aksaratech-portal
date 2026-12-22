@@ -1,3 +1,4 @@
+import { notify } from "../../utils/notify";
 import React, { useState, useEffect } from 'react';
 import { 
   GitBranch, 
@@ -28,6 +29,11 @@ import { getOrderDevOps } from '../../utils/orderStorage';
 import { fetchLiveGitHubCommits, fetchLiveCIStatus, parseGitHubRepo } from '../../utils/githubService';
 
 export default function DevOpsTelemetryConsole({ order, className = '' }) {
+  const devops = order && getOrderDevOps(order);
+  return devops ? <Telemetry order={order} className={className} devops={devops}/> : null;
+}
+
+function Telemetry({ order, className, devops }) {
   const [activeTab, setActiveTab] = useState('stream'); // 'stream' | 'staging' | 'audit'
   const [copiedText, setCopiedText] = useState('');
 
@@ -41,10 +47,7 @@ export default function DevOpsTelemetryConsole({ order, className = '' }) {
   const [lastSyncTime, setLastSyncTime] = useState('');
   const [syncFeedback, setSyncFeedback] = useState('');
 
-  if (!order) return null;
 
-  const devops = getOrderDevOps(order);
-  if (!devops) return null;
 
   const stage = Number(order.currentStageNumber) || 1;
   const isStagingReady = stage >= 4;
@@ -101,9 +104,15 @@ export default function DevOpsTelemetryConsole({ order, className = '' }) {
   const latestCommit = activeCommits[0] || devops.latestCommit;
   const isGitHubConnected = syncSource === 'live' || syncSource === 'cache';
 
-  const handleCopy = (text, label) => {
+  const handleCopy = async (text, label) => {
     if (!text) return;
-    navigator.clipboard?.writeText(text);
+    try {
+      await navigator.clipboard.writeText(text);
+      notify("Teks disalin");
+    } catch {
+      notify("Teks tidak dapat disalin.", true);
+      return;
+    }
     setCopiedText(label);
     setTimeout(() => {
       setCopiedText('');
@@ -250,7 +259,7 @@ export default function DevOpsTelemetryConsole({ order, className = '' }) {
                   title="Salin nama repositori"
                   aria-label="Salin nama repositori"
                 >
-                  {copiedText === 'repo' ? <Check size={14} color="#059669" /> : <Copy size={14} />}
+                  {copiedText === 'repo' ? <Check className="copy-check" size={14} color="#059669" /> : <Copy size={14} />}
                 </button>
               </div>
               <div className="devops-spec-footnote">
@@ -272,7 +281,7 @@ export default function DevOpsTelemetryConsole({ order, className = '' }) {
                   title="Salin commit hash"
                   aria-label="Salin commit hash"
                 >
-                  {copiedText === 'hash' ? <Check size={14} color="#059669" /> : <Copy size={14} />}
+                  {copiedText === 'hash' ? <Check className="copy-check" size={14} color="#059669" /> : <Copy size={14} />}
                 </button>
               </div>
               <div className="devops-spec-footnote">
@@ -376,7 +385,7 @@ export default function DevOpsTelemetryConsole({ order, className = '' }) {
                 className="devops-terminal-copy"
                 aria-label="Salin instruksi terminal"
               >
-                {copiedText === 'cmd' ? <Check size={13} color="#34D399" /> : <Copy size={13} />}
+                {copiedText === 'cmd' ? <Check className="copy-check" size={13} color="#34D399" /> : <Copy size={13} />}
                 <span>{copiedText === 'cmd' ? 'Tersalin' : 'Salin Perintah'}</span>
               </button>
             </div>
@@ -455,7 +464,7 @@ export default function DevOpsTelemetryConsole({ order, className = '' }) {
                           className="devops-copy-icon-btn"
                           aria-label="Salin email uji coba"
                         >
-                          {copiedText === 'user' ? <Check size={13} color="#059669" /> : <Copy size={13} />}
+                          {copiedText === 'user' ? <Check className="copy-check" size={13} color="#059669" /> : <Copy size={13} />}
                         </button>
                       </div>
                     </div>
@@ -469,7 +478,7 @@ export default function DevOpsTelemetryConsole({ order, className = '' }) {
                           className="devops-copy-icon-btn"
                           aria-label="Salin kata sandi uji coba"
                         >
-                          {copiedText === 'pwd' ? <Check size={13} color="#059669" /> : <Copy size={13} />}
+                          {copiedText === 'pwd' ? <Check className="copy-check" size={13} color="#059669" /> : <Copy size={13} />}
                         </button>
                       </div>
                     </div>

@@ -77,6 +77,69 @@ export function Workflow({ size }) {
   );
 }
 
+export function Portfolio({ size }) {
+  return (
+    <Artwork size={size}>
+      <rect x="2" y="4" width="24" height="20" rx="4" fill="var(--art-depth)" transform="rotate(-9 14 14)"/>
+      <rect x="5" y="7" width="26" height="22" rx="4" fill="currentColor" stroke="var(--art-paper)" strokeWidth="1.5"/>
+      <circle cx="24" cy="13.5" r="2.6" fill="var(--art-gold)"/>
+      <path fill="#a9cdff" d="m14 25 9-8 5 5v3Z"/>
+      <path fill="white" d="m9 21 6-7 9 11H9Z"/>
+    </Artwork>
+  );
+}
+
+export function Simulation({ size }) {
+  return (
+    <Artwork size={size}>
+      <rect x="4" y="2" width="24" height="29" rx="4.5" fill="var(--art-depth)"/>
+      <rect x="4" y="1" width="24" height="28" rx="4.5" fill="currentColor"/>
+      <rect x="7.5" y="4.5" width="17" height="6" rx="1.5" fill="white"/>
+      <path d="M16 8h5" stroke="var(--art-depth)" strokeWidth="1.8"/>
+      <path d="M9 15h1m5 0h1m-7 5h1m5 0h1m-7 5h1m5 0h1" stroke="white" strokeWidth="3"/>
+      <rect x="20" y="13.5" width="4" height="3" rx="1.5" fill="#a9cdff"/>
+      <rect x="20" y="18.5" width="4" height="8" rx="1.5" fill="var(--art-gold)"/>
+    </Artwork>
+  );
+}
+
+export function OrderGuide({ size }) {
+  return (
+    <Artwork size={size}>
+      <path fill="var(--art-depth)" d="M1 7q8-2 15 2 7-4 15-2v21q-8-2-15 2-7-4-15-2Z"/>
+      <path fill="currentColor" d="M1 4q8-2 14 2v20q-6-4-14-2Zm30 0q-8-2-14 2v20q6-4 14-2Z"/>
+      <path fill="var(--art-gold)" d="M22 3.8q2-1 5-.7V14l-2.5-2-2.5 2Z"/>
+      <path stroke="white" strokeWidth="2" d="M5 10q3-.5 6 1m-6 4q3-.5 6 1m10 3q3-1.5 6-1"/>
+    </Artwork>
+  );
+}
+
+export function Glossary({ size }) {
+  return (
+    <Artwork size={size}>
+      <rect x="2" y="2" width="22" height="27" rx="4" fill="var(--art-depth)"/>
+      <rect x="4" y="23" width="18" height="3.5" rx="1.75" fill="white"/>
+      <path fill="currentColor" d="M2 25V6q0-4 4-4h16q2 0 2 2v16q0 2-2 2H6q-3 0-4 3Z"/>
+      <path d="m6 16 4-9 4 9m-6-3h4" stroke="white" strokeWidth="2"/>
+      <path d="m24 24 5 5" stroke="var(--art-depth)" strokeWidth="4"/>
+      <circle cx="21" cy="20" r="6.5" fill="var(--art-depth)" stroke="var(--art-paper)" strokeWidth="1.5"/>
+      <circle cx="21" cy="20" r="3.6" fill="var(--art-gold)"/>
+    </Artwork>
+  );
+}
+
+export function About({ size }) {
+  return (
+    <Artwork size={size}>
+      <path fill="var(--art-depth)" d="m17 10 11 3q2 .5 2 3v13H17Z"/>
+      <path fill="currentColor" d="M3 29V8q0-2 2-2.6L17 1.5q3-1 3 2V29Z"/>
+      <path d="M8 11h1m5-2h1m-7 7h1m5-2h1m9 3h1m-1 5h1" stroke="white" strokeWidth="2.5"/>
+      <path fill="var(--art-gold)" d="M9 29v-7q0-1 1-1h4q1 0 1 1v7Z"/>
+      <path d="M2 29h28" stroke="var(--art-depth)" strokeWidth="2.5"/>
+    </Artwork>
+  );
+}
+
 const strokes = {
   down: "m5 7 5 5 5-5",
   next: "M3 10h13m-5-5 5 5-5 5",
@@ -86,9 +149,10 @@ const strokes = {
 };
 
 export function NavMark({ name, size = 18 }) {
+  const side = size <= 18 ? 18 : 24;
   return (
-    <svg width={size} height={size} viewBox="0 0 20 20" aria-hidden="true" fill="none"
-      stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+    <svg width={side} height={side} viewBox="0 0 20 20" aria-hidden="true" fill="none"
+      stroke="currentColor" strokeWidth="1.67" strokeLinecap="round" strokeLinejoin="round">
       <path d={strokes[name]}/>
     </svg>
   );

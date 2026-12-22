@@ -1,3 +1,4 @@
+import { notify } from "../utils/notify";
 import React, { useState, useEffect, useMemo } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import {
@@ -136,6 +137,16 @@ const adminTheme = createTheme({
       styleOverrides: {
         root: {
           textTransform: 'none',
+          fontFamily: 'var(--font-body)',
+          fontWeight: 640,
+          borderRadius: '12px',
+          minHeight: '44px',
+          '&.MuiButton-containedPrimary': {
+            background: 'linear-gradient(#265fea,#1454e5)',
+            border: '1px solid #134fd8',
+            '&:hover': { background: '#103fbc' }
+          },
+          '&.Mui-focusVisible': {outline: '3px solid #a65300', outlineOffset: '3px'},
           boxShadow: 'none',
           '&:hover': {
             boxShadow: 'none'
@@ -920,7 +931,7 @@ export default function AdminDashboardPage() {
       dpAmount: Math.round(totalInvest / 2),
       dpStatus: form.statusType.value === 'FIX_ORDER' ? 'LUNAS (DP 50%)' : 'MENUNGGU TRANSFER DP 50%',
       orderDate: new Date().toLocaleDateString('id-ID', { dateStyle: 'long' }),
-      estimatedCompletion: form.estimatedCompletion.value.trim() || '7 Hari Kerja',
+      estimatedCompletion: form.estimatedCompletion.value.trim() || '7 hari kerja',
       currentStageNumber: form.statusType.value === 'FIX_ORDER' ? 2 : 1,
       revisionQuotaTotal: 3,
       revisionQuotaUsed: 0,
@@ -1511,15 +1522,7 @@ function doPost(e) {
                 variant="contained"
                 fullWidth
                 startIcon={<ShieldCheck size={18} />}
-                sx={{
-                  bgcolor: '#0F172A',
-                  color: '#FFFFFF',
-                  py: 1.75,
-                  fontSize: '0.98rem',
-                  fontWeight: 800,
-                  borderRadius: '10px',
-                  '&:hover': { bgcolor: '#1E293B' }
-                }}
+                sx={{ py: 1.5, fontSize: '0.98rem' }}
               >
                 Buka Akses Workspace
               </Button>
@@ -2213,19 +2216,7 @@ function doPost(e) {
               <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
                 <button
                   type="submit"
-                  style={{
-                    background: 'var(--prussian-blue)',
-                    color: '#FFFFFF',
-                    border: 'none',
-                    borderRadius: '8px',
-                    padding: '11px 18px',
-                    fontSize: '0.88rem',
-                    fontWeight: '800',
-                    cursor: 'pointer',
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '6px'
-                  }}
+                  data-action="primary"
                 >
                   <Save size={16} />
                   <span>Simpan Pengaturan Webhook</span>
@@ -2235,19 +2226,7 @@ function doPost(e) {
                   type="button"
                   onClick={handleTestWebhook}
                   disabled={isTestingWebhook}
-                  style={{
-                    background: '#F1F5F9',
-                    color: '#0F172A',
-                    border: '1.5px solid #CBD5E1',
-                    borderRadius: '8px',
-                    padding: '11px 18px',
-                    fontSize: '0.88rem',
-                    fontWeight: '800',
-                    cursor: isTestingWebhook ? 'wait' : 'pointer',
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '6px'
-                  }}
+                  data-action="secondary"
                 >
                   <CheckCircle2 size={16} color="var(--prussian-blue)" />
                   <span>{isTestingWebhook ? 'Mengirim data...' : 'Kirim 1 Data Uji Coba'}</span>
@@ -2257,19 +2236,7 @@ function doPost(e) {
                   type="button"
                   onClick={handlePullOrdersFromSheet}
                   disabled={isPullingSheet}
-                  style={{
-                    background: '#0F172A',
-                    color: '#FFFFFF',
-                    border: 'none',
-                    borderRadius: '8px',
-                    padding: '11px 18px',
-                    fontSize: '0.88rem',
-                    fontWeight: '800',
-                    cursor: isPullingSheet ? 'wait' : 'pointer',
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '6px'
-                  }}
+                  data-action="secondary"
                   title="Tarik seluruh data pesanan dari Google Spreadsheet ke laptop ini"
                 >
                   <RefreshCw size={16} />
@@ -2280,19 +2247,7 @@ function doPost(e) {
                   type="button"
                   onClick={handleSyncAllOrders}
                   disabled={isTestingWebhook}
-                  style={{
-                    background: '#F1F5F9',
-                    color: '#0F172A',
-                    border: '1.5px solid #CBD5E1',
-                    borderRadius: '8px',
-                    padding: '11px 18px',
-                    fontSize: '0.88rem',
-                    fontWeight: '800',
-                    cursor: isTestingWebhook ? 'wait' : 'pointer',
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '6px'
-                  }}
+                  data-action="secondary"
                 >
                   <RotateCcw size={16} />
                   <span>Sinkronkan Semua Pesanan ke Sheet</span>
@@ -2301,19 +2256,7 @@ function doPost(e) {
                 <button
                   type="button"
                   onClick={exportOrdersToExcel}
-                  style={{
-                    background: '#16A34A',
-                    color: '#FFFFFF',
-                    border: 'none',
-                    borderRadius: '8px',
-                    padding: '11px 18px',
-                    fontSize: '0.88rem',
-                    fontWeight: '800',
-                    cursor: 'pointer',
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '6px'
-                  }}
+                  data-action="secondary"
                   title="Unduh format spreadsheet rapi dengan kolom terpisah, warna header, dan penataan nomor telepon"
                 >
                   <FileSpreadsheet size={16} />
@@ -2323,19 +2266,7 @@ function doPost(e) {
                 <button
                   type="button"
                   onClick={exportOrdersToCSV}
-                  style={{
-                    background: '#0F172A',
-                    color: '#FFFFFF',
-                    border: 'none',
-                    borderRadius: '8px',
-                    padding: '11px 16px',
-                    fontSize: '0.88rem',
-                    fontWeight: '700',
-                    cursor: 'pointer',
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '6px'
-                  }}
+                  data-action="secondary"
                   title="Unduh format CSV standar dengan pemisah titik koma (sep=;)"
                 >
                   <span>CSV (.csv)</span>
@@ -2466,19 +2397,7 @@ function doPost(e) {
 
                     <button
                       type="submit"
-                      style={{
-                        background: '#0F172A',
-                        color: '#FFFFFF',
-                        border: 'none',
-                        borderRadius: '8px',
-                        padding: '11px 20px',
-                        fontSize: '0.88rem',
-                        fontWeight: '800',
-                        cursor: 'pointer',
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: '6px'
-                      }}
+                      data-action="primary"
                     >
                       <Save size={16} />
                       <span>Simpan Token GitHub</span>
@@ -2488,19 +2407,7 @@ function doPost(e) {
                       type="button"
                       onClick={handleTestGitHubToken}
                       disabled={isTestingGitHub}
-                      style={{
-                        background: '#F1F5F9',
-                        color: '#0F172A',
-                        border: '1.5px solid #CBD5E1',
-                        borderRadius: '8px',
-                        padding: '11px 18px',
-                        fontSize: '0.88rem',
-                        fontWeight: '800',
-                        cursor: isTestingGitHub ? 'wait' : 'pointer',
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: '6px'
-                      }}
+                      data-action="secondary"
                     >
                       <CheckCircle2 size={16} color="var(--prussian-blue)" />
                       <span>{isTestingGitHub ? 'Menguji API...' : 'Uji Koneksi Token'}</span>
@@ -2563,8 +2470,14 @@ function doPost(e) {
                 </pre>
                 <button
                   type="button"
-                  onClick={() => {
-                    navigator.clipboard.writeText(googleAppsScriptCode);
+                  onClick={async () => {
+                    try {
+                      await navigator.clipboard.writeText(googleAppsScriptCode);
+                      notify("Skrip disalin");
+                    } catch {
+                      notify("Skrip tidak dapat disalin.", true);
+                      return;
+                    }
                     setCopiedScript(true);
                     setTimeout(() => setCopiedScript(false), 2000);
                   }}
@@ -2585,7 +2498,7 @@ function doPost(e) {
                     gap: '5px'
                   }}
                 >
-                  {copiedScript ? <Check size={14} color="#22C55E" /> : <Copy size={14} />}
+                  {copiedScript ? <Check className="copy-check" size={14} color="#22C55E" /> : <Copy size={14} />}
                   <span>{copiedScript ? 'Tersalin!' : 'Salin Skrip'}</span>
                 </button>
               </div>
@@ -2661,7 +2574,14 @@ function doPost(e) {
         {activeTab !== 'SPREADSHEET' && (
           <Stack spacing={2.5}>
             
-            {filteredOrders.length === 0 ? (
+            {filteredOrders.length === 0 && searchQuery.trim() ? (
+              <Card className="order-empty" role="status">
+                <img width="158" height="109" src="/empty-search.svg" alt=""/>
+                <h3>Tidak ada pesanan untuk “{searchQuery.trim()}”</h3>
+                <p>Periksa nama, nomor pesanan, atau kategori yang dipilih.</p>
+                <button type="button" data-action="secondary" onClick={() => setSearchQuery("")}>Hapus pencarian</button>
+              </Card>
+            ) : filteredOrders.length === 0 ? (
               <Card sx={{ border: '1.5px solid #CBD5E1', borderRadius: '12px', p: 6, textAlign: 'center', bgcolor: '#FFFFFF' }}>
                 <AlertCircle size={32} color="#64748B" style={{ margin: '0 auto 12px auto' }} />
                 <Typography variant="h6" sx={{ fontWeight: 800, color: '#0F172A', mb: 1 }}>
@@ -2929,7 +2849,7 @@ function doPost(e) {
                       />
 
                       <Chip
-                        label={<span>Target Selesai: <strong style={{ color: '#0F172A' }}>{ord.estimatedCompletion || '7 Hari Kerja'}</strong></span>}
+                        label={<span>Target Selesai: <strong style={{ color: '#0F172A' }}>{ord.estimatedCompletion || '7 hari kerja'}</strong></span>}
                         sx={{ bgcolor: '#F8FAFC', border: '1.5px solid #CBD5E1', fontSize: '0.82rem', color: '#475569', borderRadius: '6px' }}
                       />
                     </Box>
@@ -3395,12 +3315,14 @@ function doPost(e) {
                       <Button
                         type="button"
                         size="small"
-                        onClick={() => {
+                        onClick={async () => {
                           const rawUrl = createChangeRequestWhatsAppPayload(editingOrder);
-                          const textParam = new URL(rawUrl).searchParams.get('text');
-                          if (navigator?.clipboard && textParam) {
-                            navigator.clipboard.writeText(textParam);
-                            triggerSuccess('Rincian tagihan Change Request berhasil disalin ke clipboard!');
+                          const textParam = new URL(rawUrl).searchParams.get("text");
+                          try {
+                            await navigator.clipboard.writeText(textParam || rawUrl);
+                            notify("Rincian tagihan disalin");
+                          } catch {
+                            notify("Rincian tagihan tidak dapat disalin.", true);
                           }
                         }}
                         startIcon={<Copy size={13} />}
@@ -3558,7 +3480,7 @@ function doPost(e) {
                             '&:hover': { bgcolor: '#F1F5F9', borderColor: '#0F172A' }
                           }}
                         >
-                          + Sesi Revisi Ekstra (+Rp 75.000 / +1 SOP)
+                          + Sesi Revisi Ekstra (+Rp75.000 / +1 SOP)
                         </Button>
                         <Button
                           type="button"
@@ -3582,7 +3504,7 @@ function doPost(e) {
                             '&:hover': { bgcolor: '#F1F5F9', borderColor: '#0F172A' }
                           }}
                         >
-                          + Payment Gateway Midtrans (+Rp 350.000)
+                          + Payment Gateway Midtrans (+Rp350.000)
                         </Button>
                         <Button
                           type="button"
@@ -3606,7 +3528,7 @@ function doPost(e) {
                             '&:hover': { bgcolor: '#F1F5F9', borderColor: '#0F172A' }
                           }}
                         >
-                          + Setup Domain &amp; Server (+Rp 150.000)
+                          + Setup Domain &amp; Server (+Rp150.000)
                         </Button>
                         <Button
                           type="button"
@@ -3630,7 +3552,7 @@ function doPost(e) {
                             '&:hover': { bgcolor: '#F1F5F9', borderColor: '#0F172A' }
                           }}
                         >
-                          + WhatsApp API (+Rp 200.000)
+                          + WhatsApp API (+Rp200.000)
                         </Button>
                       </Box>
                     </Box>
@@ -3846,7 +3768,7 @@ function doPost(e) {
                                 Sisa Tagihan Pelunasan (Tahap 5):
                               </Typography>
                               <Typography variant="body1" sx={{ fontSize: '1.05rem', fontWeight: 900, color: fin.remainingBalance > 0 ? '#FBBF24' : '#34D399' }}>
-                                {fin.remainingBalance > 0 ? formatRupiah(fin.remainingBalance) : 'LUNAS (Rp 0)'}
+                                {fin.remainingBalance > 0 ? formatRupiah(fin.remainingBalance) : 'LUNAS (Rp0)'}
                               </Typography>
                             </Box>
                           </Box>
@@ -4418,7 +4340,7 @@ function doPost(e) {
                         >
                           {PACKAGES.map(p => (
                             <MenuItem key={p.id} value={p.id} sx={{ fontSize: '0.88rem', fontWeight: 600 }}>
-                              {p.name} — Rp {p.minPrice.toLocaleString('id-ID')}
+                              {p.name} — {formatRupiah(p.minPrice)}
                             </MenuItem>
                           ))}
                         </Select>
@@ -4502,8 +4424,8 @@ function doPost(e) {
                         fullWidth
                         size="small"
                         name="estimatedCompletion"
-                        placeholder="Contoh: 18 November 2026 atau 7 Hari Kerja"
-                        defaultValue="7 Hari Kerja"
+                        placeholder="Contoh: 18 November 2026 atau 7 hari kerja"
+                        defaultValue="7 hari kerja"
                         inputProps={{
                           style: { fontSize: '0.88rem', color: '#0F172A', padding: '10px 12px' }
                         }}
