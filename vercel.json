@@ -54,7 +54,11 @@
       "destination": "/paket-:slug.html"
     },
     {
-      "source": "/:page(paket|portofolio|simulasi|panduan|glosarium|tentang|alur-sop|eksklusi-server|faq|ketentuan|pesan|404|500|503)",
+      "source": "/artikel/:slug(biaya-website-umkm|persiapan-aplikasi-skripsi|landing-page-atau-company-profile)",
+      "destination": "/artikel-:slug.html"
+    },
+    {
+      "source": "/:page(paket|artikel|portofolio|simulasi|panduan|glosarium|tentang|alur-sop|eksklusi-server|faq|ketentuan|pesan|404|500|503)",
       "destination": "/:page.html"
     },
     {

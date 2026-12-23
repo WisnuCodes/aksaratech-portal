@@ -112,14 +112,15 @@
     position: absolute;
     top: 100%;
     left: 50%;
-    translate: -50% 0;
-    width: 366px;
+    --tip: 50%;
+    translate: calc(-1 * var(--tip)) 0;
+    width: 664px;
     padding-top: 10px;
   }
   .site-help::before {
     content: "";
     position: absolute;
-    left: 50%;
+    left: var(--tip);
     top: 4px;
     width: 14px;
     height: 14px;
@@ -130,21 +131,24 @@
   }
   .site-help-list {
     display: grid;
-    gap: 3px;
+    grid-template-columns: 1fr 1fr;
     max-height: calc(100dvh - var(--bar-height) - 22px);
     overflow-y: auto;
     overscroll-behavior: contain;
     background: white;
-    padding: 9px;
+    padding: 12px;
     border: 1px solid var(--nav-line);
     border-radius: 17px;
     box-shadow: 0 16px 40px rgb(16 42 90 / .12), 0 3px 8px rgb(16 42 90 / .04);
   }
+  .site-help [role=group] {display: grid; align-content: start; gap: 2px}
+  .site-help [role=group] + [role=group] {margin-left: 12px; padding-left: 12px; border-left: 1px solid var(--nav-line)}
+  .site-help p {padding: 6px 10px 8px; color: #536884; font-size: .82rem; font-weight: 550}
   .site-help a {
     display: grid;
-    grid-template-columns: auto 1fr auto;
-    padding: 13px 12px;
-    gap: var(--space-2);
+    grid-template-columns: auto 1fr;
+    padding: 10px;
+    gap: 14px;
     color: var(--nav-ink);
     font-weight: 650;
     white-space: normal;
@@ -152,25 +156,16 @@
   }
   .site-help small {
     display: block;
-    margin-top: 4px;
+    margin-top: 2px;
     color: #536884;
     font-size: .82rem;
     font-weight: 430;
     letter-spacing: normal;
   }
-  .site-help-icon {
-    display: grid;
-    place-items: center;
-    width: 42px;
-    height: 42px;
-    color: var(--nav-blue);
-  }
-  .site-help a > svg {color: #8699b5}
   .site-help a:is(:hover,:focus-visible) {background: #f4f8ff; color: var(--nav-blue)}
   .site-help a[aria-current] {background: #eaf2ff; color: var(--nav-blue)}
   .site-help a:is(:hover,:focus-visible) .nav-art {--art-paper: #f4f8ff}
   .site-help a[aria-current] .nav-art {--art-paper: #eaf2ff}
-  .site-help a:is(:hover,:focus-visible,[aria-current]) > svg {color: var(--nav-blue)}
 }
 @media (min-width: 1024px) and (max-width: 1100px) {
   .site-links {gap: var(--space-2); font-size:.89rem}
@@ -266,4 +261,5 @@ body .app-layout .site-sheet-actions .mobile-action[data-action] {
 @media(min-width:1024px) and (max-width:1220px) {
   .site-header .site-bar .site-contact {display:none}
   .site-links {gap:16px}
+  .site-help {--tip: 72%}
 }

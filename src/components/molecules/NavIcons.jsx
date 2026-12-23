@@ -128,6 +128,17 @@ export function Glossary({ size }) {
   );
 }
 
+export function Articles({ size }) {
+  return (
+    <Artwork size={size}>
+      <rect x="6" y="4" width="24" height="25" rx="4" fill="var(--art-depth)"/>
+      <rect x="2" y="2" width="24" height="25" rx="4" fill="currentColor"/>
+      <rect x="6" y="6" width="16" height="7" rx="2" fill="var(--art-gold)"/>
+      <path d="M6 17h16M6 22h10" stroke="white" strokeWidth="2"/>
+    </Artwork>
+  );
+}
+
 export function About({ size }) {
   return (
     <Artwork size={size}>

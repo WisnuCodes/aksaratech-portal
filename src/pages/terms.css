@@ -277,13 +277,7 @@
 .terms-acceptance p {
   margin: 12px 0 22px;
 }
-body:has(.terms-page) .back-to-top-control {
-  padding: 5px;
-  right: 8px;
-}
-body:has(.terms-page) :is(.back-to-top-label, .back-to-top-percentage) {
-  display: none;
-}
+body:has(.terms-page) .back-to-top-control {right: 8px}
 @media (max-width: 1050px) {
   .terms-payment-grid {
     grid-template-columns: 1fr;

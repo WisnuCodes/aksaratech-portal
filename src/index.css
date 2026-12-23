@@ -721,7 +721,7 @@ code, pre {
   color: #0F172A;
   border: 1.5px solid #CBD5E1;
   border-radius: 9999px;
-  padding: 5px 13px 5px 5px;
+  padding: 5px;
   cursor: pointer;
   opacity: 0;
   visibility: hidden;
@@ -788,35 +788,10 @@ code, pre {
   transform: translate(-50%, -60%);
 }
 
-.back-to-top-label {
-  font-family: var(--font-heading);
-  font-size: 0.8rem;
-  font-weight: 800;
-  letter-spacing: -0.01em;
-  color: #0F172A;
-}
-
-.back-to-top-percentage {
-  font-family: var(--font-body);
-  font-size: 0.74rem;
-  font-weight: 700;
-  color: var(--prussian-blue);
-  background: #EFF6FF;
-  padding: 2px 7px;
-  border-radius: 9999px;
-  border: 1px solid #DBEAFE;
-  font-variant-numeric: tabular-nums;
-}
-
 @media (max-width: 640px) {
   .back-to-top-control {
     bottom: 20px;
     right: 16px;
-    padding: 5px;
-  }
-  .back-to-top-label,
-  .back-to-top-percentage {
-    display: none;
   }
 }
 

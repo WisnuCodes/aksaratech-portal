@@ -1,4 +1,5 @@
 import { PACKAGES } from "./catalogData.js";
+import { ARTICLES } from "./articles.js";
 export const origin = "https://aksaratech-portal.vercel.app";
 
 export const pages = {
@@ -14,6 +15,10 @@ export const pages = {
   "/tentang": ["Tentang Kami | Aksara Tech", "Kenali layanan Aksara Tech untuk pengembangan aplikasi web, perancangan basis data, dan dokumentasi teknis."],
   "/alur-sop": ["Alur Kerja dan Revisi Proyek | Aksara Tech", "Pelajari proses pemesanan, penawaran, revisi, dan serah terima kode sumber."],
   "/eksklusi-server": ["Hosting dan Domain | Aksara Tech", "Pahami layanan server, domain, dan hosting yang dikelola sendiri oleh pemilik website."],
+  "/artikel": ["Artikel dan Tips | Aksara Tech", "Baca tips menyusun anggaran website, memilih jenis website bisnis, dan menyiapkan aplikasi untuk skripsi."],
+  ...Object.fromEntries(ARTICLES.map(article => ["/artikel/" + article.slug, [
+    article.title + " | Aksara Tech", article.description
+  ]])),
   "/faq": ["Pertanyaan Umum | Aksara Tech", "Temukan jawaban tentang biaya proyek, revisi, garansi, waktu pengerjaan, dan pembayaran."],
   "/ketentuan": ["Ketentuan Layanan dan Privasi | Aksara Tech", "Baca ketentuan pengerjaan, kepemilikan kode sumber, privasi data, dan garansi proyek."],
   "/pesan": ["Mulai Proyek | Aksara Tech", "Susun kebutuhan proyek, pilih fitur dan preferensi desain, lalu tinjau ringkasan sebelum membuka WhatsApp."]
@@ -26,6 +31,7 @@ export function metadata(path) {
     ? "Terjadi kesalahan"
     : "404 · Halaman tidak ditemukan";
   const [title, description] = page || [errorTitle + " | Aksara Tech", errorTitle];
+  const article = ARTICLES.find(item => path === "/artikel/" + item.slug);
   return {
     title, description,
     canonical: origin + path,
@@ -33,8 +39,9 @@ export function metadata(path) {
     robots: page ? "index,follow" : "noindex,nofollow",
     schema: JSON.stringify({
       "@context": "https://schema.org",
-      "@type": path === "/tentang" ? "AboutPage" : "WebPage",
+      "@type": article ? "Article" : path === "/tentang" ? "AboutPage" : "WebPage",
       name: title, description, url: origin + path,
+      ...article && { headline: article.title, datePublished: article.date, inLanguage: "id-ID" },
       isPartOf: { "@type": "WebSite", name: "Aksara Tech", url: origin + "/" },
       publisher: { "@type": "Organization", name: "Aksara Tech", url: origin + "/", logo: origin + "/brand-icon.png" }
     })

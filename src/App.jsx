@@ -1,4 +1,5 @@
 import { PACKAGES } from "./data/catalogData";
+import { ARTICLES } from "./data/articles";
 import { pages, metadata } from "./data/seo";
 import PageSkeleton from './components/common/PageSkeleton';
 import Toast from "./components/common/Toast";
@@ -24,6 +25,8 @@ const PackagesPage = lazy(() => import('./pages/PackagesPage'));
 const ServerExclusionPage = lazy(() => import('./pages/ServerExclusionPage'));
 const WorkflowPage = lazy(() => import('./pages/WorkflowPage'));
 const OrderBriefPage = lazy(() => import('./pages/OrderBriefPage'));
+const ArticlesPage = lazy(() => import("./pages/ArticlesPage"));
+const ArticlePage = lazy(() => import("./pages/ArticlePage"));
 const FAQPage = lazy(() => import('./pages/FAQPage'));
 const TermsPrivacyPage = lazy(() => import('./pages/TermsPrivacyPage'));
 const ErrorPage = lazy(() => import('./pages/ErrorPage'));
@@ -133,6 +136,9 @@ function AppContent() {
             <Route path="/alur-sop" element={<WorkflowPage />} />
             <Route path="/pesan" element={<OrderBriefPage preselectedPackageId={selectedPackageId} />} />
             <Route path="/lacak" element={<Navigate to="/pesan" replace />} />
+            <Route path="/artikel" element={<ArticlesPage/>}/>
+            {ARTICLES.map(article => <Route key={article.slug} path={"/artikel/" + article.slug}
+              element={<ArticlePage article={article}/>}/>)}
             <Route path="/faq" element={<FAQPage />} />
             <Route path="/ketentuan" element={<TermsPrivacyPage />} />
             <Route path="/error" element={<ErrorPage defaultCode={404} />} />

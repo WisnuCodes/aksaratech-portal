@@ -4,7 +4,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { NavLink, useLocation } from "react-router-dom";
 import {
   Home, Packages, Workflow, Portfolio, Simulation, OrderGuide, Glossary,
-  About, Questions, Hosting, Terms, NavMark
+  About, Questions, Hosting, Terms, Articles, NavMark
 } from "../molecules/NavIcons";
 import WhatsAppIcon from "../atoms/WhatsAppIcon";
 import { BUSINESS_INFO } from "../../data/catalogData";
@@ -17,14 +17,20 @@ const primary = [
   ["/portofolio", "Portofolio", Portfolio],
   ["/simulasi", "Simulasi", Simulation],
 ];
-const help = [
-  ["/panduan", "Panduan pemesanan", OrderGuide, "Siapkan materi dan kirim brief"],
-  ["/glosarium", "Glosarium teknis", Glossary, "Arti istilah dalam paket layanan"],
-  ["/tentang", "Tentang kami", About, "Profil dan layanan Aksara Tech"],
-  ["/faq", "Pertanyaan umum", Questions, "Biaya, waktu pengerjaan, dan revisi"],
-  ["/eksklusi-server", "Hosting dan server", Hosting, "Batas layanan dan biaya hosting"],
-  ["/ketentuan", "Ketentuan layanan", Terms, "Hak cipta, garansi, dan privasi data"]
+const helpGroups = [
+  ["Persiapan proyek", [
+    ["/panduan", "Panduan pemesanan", OrderGuide, "Siapkan materi dan kirim brief"],
+    ["/artikel", "Artikel dan tips", Articles, "Anggaran, jenis website, dan skripsi"],
+    ["/glosarium", "Glosarium teknis", Glossary, "Arti istilah dalam paket layanan"],
+    ["/faq", "Pertanyaan umum", Questions, "Biaya, waktu pengerjaan, dan revisi"],
+  ]],
+  ["Tentang layanan", [
+    ["/tentang", "Tentang kami", About, "Profil dan layanan Aksara Tech"],
+    ["/eksklusi-server", "Hosting dan server", Hosting, "Batas layanan dan biaya hosting"],
+    ["/ketentuan", "Ketentuan layanan", Terms, "Hak cipta, garansi, dan privasi data"],
+  ]],
 ];
+const help = helpGroups.flatMap(([, items]) => items);
 const contactUrl = "https://wa.me/" + BUSINESS_INFO.waNumber + "?text=" +
   encodeURIComponent("Halo Aksara Tech, saya ingin berkonsultasi mengenai proyek website.");
 
@@ -45,6 +51,7 @@ const shortcuts = {
   "/panduan": ["/pesan", "Isi brief"],
   "/glosarium": ["#cari-istilah", "Cari istilah"],
   "/faq": ["#cari-faq", "Cari FAQ"],
+  "/artikel": ["/paket", "Lihat paket"],
   "/alur-sop": ["#revisi", "Revisi"],
   "/tentang": ["/paket", "Paket"],
   "/ketentuan": ["/faq", "FAQ"],
@@ -179,12 +186,16 @@ export default function Navbar() {
             <summary>Bantuan <NavMark name="down"/></summary>
             <div className="site-help">
               <div className="site-help-list">
-                {help.map(([path, label, Icon, description]) => (
-                  <NavLink key={path} to={path} onClick={navigate}>
-                    <span className="site-help-icon"><Icon/></span>
-                    <span>{label}<small>{description}</small></span>
-                    <NavMark name="next"/>
-                  </NavLink>
+                {helpGroups.map(([title, items], index) => (
+                  <div key={title} role="group" aria-labelledby={"bantuan-" + index}>
+                    <p id={"bantuan-" + index}>{title}</p>
+                    {items.map(([path, label, Icon, description]) => (
+                      <NavLink key={path} to={path} onClick={navigate}>
+                        <Icon/>
+                        <span>{label}<small>{description}</small></span>
+                      </NavLink>
+                    ))}
+                  </div>
                 ))}
               </div>
             </div>

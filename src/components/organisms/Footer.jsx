@@ -37,6 +37,7 @@ export default function Footer() {
             <Link to="/tentang">Tentang kami</Link>
             <Link to="/panduan">Panduan pemesanan</Link>
             <Link to="/glosarium">Glosarium teknis</Link>
+            <Link to="/artikel">Artikel dan tips</Link>
             <Link to="/faq">Pertanyaan umum</Link>
             <Link to="/eksklusi-server">Hosting dan server</Link>
             <Link to="/ketentuan">Ketentuan dan privasi</Link>

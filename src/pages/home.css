@@ -65,8 +65,29 @@
   letter-spacing: -.046em;
 }
 .studio-intro h1 span {display: block; color: var(--prussian-blue)}
+.hero-mark {position: relative; display: inline-block; font-style: normal; white-space: nowrap}
+.hero-mark svg {
+  position: absolute;
+  left: -2%;
+  bottom: -.2em;
+  z-index: -1;
+  width: 104%;
+  height: .38em;
+  overflow: visible;
+}
+.hero-mark path {fill: none; stroke: #ffca32; stroke-width: 7; stroke-linecap: round}
+.hero-mark path + path {stroke-width: 5; opacity: .7}
+.studio-intro h1 {isolation: isolate}
+.studio-intro p strong {color: var(--ink); font-weight: 600}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-mark path {stroke-dasharray: 1; animation: hero-mark .7s .35s cubic-bezier(.65,0,.35,1) both}
+  .hero-mark path + path {animation-delay: .7s; animation-duration: .5s}
+  /* Hold the stroke while the logo intro covers the page, so visitors see it drawn. */
+  body:has(#studio-intro:not([hidden])) .hero-mark path {animation-play-state: paused}
+  @keyframes hero-mark {from {stroke-dashoffset: 1}}
+}
 .studio-intro p {
-  margin: 20px 0 28px;
+  margin: 22px 0 32px;
   max-width: 49ch;
   font-size: clamp(1rem,1.28vw,1.125rem);
   line-height: 1.62;
@@ -77,8 +98,8 @@
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   list-style: none;
-  padding-block: var(--space-3);
-  border-top: 1px solid #cfddf0;
+  padding-block: var(--space-3) calc(var(--space-3) + 4px);
+  border-top: 1px solid #d6e2f3;
 }
 .studio-terms li {
   display: flex;
@@ -86,14 +107,14 @@
   justify-content: center;
   gap: 12px;
   padding-inline: 12px;
-  font-size: clamp(.875rem, 1.16vw, 1rem);
+  font-size: clamp(.9rem, 1.2vw, 1.05rem);
   line-height: 1.45;
   font-weight: 500;
-  color: #405371;
+  color: #4a5c7a;
 }
-.studio-terms strong {color: var(--ink); font-weight: 650; white-space: nowrap}
-.studio-terms svg {width:20px; height:20px; color:var(--prussian-blue); flex:none}
-.studio-terms li + li {border-left: 1px solid #cfddf0}
+.studio-terms strong {color: var(--ink); font-weight: 700; white-space: nowrap}
+.studio-terms svg {width:22px; height:22px; color:var(--prussian-blue); flex:none}
+.studio-terms li + li {border-left: 1px solid #d6e2f3}
 @media (max-width: 980px) {
   .studio-terms {grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--space-3)}
   .studio-terms li {justify-content: flex-start; padding-inline: 0; gap: var(--space-1)}
@@ -255,12 +276,14 @@
 .story-controls {display: flex; align-items: center; gap: var(--space-2); margin-top: var(--space-3); font-variant-numeric: tabular-nums}
 .story-controls button {width: 44px; border-radius: 50%}
 .story-controls button:hover {background: #244574}
-.process-line {display: grid; grid-template-columns: repeat(4,1fr)}
-.process-line li {position: relative; padding-right: 26px}
-.process-line li::before {content: ""; position: absolute; top: 22px; left: 54px; right: 10px; height: 1px; background: #b0c7ed}
-.process-line li:last-child::before {display: none}
-.process-line span {display: grid; place-items: center; width: 44px; height: 44px; background: #e8f0ff; border-radius: 50%; color: var(--prussian-blue); font-weight: 650}
+.process-line {display: grid; grid-template-columns: repeat(4,1fr); gap: var(--space-3)}
+.process-line svg {display: block; width: 100%; height: auto; padding: 14px 10px; border-radius: 18px; background: #edf3ff}
 .process-line h3 {margin-top: var(--space-3); color: var(--ink)}
+.process-line p {margin-top: var(--space-1)}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .process-line svg > g {transition: translate .3s ease-out}
+  .process-line li:hover svg > g {translate: 0 -5px}
+}
 .split-band a {margin-top: var(--space-2)}
 .studio-filter {display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); margin: 28px 0; border-bottom: 1px solid var(--border-subtle)}
 .studio-filter button {border-bottom: 2px solid transparent; color: #465977; padding-inline: 4px}
@@ -270,8 +293,7 @@
 
 @media(max-width: 940px) {
   .split-band, .benefit-layout {gap: var(--space-4); grid-template-columns: 1fr 1.6fr}
-  .process-line {grid-template-columns: repeat(2,1fr); row-gap: var(--space-4)}
-  .process-line li:nth-child(2)::before {display: none}
+  .process-line {grid-template-columns: repeat(2,1fr); row-gap: var(--space-5)}
 }
 @media(max-width: 760px) {
   .split-band, .benefit-layout {grid-template-columns: 1fr; gap: var(--space-3)}
@@ -288,11 +310,8 @@
   .split-band a {margin-top: var(--space-1)}
 }
 @media(max-width: 560px) {
-  .process-line {grid-template-columns: 1fr; row-gap: 0}
-  .process-line li {padding: 8px 0 28px 60px}
-  .process-line span {position: absolute; left: 0; top: 0}
-  .process-line li:not(:last-child)::before {display: block; left: 22px; top: 52px; bottom: 8px; height: auto; width: 1px}
-  .process-line h3 {margin: 0}
+  .process-line {grid-template-columns: 1fr; row-gap: var(--space-4)}
+  .process-line h3 {margin-top: var(--space-2)}
   .studio-filter {display: grid; grid-template-columns: 1fr 1fr}
 }
 
@@ -300,7 +319,7 @@
 .hero-devices {
   display:flex;
   margin-top:4px;
-  border-bottom:1px solid #c8d9f4;
+  border-bottom:1px solid #d6e2f3;
 }
 .hero-devices button {
   display:flex;
@@ -312,18 +331,19 @@
   border:0;
   border-bottom:2px solid transparent;
   margin-bottom:-1px;
+  border-radius:8px 8px 0 0;
   color:#405676;
   font:600 .9rem var(--font-body);
   background:transparent;
   cursor:pointer;
 }
-.hero-devices button:hover {color:var(--prussian-blue)}
+.hero-devices button:hover {color:var(--prussian-blue); background:#ffffff8c}
 .hero-devices button[aria-pressed=true] {border-color:currentColor;color:var(--prussian-blue)}
 @media(max-width:380px) {
   .hero-devices button {gap:4px;padding:0 8px}
 }
 @media(prefers-reduced-motion:no-preference) {
-  .hero-devices button {transition:border-color .2s,color .2s}
+  .hero-devices button {transition:border-color .2s,color .2s,background-color .2s}
   .system-art .phone-preview,.system-art .system-layer {animation:device-preview .32s ease-out}
   @keyframes device-preview {from {opacity:0;translate:0 6px}}
 }

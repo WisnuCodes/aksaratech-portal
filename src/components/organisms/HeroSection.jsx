@@ -131,8 +131,11 @@ export default function HeroSection() {
     <section id="beranda" className="studio-intro">
       <div className="container studio-grid">
         <div>
-          <h1>Aplikasi web <span>sesuai kebutuhan.</span></h1>
-          <p>Kelola bisnis atau proyek akademik Anda dengan aplikasi web yang mudah digunakan di ponsel dan desktop.</p>
+          <h1>Aplikasi web <span>sesuai <em className="hero-mark">kebutuhan<svg viewBox="0 0 300 26" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M5 17C70 7 160 5 295 12" pathLength="1"/>
+            <path d="M48 22C120 15 205 14 262 18" pathLength="1"/>
+          </svg></em>.</span></h1>
+          <p>Kelola <strong>bisnis</strong> atau <strong>proyek akademik</strong> Anda dengan aplikasi web yang mudah digunakan di ponsel dan desktop.</p>
           <div className="studio-actions">
             <Link data-action="primary" to="/pesan">Mulai proyek <ArrowUpRight size={17}/></Link>
             <a data-action="contact" href={`https://wa.me/${BUSINESS_INFO.waNumber}?text=Halo%20Aksara%20Tech,%20saya%20ingin%20konsultasi%20proyek.`} target="_blank" rel="noopener noreferrer"><WhatsAppIcon/> Konsultasi WhatsApp</a>

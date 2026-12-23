@@ -13,7 +13,8 @@
 
   # Static metadata for public routes
   RewriteRule ^paket/(landing-page|umkm-katalog|company-profile|e-commerce|skripsi-akademik|tugas-kuliah-harian)/?$ /paket-$1.html [L]
-  RewriteRule ^(paket|portofolio|simulasi|panduan|glosarium|tentang|alur-sop|eksklusi-server|faq|ketentuan|pesan|404|500|503)/?$ /$1.html [L]
+  RewriteRule ^artikel/(biaya-website-umkm|persiapan-aplikasi-skripsi|landing-page-atau-company-profile)/?$ /artikel-$1.html [L]
+  RewriteRule ^(paket|artikel|portofolio|simulasi|panduan|glosarium|tentang|alur-sop|eksklusi-server|faq|ketentuan|pesan|404|500|503)/?$ /$1.html [L]
   RewriteRule ^error(/.*)?$ /error.html [L]
 
   ErrorDocument 404 /404.html

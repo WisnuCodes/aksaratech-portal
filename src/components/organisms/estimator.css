@@ -526,10 +526,6 @@
 body:has(.estimator-section) .back-to-top-control {
   bottom: 20px;
   right: 8px;
-  padding: 5px;
-}
-body:has(.estimator-section) :is(.back-to-top-label, .back-to-top-percentage) {
-  display: none;
 }
 @media (min-width: 901px) and (max-width: 1240px) {
   .packages-page .estimator-section .container {

@@ -111,8 +111,6 @@ export default function ScrollEnhancements() {
           </div>
         </div>
 
-        <span className="back-to-top-label">Ke Atas</span>
-        <span className="back-to-top-percentage">{progressPercent}%</span>
       </button>
     </>
   );
