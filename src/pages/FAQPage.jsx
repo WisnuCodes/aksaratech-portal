@@ -172,7 +172,7 @@ export default function FAQPage() {
                     <span>{extra.length>0 && <small className="help-match"><Highlight text={extra.join(" · ")} words={words}/></small>}<Highlight text={faq.q} words={words}/></span><ChevronDown size={20}/>
                   </button>
                 </h3>
-                <div id={faq.id} hidden={!open}>{open && <Answer faq={faq} words={words}/>}</div>
+                <div id={faq.id} className="help-panel" data-open={open} inert={!open}><div><Answer faq={faq} words={words}/></div></div>
               </article>
             );
           })}

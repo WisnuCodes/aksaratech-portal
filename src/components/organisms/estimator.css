@@ -1,3 +1,6 @@
+.estimate-extras label:has(:disabled) {cursor: default}
+.estimate-extras label:has(:disabled) :is(span,strong) {color: #465977}
+.estimate-excluded {margin-bottom: var(--space-2); font-size: .92rem; line-height: 1.55; color: #465977}
 .estimator-section {
   padding-block: clamp(44px, 6vw, 88px);
   --estimate-muted: #485c79;
@@ -245,6 +248,8 @@
   border-radius: 14px;
   overflow: hidden;
 }
+.estimate-extras h4 {margin: 0; border-top: 1px solid var(--line); padding: var(--space-3) var(--space-2) var(--space-1); font-size: 1rem}
+.estimate-extras h4 small {font-weight: 400; color: #465977}
 .estimate-extras > div + div {
   border-top: 1px solid var(--line);
 }

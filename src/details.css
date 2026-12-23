@@ -159,7 +159,7 @@
 
 @media print {
   @page {margin:16mm}
-  .skip-main,.studio-notices,.back-to-top-control,.scroll-progress-line,.tech-hint {display:none !important}
+  .skip-main,.studio-notices,.back-to-top-control,.scroll-progress-line,.tech-hint,.share-actions {display:none !important}
   .app-layout:has(.paper-title),.studio-main:has(.paper-title),
   .packages-page .estimate-layout,.order-brief-card:has(.brief-review),
   .order-brief-card:has(.brief-review) .brief-fields {display:block !important; min-height:0 !important}
@@ -224,3 +224,10 @@
   @keyframes tip-in {from {opacity:0}}
 }
 @media print {.studio-notices,.term-tip,.tech-hint {display:none}}
+
+.share-actions {display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-1)}
+.share-actions > span {flex-basis:100%; font-size:.92rem; font-weight:600; color:var(--ink)}
+.article-body .share-actions {margin-top:var(--space-5); padding-top:var(--space-3); border-top:1px solid #d9e3f1}
+.article-body .share-actions > span {flex-basis:auto; margin-right:var(--space-1)}
+.receipt-actions .share-actions {margin-block:var(--space-2)}
+.receipt-actions .share-actions [data-action] {flex:1 1 0; font-size:.88rem; white-space:nowrap}

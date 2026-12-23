@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { PACKAGES } from "../data/catalogData";
+import { readEstimate } from "../utils/estimateLink";
 import InstantPriceEstimator from "../components/organisms/InstantPriceEstimator";
 import "./packages.css";
 import { ServiceIntro } from "./ServiceGuide";
@@ -42,8 +42,8 @@ function BudgetArtwork() {
 
 export default function SimulationPage({ onSelectPackage }) {
   const [params] = useSearchParams();
-  const [packageId, setPackageId] = useState(() =>
-    PACKAGES.find(pkg => pkg.id === params.get("paket"))?.id || "umkm-katalog");
+  const [initial] = useState(() => readEstimate(params));
+  const [packageId, setPackageId] = useState(initial.packageId);
   const [packageFilter, setPackageFilter] = useState("all");
   return (
     <div className="packages-page simulation-page">
@@ -55,7 +55,7 @@ export default function SimulationPage({ onSelectPackage }) {
           artwork={<BudgetArtwork/>}
         />
       </div>
-      <InstantPriceEstimator onSelectPackage={onSelectPackage} packageId={packageId}
+      <InstantPriceEstimator initial={initial} onSelectPackage={onSelectPackage} packageId={packageId}
         setPackageId={setPackageId} packageFilter={packageFilter} setPackageFilter={setPackageFilter}/>
     </div>
   );

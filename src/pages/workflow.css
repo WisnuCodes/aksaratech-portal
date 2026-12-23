@@ -15,6 +15,7 @@
 .service-guide p {line-height: 1.65; color: var(--muted); text-wrap: pretty}
 .service-guide :is(h1,h2) {letter-spacing: -.045em; line-height: 1.12}
 .service-guide :is(h1,h2) span, .flow-detail a, .flow-detail svg {color: var(--prussian-blue)}
+.flow-detail [data-action=primary] svg {color: inherit}
 .service-guide h2 {font-size: clamp(1.65rem,2.55vw,2.3rem)}
 .service-guide h3 {font-size: 1.18rem; font-weight: 650}
 .flow-intro {background: linear-gradient(108deg,#f7faff,#e7efff); border-bottom: 1px solid var(--line)}
@@ -52,7 +53,15 @@
   top: calc(50% + 27px);
   height: calc(100% - 54px);
   width: 2px;
-  background: var(--line);
+  background: linear-gradient(var(--prussian-blue),var(--prussian-blue)) no-repeat 0 0/100% 0, var(--line);
+  transition: background-size .3s ease-out;
+}
+.flow-rail li[data-done=true]::after {background-size: 100% 100%}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .flow-rail .reveal-step {--at: calc(var(--reveal-order,0) * 220ms)}
+  .flow-rail .reveal-step:not(.is-revealed) button > span:first-child {opacity: 0}
+  .flow-rail .reveal-step.is-revealed button > span:first-child {animation: reveal-dot .3s var(--at) ease-out backwards}
+  .flow-rail .reveal-step.is-revealed::after {animation: draw-down .26s calc(var(--at) + 140ms) ease-in-out backwards}
 }
 .flow-rail button {
   display: grid;

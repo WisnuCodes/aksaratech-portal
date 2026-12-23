@@ -32,7 +32,7 @@ function ArticlesArtwork() {
 
 export function ArticleCard({ article }) {
   return (
-    <li className="article-card">
+    <li className="article-card reveal-item">
       <small>{article.category}</small>
       <h3><Link to={"/artikel/" + article.slug}>{article.title}</Link></h3>
       <p>{article.description}</p>

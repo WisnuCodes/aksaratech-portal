@@ -3,6 +3,7 @@ import { ArrowUpRight, ChevronRight } from "../components/atoms/StudioIcons";
 import { ARTICLES, formatArticleDate } from "../data/articles";
 import { PACKAGES } from "../data/catalogData";
 import { formatRupiah, formatWorkdays } from "../utils/displayFormat";
+import ShareActions from "../components/molecules/ShareActions";
 import ServiceGuide from "./ServiceGuide";
 import { ArticleCard } from "./ArticlesPage";
 import "./articles.css";
@@ -26,6 +27,7 @@ export default function ArticlePage({ article }) {
             {block.p?.map(text => <p key={text}>{text}</p>)}
             {block.list && <ul>{block.list.map(text => <li key={text}>{text}</li>)}</ul>}
           </section>)}
+          <ShareActions label="Bagikan artikel" text={article.title} path={"/artikel/" + article.slug}/>
         </article>
         <aside className="article-aside">
           <nav aria-labelledby="isi-artikel">

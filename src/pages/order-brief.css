@@ -119,7 +119,7 @@
 .brief-field small, .brief-choice small {color: var(--muted); font-size: .85rem; font-weight: 400; line-height: 1.5}
 .brief-fields [role=alert] {color: #bd2340}
 .brief-field > input[aria-invalid=true], .brief-phone:has([aria-invalid=true]) {border-color: #bd2340}
-.brief-grid .brief-choice {
+.brief-fields .brief-choice {
   align-items: start;
   text-align: left;
   border: 1px solid var(--line);
@@ -129,6 +129,9 @@
 .brief-choice b, .brief-choice small {display: block; margin-top: var(--space-1)}
 .brief-choice b {color: var(--prussian-blue)}
 .brief-choice:hover, .brief-choice[aria-pressed=true] {border-color: var(--prussian-blue); background: #f0f6ff}
+.app-layout .brief-choice:disabled {opacity: 1; cursor: default; color: var(--muted); border: 1px dashed #afbfda; background: #f6f8fc}
+.brief-choice:disabled b {color: inherit}
+.brief-fields h3 {margin: var(--space-1) 0 0; font-size: 1.05rem}
 .choice-mark {display: grid; place-items: center; width: 20px; height: 20px; flex: none; border-radius: 6px; border: 1px solid #afbfda}
 .brief-choice[aria-pressed=true] .choice-mark {color: #fbfcff; background: var(--prussian-blue); border-color: transparent}
 .brief-actions {padding-top: 22px; border-top: 1px solid var(--line)}

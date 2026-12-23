@@ -46,40 +46,55 @@ export function generateInquiryId() {
   return `INQ-AT-${dateStr}-${randomStr}`;
 }
 
+const field = (label, value) => value && label + ": " + value;
+const section = (title, lines) => {
+  const filled = lines.filter(Boolean);
+  return filled.length > 0 && ["*" + title + "*", ...filled].join("\n");
+};
+
 export function createWhatsAppPayload(data, pkg, addons, costs) {
-  const phone = data.clientPhone.replace(/[\s-]/g, "").replace(/^(?:\+62|62|0)/, "");
-  const design = [describeDesign(data.designPreference), data.designReference].filter(Boolean).join(" · ");
+  const phone = data.clientPhone.replace(/\D/g, "").replace(/^(?:62|0)/, "").replace(/^(\d{3})(\d{4})(\d+)$/, "$1-$2-$3");
+  const materials = data.designReadiness && data.designReadiness[0] + data.designReadiness.slice(1).toLowerCase();
   const message = [
-    "Halo Aksara Tech, saya ingin meminta penawaran untuk proyek berikut.",
-    null,
-    "*" + data.projectTitle + "*",
-    "Referensi " + data.inquiryId,
-    "WhatsApp +62 " + phone,
-    data.clientEmail && "Email " + data.clientEmail,
-    "Kategori " + data.projectCategory,
-    data.projectGoal && "Tujuan — " + data.projectGoal,
-    null,
-    "*Kebutuhan proyek*",
-    ...data.functionalFeatures.map(feature => "• " + feature),
-    data.customFeatures && "Fitur lain — " + data.customFeatures,
-    data.customModuleRequest && "Modul khusus — " + data.customModuleRequest,
-    data.designReadiness && "Materi — " + data.designReadiness,
-    design && "Referensi desain — " + design,
-    data.assetDriveUrl && "Tautan materi — " + data.assetDriveUrl,
-    data.specialNotes && "Catatan — " + data.specialNotes,
-    null,
-    "*Estimasi biaya dan waktu*",
-    pkg.name + " · " + formatRupiah(pkg.minPrice),
-    ...addons.map(item => "• " + item.name + " · " + formatRupiah(item.minPrice)),
-    data.budget && "Anggaran " + formatRupiah(data.budget),
-    "Total " + formatRupiah(costs.minPrice),
-    "DP 50% " + formatRupiah(costs.dpMin),
-    "Pelunasan " + formatRupiah(costs.minPrice - costs.dpMin),
-    "Pengerjaan " + formatWorkdays(costs.minDays, costs.maxDays),
-    null,
-    "Saya memahami batas 3 putaran revisi dan garansi perbaikan bug selama 7 hari kalender setelah serah terima. Hosting dan domain terpisah.",
-    "Mohon konfirmasi cakupan, biaya akhir, dan jadwal pengerjaan. Terima kasih."
-  ].filter(line => line === null || Boolean(line)).join("\n");
+    "*PERMINTAAN PENAWARAN PROYEK*\nNo. " + data.inquiryId,
+    "Halo Aksara Tech, saya ingin meminta penawaran resmi untuk proyek berikut.",
+    section("DATA PROYEK", [
+      field("Nama proyek", data.projectTitle),
+      field("Jenis paket", pkg.name),
+      field("Digunakan untuk", data.projectCategory),
+      field("Tujuan", data.projectGoal),
+      field("WhatsApp", "+62 " + phone),
+      field("Email", data.clientEmail)
+    ]),
+    section("FITUR DALAM PAKET", data.functionalFeatures.map(feature => "- " + feature)),
+    section("KEBUTUHAN KHUSUS", [
+      field("Detail fitur", data.customFeatures),
+      field("Fitur di luar paket", data.customModuleRequest),
+      field("Materi", materials),
+      field("Tautan materi", data.assetDriveUrl),
+      field("Gaya desain", describeDesign(data.designPreference)),
+      field("Referensi desain", data.designReference),
+      field("Catatan", data.specialNotes)
+    ]),
+    section("RINCIAN BIAYA", [
+      "Paket utama",
+      "- " + pkg.name + ": " + formatRupiah(pkg.minPrice),
+      addons.length > 0 && "\nLayanan tambahan",
+      ...addons.map(item => "- " + item.name + ": " + formatRupiah(item.minPrice)),
+      "\n*Total estimasi: " + formatRupiah(costs.minPrice) + "*",
+      field("DP 50%", formatRupiah(costs.dpMin)),
+      field("Pelunasan 50%", formatRupiah(costs.minPrice - costs.dpMin)),
+      field("Anggaran saya", data.budget && formatRupiah(data.budget)),
+      field("Waktu pengerjaan", formatWorkdays(costs.minDays, costs.maxDays))
+    ]),
+    section("KETENTUAN YANG SAYA SETUJUI", [
+      "- Revisi maksimal 3 kali",
+      "- DP tidak dapat dikembalikan setelah pengerjaan kode dimulai",
+      "- Garansi perbaikan bug 7 hari kalender setelah serah terima",
+      "- Biaya hosting dan domain terpisah"
+    ]),
+    "Mohon konfirmasi cakupan pekerjaan, biaya akhir, dan jadwal mulai. Terima kasih."
+  ].filter(Boolean).join("\n\n");
 
   return "https://wa.me/" + BUSINESS_INFO.waNumber + "?text=" + encodeURIComponent(message);
 }

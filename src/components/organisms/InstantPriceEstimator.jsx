@@ -2,21 +2,24 @@ import TechHint from "../molecules/TechHint";
 import { formatWorkdays } from "../../utils/displayFormat";
 import AnimatedPrice from "../molecules/AnimatedPrice";
 import { notify } from "../../utils/notify";
-import { useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { ArrowDown, ArrowUpRight, Printer, Check, Clock, Building, Send, ShoppingCart, Terminal, FileText, LayoutGrid, RotateCcw, X } from "../atoms/StudioIcons";
 import WhatsAppIcon from "../atoms/WhatsAppIcon";
-import { PACKAGES, ADDONS, BUSINESS_INFO } from "../../data/catalogData";
+import { coveredAddons, fitAddons, lacksDatabase, packageAddons } from "../../utils/packageScope";
+import { PACKAGES, BUSINESS_INFO } from "../../data/catalogData";
 import { formatRupiah } from "../../utils/documentEngine";
-import { estimateProject } from "../../utils/projectEstimate";
+import { addonTime, estimateProject } from "../../utils/projectEstimate";
+import { DEFAULT_PACKAGE, estimateQuery, showInAddress } from "../../utils/estimateLink";
+import ShareActions from "../molecules/ShareActions";
 import AddonQuantity from "../molecules/AddonQuantity";
+import AddonScope from "../molecules/AddonScope";
 import BudgetPlanner, { Balance } from "./BudgetPlanner";
 import "./estimator.css";
 
 const packageTypes = { all: "Semua", business: "Bisnis", academic: "Akademik" };
 const addonTypes = { all: "Semua", Feature: "Fitur", Document: "Dokumen", Maintenance: "Pemeliharaan" };
 const packageIcons = [Send, LayoutGrid, Building, ShoppingCart, FileText, Terminal];
-const initialPackage = "umkm-katalog";
 
 function Filters({ label, options, active, select }) {
   return (
@@ -29,24 +32,38 @@ function Filters({ label, options, active, select }) {
 }
 
 export default function InstantPriceEstimator({
-  onSelectPackage, packageId, setPackageId, packageFilter, setPackageFilter
+  initial, onSelectPackage, packageId, setPackageId, packageFilter, setPackageFilter
 }) {
   const navigate = useNavigate();
-  const [addonIds, setAddonIds] = useState([]);
-  const [quantities, setQuantities] = useState({});
+  const [chosenIds, setAddonIds] = useState(initial.addonIds);
+  const [quantities, setQuantities] = useState(initial.quantities);
   const [addonFilter, setAddonFilter] = useState("all");
   const [storageError, setStorageError] = useState(false);
-  const [budget,setBudget] = useState(350000);
-  const [planning,setPlanning] = useState(false);
+  const [budget,setBudget] = useState(initial.budget ?? 350000);
+  const [planning,setPlanning] = useState(initial.budget !== null);
 
   const pkg = PACKAGES.find(item => item.id === packageId);
   const packages = PACKAGES.filter(item =>
     packageFilter === "all" || (item.number <= 4 ? "business" : "academic") === packageFilter
   );
-  const extras = ADDONS.filter(item => addonFilter === "all" || item.type === addonFilter);
+  const { common, others } = packageAddons(pkg);
+  const available = [...common, ...others];
+  const addonIds = fitAddons(pkg, chosenIds);
+  const excluded = coveredAddons(pkg, chosenIds);
+  const types = Object.fromEntries(Object.entries(addonTypes).filter(([key]) =>
+    key === "all" || available.some(item => item.type === key)));
+  const activeType = types[addonFilter] ? addonFilter : "all";
+  const extras = available.filter(item => activeType === "all" || item.type === activeType);
+  const firstOther = extras.find(item => others.includes(item));
   const { addons, minPrice, dpMin, minDays, maxDays } = estimateProject(pkg, addonIds, quantities);
   const total = formatRupiah(minPrice);
   const duration = formatWorkdays(minDays, maxDays);
+
+  const query = estimateQuery(packageId, addonIds, quantities, planning ? budget : null);
+
+  useEffect(() => {
+    showInAddress(query === "?paket=" + DEFAULT_PACKAGE ? "" : query);
+  }, [query]);
 
   function toggle(id) {
     setAddonIds(ids => ids.includes(id) ? ids.filter(value => value !== id) : [...ids,id]);
@@ -56,7 +73,7 @@ export default function InstantPriceEstimator({
     notify("Simulasi diatur ulang.");
     setBudget(350000);
     setPlanning(false);
-    setPackageId(initialPackage);
+    setPackageId(DEFAULT_PACKAGE);
     setAddonIds([]);
     setQuantities({});
     setPackageFilter("all");
@@ -74,6 +91,7 @@ export default function InstantPriceEstimator({
       "DP 50% " + formatRupiah(dpMin),
       "Pelunasan " + formatRupiah(minPrice - dpMin),
       "Waktu pengerjaan " + duration,
+      "Simulasi " + window.location.origin + "/simulasi" + query,
       "Apakah jadwal pengerjaan tersedia?"
     ].join("\n");
     window.open("https://wa.me/" + BUSINESS_INFO.waNumber + "?text=" + encodeURIComponent(message), "_blank", "noopener,noreferrer");
@@ -128,21 +146,27 @@ export default function InstantPriceEstimator({
             </div>
             <div className="estimate-step">
               <h3><span>2</span>Layanan tambahan <small>Opsional</small></h3>
-              <Filters label="Kategori tambahan simulasi" options={addonTypes} active={addonFilter} select={setAddonFilter}/>
+              <Filters label="Kategori tambahan simulasi" options={types} active={activeType} select={setAddonFilter}/>
             </div>
+            <AddonScope pkg={pkg}/>
+            {excluded.length > 0 && <p className="estimate-excluded" role="status">Tidak dihitung karena sudah termasuk dalam paket {pkg.shortName}: {excluded.join(", ")}.</p>}
             <div className="estimate-extras">
               {extras.map(item => {
                 const selected = addons.find(extra => extra.id === item.id);
+                const locked = lacksDatabase(pkg, item, addonIds);
                 return (
-                  <div key={item.id}>
+                  <Fragment key={item.id}>
+                  {item === firstOther && <h4>Pilihan lain <small>Jarang dipakai di paket {pkg.shortName}, tetapi tetap bisa ditambahkan.</small></h4>}
+                  <div>
                     <label>
-                      <input type="checkbox" checked={!!selected} onChange={() => toggle(item.id)}/>
-                      <span>{item.name}<small>{item.description}</small></span>
+                      <input type="checkbox" checked={!!selected} disabled={locked} onChange={() => toggle(item.id)}/>
+                      <span>{item.name}<small>{locked ? "Perlu database. Pilih Integrasi Database MySQL & CRUD dulu." : item.description + " " + addonTime(item.id)}</small></span>
                       <strong>{item.priceDisplay}</strong>
                     </label>
                     <TechHint term={item.id}/>
                     {selected && <AddonQuantity item={selected} onChange={count => setQuantities(prev => ({...prev,[item.id]:count}))}/>}
                   </div>
+                  </Fragment>
                 );
               })}
             </div>
@@ -186,6 +210,8 @@ export default function InstantPriceEstimator({
               <button type="button" data-action="primary" className="estimate-order" onClick={proceed}>Lanjut ke formulir <ArrowUpRight size={18}/></button>
               <button type="button" data-action="contact" className="estimate-wa" onClick={consult}><WhatsAppIcon/>Konsultasi WhatsApp</button>
               {storageError && <p role="alert">Pilihan belum tersimpan. Izinkan penyimpanan di browser atau konsultasikan rincian lewat WhatsApp.</p>}
+              <ShareActions label="Bagikan estimasi" path={"/simulasi" + query}
+                text={"Estimasi " + pkg.shortName + " di Aksara Tech: " + total + ", " + duration + "."}/>
               <p>Biaya akhir mengikuti surat penawaran Aksara Tech.</p>
             </div>
           </aside>

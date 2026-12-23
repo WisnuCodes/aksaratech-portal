@@ -1,13 +1,18 @@
 ﻿import TechHint from "../components/molecules/TechHint";
-import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useEffect, useRef, useState } from 'react';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { PACKAGES, ADDONS } from '../data/catalogData';
+import { addonTime } from '../utils/projectEstimate';
 import { formatPriceRange, formatWorkdays } from "../utils/displayFormat";
-import { Clock, CheckCircle2, ChevronRight, LayoutGrid, List, ArrowUpRight, Calculator, ArrowDown } from '../components/atoms/StudioIcons';
+import { Clock, CheckCircle2, ChevronRight, LayoutGrid, List, ArrowUpRight, Calculator, ArrowDown, X } from '../components/atoms/StudioIcons';
+import ShareActions from '../components/molecules/ShareActions';
+import { compareQuery, readComparison, showInAddress } from '../utils/estimateLink';
+import { glide } from '../utils/motion';
 import PackagePreview from './PackagePreview';
 import './packages.css';
 
 const categories = {ALL:"Semua", BUSINESS:"Bisnis", ACADEMIC:"Akademik"};
+const packageNames = (key, id) => PACKAGES.filter(pkg => pkg[key].includes(id)).map(pkg => pkg.shortName).join(", ");
 const addonTypes = {All:"Semua", Document:"Dokumen", Feature:"Fitur", Maintenance:"Pemeliharaan"};
 const goals = {
   1: "Mempromosikan satu produk atau acara",
@@ -32,11 +37,25 @@ export default function PackagesPage({ onSelectPackage }) {
   const [activeAddonFilter, setActiveAddonFilter] = useState('All');
   const [viewMode, setViewMode] = useState('grid'); // 'grid' | 'list'
 
-  const [selected, setSelected] = useState([]);
+  const [params] = useSearchParams();
+  const [selected, setSelected] = useState(() => readComparison(params));
+  const results = useRef(null);
+  // Cards enter one by one on the first view; after that, filters move them instead.
+  const [rearranged, setRearranged] = useState(false);
   const [goal, setGoal] = useState("");
   const recommended = PACKAGES.find(pkg => pkg.id === goal);
   const comparing = selected.length >= 2;
   const columns = comparing ? PACKAGES.filter(p=>selected.includes(p.id)) : PACKAGES;
+
+  const query = compareQuery(PACKAGES.map(pkg => pkg.id).filter(id => selected.includes(id)));
+  useEffect(() => showInAddress(query), [query]);
+
+  function rearrange(update) {
+    glide(results.current, () => {
+      setRearranged(true);
+      update();
+    });
+  }
 
   function toggleCompare(id) {
     setSelected(ids=>ids.includes(id) ? ids.filter(item=>item!==id) : [...ids,id]);
@@ -160,13 +179,14 @@ export default function PackagesPage({ onSelectPackage }) {
         <div className="package-finder">
           <div>
             <label htmlFor="package-goal">Apa tujuan proyek Anda?</label>
-            <p role="status">{recommended ? <>Rekomendasi kami: <Link to={"/paket/"+goal}>{recommended.shortName}</Link> · <Link to={simulation}>Hitung biaya</Link></> : "Pilih tujuan untuk melihat paket yang paling sesuai."}</p>
+            <p role="status">{recommended ? <>Rekomendasi kami: <Link to={"/paket/"+goal}>{recommended.shortName}</Link> · <Link to={simulation}>Hitung biaya</Link></> : <>Pilih tujuan, atau <Link to="/#kuis-paket">jawab tiga pertanyaan</Link> untuk satu rekomendasi.</>}</p>
           </div>
           <select id="package-goal" value={goal} onChange={event => {
             const next = event.target.value;
-            setGoal(next);
-
-            setActiveCategoryFilter("ALL");
+            rearrange(() => {
+              setGoal(next);
+              setActiveCategoryFilter("ALL");
+            });
           }}>
             <option value="">Semua kebutuhan</option>
             {PACKAGES.map(pkg => <option key={pkg.id} value={pkg.id}>{goals[pkg.number]}</option>)}
@@ -175,10 +195,10 @@ export default function PackagesPage({ onSelectPackage }) {
         <div className="catalog-row catalog-toolbar">
           <div role="group" aria-label="Kategori paket">
             {Object.entries(categories).map(([key, label]) => (
-              <button key={key} aria-pressed={activeCategoryFilter === key} onClick={() => {
+              <button key={key} aria-pressed={activeCategoryFilter === key} onClick={() => rearrange(() => {
                 setActiveCategoryFilter(key);
                 if (recommended && !matches(recommended,key)) setGoal("");
-              }}>
+              })}>
                 {label} <small>{PACKAGES.filter(pkg => matches(pkg,key)).length}</small>
               </button>
             ))}
@@ -190,9 +210,9 @@ export default function PackagesPage({ onSelectPackage }) {
             ))}
           </div>
         </div>
-        <div className={`catalog-results catalog-${viewMode}`}>
+        <div ref={results} className={`catalog-results catalog-${viewMode}`}>
           {filteredPackages.map(pkg => (
-            <article key={pkg.id} data-recommended={goal===pkg.id}>
+            <article key={pkg.id} className={rearranged ? undefined : "reveal-item"} data-recommended={goal===pkg.id}>
               <div className="catalog-cover"><PackagePreview number={pkg.number}/></div>
               <div className="catalog-info">
                 <div className="catalog-meta">
@@ -219,9 +239,12 @@ export default function PackagesPage({ onSelectPackage }) {
           ))}
         </div>
         {selected.length>0 && <div className="compare-bar">
-          <span role="status">{selected.length} dari 3 paket dipilih</span>
+          <span role="status">{selected.length} dari 3 paket</span>
+          <ul>{PACKAGES.filter(pkg => selected.includes(pkg.id)).map(pkg => <li key={pkg.id}>
+            <button aria-label={"Hapus " + pkg.shortName + " dari perbandingan"} onClick={()=>toggleCompare(pkg.id)}>{pkg.shortName}<X size={15}/></button>
+          </li>)}</ul>
           <button onClick={()=>setSelected([])}>Atur ulang</button>
-          <a href="#perbandingan">{comparing ? "Lihat perbandingan" : "Pilih satu lagi"} <ArrowDown size={16}/></a>
+          <a href="#perbandingan">{comparing ? "Bandingkan" : "Pilih satu lagi"} <ArrowDown size={16}/></a>
         </div>}
       </section>
       <section id="perbandingan" className="catalog-section">
@@ -253,6 +276,8 @@ export default function PackagesPage({ onSelectPackage }) {
               )}</tr></tfoot>
             </table>
           </div>
+          {comparing && <ShareActions label="Bagikan perbandingan" path={"/paket" + query + "#perbandingan"}
+            text={"Perbandingan paket Aksara Tech: " + columns.map(pkg => pkg.shortName).join(", ") + "."}/>}
         </div>
       </section>
       <section className="catalog-section container">
@@ -262,9 +287,13 @@ export default function PackagesPage({ onSelectPackage }) {
             <button key={key} aria-pressed={activeAddonFilter===key} onClick={() => setActiveAddonFilter(key)}>{label}</button>
           )}
         </div>
+        <p className="addon-note">Semua tambahan bisa dipilih di paket mana pun, kecuali yang sudah termasuk. Setiap layanan mencantumkan paket yang paling cocok dan paket yang sudah mencakupnya.</p>
         {filteredAddons.map(addon => (
           <div className="catalog-addon" key={addon.id}>
-            <div><h3>{addon.name}<TechHint term={addon.id}/></h3><p>{addon.description}</p></div>
+            <div><h3>{addon.name}<TechHint term={addon.id}/></h3><p>{addon.description} {addonTime(addon.id)}</p>
+              <p><b>Paling cocok untuk</b> {packageNames("addonIds", addon.id)}</p>
+              {packageNames("includedAddonIds", addon.id) && <p><b>Sudah termasuk di</b> {packageNames("includedAddonIds", addon.id)}</p>}
+            </div>
             <strong>{addon.priceDisplay}</strong>
             <Link to="/pesan">Ajukan <ArrowUpRight size={17}/></Link>
           </div>

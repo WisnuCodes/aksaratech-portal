@@ -124,7 +124,7 @@ export default function WorkflowPage() {
       <section className="container flow-guide" aria-label="Tahapan proyek">
         <ol className="flow-rail">
           {stages.map((stage,i) => (
-            <li key={stage.label}>
+            <li key={stage.label} className="reveal-step" data-done={i < selected}>
               <button aria-pressed={selected === i} aria-controls="stage-details" onClick={() => setSelected(i)}>
                 <span>0{i+1}</span>
                 <span>{stage.label}<small>{stage.time}</small></span>

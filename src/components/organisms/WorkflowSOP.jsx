@@ -71,8 +71,11 @@ export default function WorkflowSOP() {
         </div>
         <ol className="process-line">
           {steps.map(([title, text], i) => (
-            <li key={title}>
-              <svg viewBox="0 0 220 130" aria-hidden="true">{art[i]}</svg>
+            <li key={title} className="reveal-step">
+              <svg className="process-link" viewBox="0 0 300 30" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M0 15C70-3 120-3 150 15s80 18 150 0"/>
+              </svg>
+              <svg className="process-art" viewBox="0 0 220 130" aria-hidden="true">{art[i]}</svg>
               <h3>{title}</h3>
               <p>{text}</p>
             </li>

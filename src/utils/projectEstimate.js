@@ -9,8 +9,14 @@ const extraDays = {
   "addon-payment-gateway": 2,
   "addon-auth-multi-role": 1,
   "addon-srs-sdd": 1,
-  "addon-maintenance-daily": 1
+  "addon-maintenance-daily": 1,
+  "addon-blog": 1,
+  "addon-shipping-cost": 1
 };
+
+export const addonTime = id => extraDays[id]
+  ? (id === "addon-maintenance-daily" ? "Setiap hari pemeliharaan menambah " : "Menambah ") + extraDays[id] + " hari kerja."
+  : "Tidak menambah hari kerja.";
 
 export function estimateProject(pkg, ids, quantities = {}) {
   let minPrice = pkg.minPrice;

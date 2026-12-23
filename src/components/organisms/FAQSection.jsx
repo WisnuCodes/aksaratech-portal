@@ -17,11 +17,11 @@ export default function FAQSection() {
           {featured.map(faq => (
             <details key={faq.id} name="studio-faq">
               <summary>{faq.q}<ChevronDown/></summary>
-              {faq.id === "faq-hosting" ? (
+              <div>{faq.id === "faq-hosting" ? (
                 <p>Tidak. Anda mengelola domain, hosting, dan publikasi situs sendiri.{" "}
                   <Link to="/eksklusi-server">Lihat rincian layanan <ArrowUpRight/></Link>
                 </p>
-              ) : <p>{faq.a}</p>}
+              ) : <p>{faq.a}</p>}</div>
             </details>
           ))}
         </div>

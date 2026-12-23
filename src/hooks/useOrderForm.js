@@ -1,7 +1,8 @@
 import { sanitizeText, sanitizeUrl, sanitizePhone } from '../utils/securitySanitizer';
 import { recordActionAttempt } from '../utils/rateLimiter';
-import { useState, useMemo, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { estimateProject } from '../utils/projectEstimate';
+import { CUSTOM_FEATURE, coveredAddons, fitToPackage } from '../utils/packageScope';
 import { PACKAGES } from '../data/catalogData';
 import { generateInquiryId, createWhatsAppPayload } from '../utils/documentEngine';
 import { useLocalStorage } from './useLocalStorage';
@@ -12,10 +13,10 @@ const INITIAL_FORM_STATE = {
   clientEmail: '',
   projectTitle: '',
   selectedPackageId: 'umkm-katalog', // default popular
-  projectCategory: 'UMKM & Bisnis',
+  projectCategory: '',
   projectGoal: '',
-  functionalFeatures: [],
-  customFeatures: '', // Fitur kustom yang diketik sendiri di luar list
+  skippedFeatures: [], // Fitur paket yang tidak diperlukan klien
+  customFeatures: '', // Penjelasan fitur paket yang diketik sendiri
   designReadiness: 'Belum Ada (Butuh Dibantu Rancangkan)',
   designReference: '',
   designPreference: null,
@@ -37,7 +38,8 @@ export function useOrderForm(initialPackageId = null) {
   });
 
   // The estimator can create a partial draft with just package and add-on IDs.
-  const formData = { ...INITIAL_FORM_STATE, ...draft };
+  const completeDraft = { ...INITIAL_FORM_STATE, ...draft };
+  const formData = fitToPackage(completeDraft);
   const [currentStep, setCurrentStep] = useState(1);
   const [errors, setErrors] = useState({});
   // Sync initialPackageId if changed from package selector outside
@@ -67,12 +69,11 @@ export function useOrderForm(initialPackageId = null) {
   }, [setFormData]);
 
   // Active selected package object
-  const selectedPackage = useMemo(() => {
-    return PACKAGES.find(p => p.id === formData.selectedPackageId) || PACKAGES[1];
-  }, [formData.selectedPackageId]);
+  const selectedPackage = PACKAGES.find(p => p.id === formData.selectedPackageId) || PACKAGES[1];
 
   const calculations = estimateProject(selectedPackage, formData.selectedAddonIds, formData.addonQuantities);
   const selectedAddons = calculations.addons;
+  const excludedAddons = coveredAddons(selectedPackage, completeDraft.selectedAddonIds);
   // Field change handler
   const updateField = (field, value) => {
     setFormData(prev => ({ ...prev, [field]: value }));
@@ -127,6 +128,10 @@ export function useOrderForm(initialPackageId = null) {
       if (!formData.projectCategory) {
         newErrors.projectCategory = 'Silakan pilih kategori tujuan proyek.';
       }
+    }
+
+    if (stepNumber === 4 && formData.selectedAddonIds.includes(CUSTOM_FEATURE) && !formData.customModuleRequest.trim()) {
+      newErrors.customModuleRequest = 'Jelaskan fitur yang Anda butuhkan, atau hapus centang fitur lain.';
     }
 
     if (stepNumber === 5 && formData.assetDriveUrl && !sanitizeUrl(formData.assetDriveUrl)) {
@@ -248,6 +253,7 @@ export function useOrderForm(initialPackageId = null) {
     errors,
     selectedPackage,
     selectedAddons,
+    excludedAddons,
     calculations,
     updateField,
     toggleArrayItem,

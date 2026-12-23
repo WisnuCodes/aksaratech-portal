@@ -64,6 +64,7 @@ function ScrollToTop() {
 // Mount inside Suspense so the destination exists even on a cold route load.
 function RouteFeedback() {
   const {hash, key, pathname} = useLocation();
+  useScrollAnimation();
   useEffect(() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches || document.getElementById("studio-intro")) return;
     const page = document.getElementById("main-content");
@@ -81,9 +82,6 @@ function RouteFeedback() {
 function AppContent() {
   const [selectedPackageId, setSelectedPackageId] = useState(null);
   const location = useLocation();
-
-  // Initialize smooth scroll reveal observer across all pages
-  useScrollAnimation();
 
   const handleSelectPackage = (packageId) => {
     setSelectedPackageId(packageId);
@@ -123,7 +121,7 @@ function AppContent() {
       <main id="main-content" tabIndex={-1} className="studio-main" style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
         <Suspense fallback={<PageSkeleton />}>
           <Routes>
-            <Route path="/" element={<HomePage />} />
+            <Route path="/" element={<HomePage onSelectPackage={handleSelectPackage}/>} />
             <Route path="/portofolio" element={<PortfolioPage onSelectPackage={handleSelectPackage}/>}/>
             <Route path="/simulasi" element={<SimulationPage onSelectPackage={handleSelectPackage}/>}/>
             <Route path="/panduan" element={<GuidePage/>}/>

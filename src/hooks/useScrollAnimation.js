@@ -15,7 +15,7 @@ export function useScrollAnimation() {
     if (typeof window === 'undefined') return;
 
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const selector = '.reveal-on-scroll, .reveal-stagger, .reveal-fade, .reveal-scale, .counter-tick, .home-page > :is(.studio-band, .studio-close) > .container';
+    const selector = '.reveal-on-scroll, .reveal-stagger, .reveal-fade, .reveal-scale, .counter-tick, .reveal-item, .reveal-step, .home-page > :is(.studio-band, .studio-close) > .container';
     const elements = document.querySelectorAll(selector);
 
     const animateCounter = (el) => {
@@ -66,8 +66,13 @@ export function useScrollAnimation() {
 
     const observer = new IntersectionObserver(
       (entries, obs) => {
+        // Items that enter together follow each other; items reached later start at once.
+        let order = 0;
         entries.forEach(entry => {
           if (entry.isIntersecting) {
+            if (entry.target.matches('.reveal-item, .reveal-step')) {
+              entry.target.style.setProperty('--reveal-order', order++);
+            }
             entry.target.classList.add('is-revealed');
 
             // Trigger counter animation if element or child has .counter-tick
@@ -88,6 +93,11 @@ export function useScrollAnimation() {
     );
 
     elements.forEach(el => {
+      // The observer decides the order of cards and steps, even those already on screen.
+      if (el.matches('.reveal-item, .reveal-step')) {
+        observer.observe(el);
+        return;
+      }
       const rect = el.getBoundingClientRect();
       if (rect.top < window.innerHeight && rect.bottom > 0) {
         el.classList.add('is-revealed');

@@ -1,5 +1,6 @@
 ﻿import { Link } from "react-router-dom";
 import { ArrowUpRight, Calculator, Clock } from "../atoms/StudioIcons";
+import PackageQuiz from "./PackageQuiz";
 import { PACKAGES } from "../../data/catalogData";
 import { formatPriceRange, formatWorkdays } from "../../utils/displayFormat";
 
@@ -38,7 +39,7 @@ const marks = {
   </>
 };
 
-export default function PackageShowcase() {
+export default function PackageShowcase({ onSelectPackage }) {
   return (
     <section id="paket" className="studio-band">
       <div className="container">
@@ -48,7 +49,7 @@ export default function PackageShowcase() {
         </div>
         <ul className="offer-list">
           {PACKAGES.map(pkg => (
-            <li key={pkg.id} className="offer">
+            <li key={pkg.id} className="offer reveal-item">
               <svg className="offer-art" viewBox="0 0 40 40" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 {marks[pkg.id]}
               </svg>
@@ -65,6 +66,7 @@ export default function PackageShowcase() {
             </li>
           ))}
         </ul>
+        <PackageQuiz onSelectPackage={onSelectPackage}/>
       </div>
     </section>
   );

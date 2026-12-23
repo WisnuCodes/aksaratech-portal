@@ -1,6 +1,7 @@
 import WhatsAppIcon from "../components/atoms/WhatsAppIcon";
 import "./home.css";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { warmPortfolio, openConcept } from "../utils/openConcept";
 import HeroSection from "../components/organisms/HeroSection";
 import ConceptArt from "../components/organisms/ConceptArt";
 import { concepts } from "../data/designs";
@@ -31,7 +32,8 @@ function ConsultationArt() {
   );
 }
 
-export default function HomePage() {
+export default function HomePage({ onSelectPackage }) {
+  const navigate = useNavigate();
   return (
     <div className="home-page" style={{ background: "var(--bg-page)" }}>
       <HeroSection />
@@ -46,7 +48,9 @@ export default function HomePage() {
           </div>
           <div className="concept-samples">
             {concepts.slice(0,3).map((item,index) =>
-              <Link key={item.name} to={"/portofolio?konsep="+index} style={{"--sample":item.color}}>
+              <Link key={item.name} className="reveal-item" to={"/portofolio?konsep="+index}
+                onPointerEnter={warmPortfolio} onFocus={warmPortfolio}
+                onClick={event => openConcept(event, navigate, "/portofolio?konsep="+index)} style={{"--sample":item.color}}>
                 <span className="sample-window" aria-hidden="true">
                   <span className="sample-bar"><i/><i/><i/></span>
                   <span className="sample-content">
@@ -64,7 +68,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <PackageShowcase />
+      <PackageShowcase onSelectPackage={onSelectPackage}/>
 
       <WorkflowSOP />
 

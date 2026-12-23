@@ -15,9 +15,13 @@ export const BUSINESS_INFO = {
   warrantyDescription: "Garansi Bug & Error Kode selama 1 Minggu (7 Hari Kalender) Pasca Serah Terima",
 };
 
+// purposes and addonIds drive the order form and simulation. includedAddonIds lists extras the package already covers; the rest are shown as not suitable.
 export const PACKAGES = [
   {
     id: "landing-page",
+    purposes: ["Peluncuran produk baru", "Kampanye promosi", "Portofolio profesional"],
+    addonIds: ["addon-srs-sdd", "addon-uml", "addon-new-page", "addon-seo", "addon-multilanguage", "addon-mysql-crud", "addon-custom-module", "addon-auth-multi-role", "addon-maintenance-daily", "addon-google-maps", "addon-dark-mode", "addon-export-report", "addon-email-notification"],
+    includedAddonIds: [],
     number: 1,
     name: "Landing Page Korporat",
     shortName: "Landing Page",
@@ -42,6 +46,9 @@ export const PACKAGES = [
   },
   {
     id: "umkm-katalog",
+    purposes: ["Usaha dagang", "Toko ritel", "Katalog jasa"],
+    addonIds: ["addon-srs-sdd", "addon-uml", "addon-new-page", "addon-seo", "addon-multilanguage", "addon-custom-module", "addon-auth-multi-role", "addon-payment-gateway", "addon-maintenance-daily", "addon-google-maps", "addon-dark-mode", "addon-blog", "addon-export-report", "addon-user-manual", "addon-shipping-cost", "addon-email-notification"],
+    includedAddonIds: ["addon-mysql-crud"],
     number: 2,
     name: "Website UMKM & Katalog Produk Digital",
     shortName: "UMKM & Katalog",
@@ -66,6 +73,9 @@ export const PACKAGES = [
   },
   {
     id: "company-profile",
+    purposes: ["Perusahaan", "Agensi", "Kantor konsultan", "Organisasi profesional"],
+    addonIds: ["addon-srs-sdd", "addon-uml", "addon-new-page", "addon-seo", "addon-multilanguage", "addon-mysql-crud", "addon-custom-module", "addon-auth-multi-role", "addon-maintenance-daily", "addon-google-maps", "addon-dark-mode", "addon-blog", "addon-export-report", "addon-email-notification"],
+    includedAddonIds: ["addon-user-manual"],
     number: 3,
     name: "Company Profile Korporat",
     shortName: "Company Profile",
@@ -90,6 +100,9 @@ export const PACKAGES = [
   },
   {
     id: "e-commerce",
+    purposes: ["Brand retail", "Toko pakaian", "Kuliner", "Pedagang daring"],
+    addonIds: ["addon-srs-sdd", "addon-uml", "addon-new-page", "addon-seo", "addon-multilanguage", "addon-custom-module", "addon-auth-multi-role", "addon-payment-gateway", "addon-maintenance-daily", "addon-google-maps", "addon-dark-mode", "addon-blog", "addon-export-report", "addon-user-manual", "addon-shipping-cost", "addon-email-notification"],
+    includedAddonIds: ["addon-mysql-crud"],
     number: 4,
     name: "E-Commerce / Toko Daring",
     shortName: "E-Commerce Store",
@@ -114,6 +127,9 @@ export const PACKAGES = [
   },
   {
     id: "skripsi-akademik",
+    purposes: ["Skripsi atau tugas akhir", "Tugas kuliah", "Proyek mahasiswa"],
+    addonIds: ["addon-new-page", "addon-custom-module", "addon-maintenance-daily", "addon-dark-mode", "addon-export-report", "addon-user-manual"],
+    includedAddonIds: ["addon-srs-sdd", "addon-uml", "addon-mysql-crud", "addon-auth-multi-role"],
     number: 5,
     name: "Tugas Kuliah / Project Mahasiswa / Modul Akademik",
     shortName: "Modul Skripsi",
@@ -143,6 +159,9 @@ export const PACKAGES = [
   },
   {
     id: "tugas-kuliah-harian",
+    purposes: ["Tugas harian", "Praktikum koding", "Mini-project kuliah"],
+    addonIds: ["addon-srs-sdd", "addon-uml", "addon-new-page", "addon-custom-module", "addon-maintenance-daily", "addon-dark-mode", "addon-export-report", "addon-user-manual"],
+    includedAddonIds: ["addon-mysql-crud", "addon-auth-multi-role"],
     number: 6,
     name: "Tugas Kuliah Sederhana (Modul Tugas Harian)",
     shortName: "Tugas Harian",
@@ -170,6 +189,7 @@ export const PACKAGES = [
 export const ADDONS = [
   {
     id: "addon-srs-sdd",
+    needsDatabase: true,
     number: 1,
     name: "Pembuatan Dokumen SRS & SDD Tambahan",
     description: "Penyusunan dokumen rekayasa perangkat lunak Software Requirements Specification (SRS) & Software Design Document (SDD) terperinci.",
@@ -180,6 +200,7 @@ export const ADDONS = [
   },
   {
     id: "addon-uml",
+    needsDatabase: true,
     number: 2,
     name: "Pembuatan UML & Diagram Sistem Lengkap",
     description: "Pemodelan lengkap: Class Diagram, ERD Database, Use Case, Activity, & Sequence Diagram sesuai sistem.",
@@ -222,7 +243,7 @@ export const ADDONS = [
     id: "addon-mysql-crud",
     number: 6,
     name: "Integrasi Database MySQL & CRUD",
-    description: "Perancangan dan pemodelan basis data relasional, tabel data, serta fitur CRUD pada sistem.",
+    description: "Perancangan dan pemodelan basis data relasional, tabel data, serta panel admin untuk menambah, mengubah, dan menghapus data (CRUD).",
     minPrice: 60000,
     maxPrice: 60000,
     complexity: "Menengah / Sedang",
@@ -240,6 +261,7 @@ export const ADDONS = [
   },
   {
     id: "addon-auth-multi-role",
+    needsDatabase: true,
     number: 8,
     name: "Sistem Autentikasi Login & Multi-Role",
     description: "Penambahan fitur login/register & manajemen multi-level role (Admin, User, Manager, Supervisor).",
@@ -250,17 +272,91 @@ export const ADDONS = [
   },
   {
     id: "addon-payment-gateway",
+    needsDatabase: true,
     number: 9,
     name: "Integrasi Payment Gateway Otomatis",
-    description: "Penghubungan sistem pembayaran otomatis (Midtrans, Xendit, atau QRIS Instant) sesuai modul API.",
+    description: "Penghubungan sistem pembayaran otomatis (Midtrans, Xendit, atau QRIS Instant) sesuai modul API. Untuk tugas atau skripsi, bisa memakai mode uji coba tanpa transaksi asli.",
     minPrice: 75000,
     maxPrice: 75000,
     complexity: "Sangat Rumit",
     type: "Feature"
   },
   {
-    id: "addon-maintenance-daily",
+    id: "addon-google-maps",
     number: 10,
+    name: "Google Maps & Tautan Media Sosial",
+    description: "Peta lokasi interaktif, tombol petunjuk arah, dan tautan ke akun media sosial Anda.",
+    minPrice: 25000,
+    maxPrice: 25000,
+    complexity: "Sederhana / Mudah",
+    type: "Feature"
+  },
+  {
+    id: "addon-dark-mode",
+    number: 11,
+    name: "Mode Gelap & Terang",
+    description: "Pilihan tampilan gelap dan terang yang tersimpan di perangkat pengunjung.",
+    minPrice: 30000,
+    maxPrice: 30000,
+    complexity: "Sederhana / Mudah",
+    type: "Feature"
+  },
+  {
+    id: "addon-blog",
+    needsDatabase: true,
+    number: 12,
+    name: "Blog & Manajemen Artikel",
+    description: "Halaman artikel dengan kategori, serta panel untuk menulis, mengubah, dan menerbitkan konten.",
+    minPrice: 55000,
+    maxPrice: 55000,
+    complexity: "Menengah / Sedang",
+    type: "Feature"
+  },
+  {
+    id: "addon-shipping-cost",
+    needsDatabase: true,
+    number: 13,
+    name: "Cek Ongkos Kirim Otomatis",
+    description: "Pembeli melihat tarif kurir berdasarkan alamat tujuan dan berat produk. Biaya langganan API kurir, jika ada, ditanggung terpisah.",
+    minPrice: 60000,
+    maxPrice: 60000,
+    complexity: "Kompleks / Rumit",
+    type: "Feature"
+  },
+  {
+    id: "addon-email-notification",
+    number: 14,
+    name: "Notifikasi Email Otomatis",
+    description: "Email otomatis ke Anda dan pelanggan setiap ada formulir atau pesanan masuk.",
+    minPrice: 40000,
+    maxPrice: 40000,
+    complexity: "Menengah / Sedang",
+    type: "Feature"
+  },
+  {
+    id: "addon-export-report",
+    needsDatabase: true,
+    number: 15,
+    name: "Ekspor Laporan PDF & Excel",
+    description: "Unduh data atau rekapitulasi dari sistem ke berkas PDF dan Excel.",
+    minPrice: 45000,
+    maxPrice: 45000,
+    complexity: "Menengah / Sedang",
+    type: "Feature"
+  },
+  {
+    id: "addon-user-manual",
+    number: 16,
+    name: "Buku Panduan Pengguna",
+    description: "Panduan PDF bergambar untuk setiap menu, disusun untuk admin dan pengguna akhir.",
+    minPrice: 35000,
+    maxPrice: 35000,
+    complexity: "Sederhana / Mudah",
+    type: "Document"
+  },
+  {
+    id: "addon-maintenance-daily",
+    number: 17,
     name: "Software Maintenance & Code Enhancement (Harian)",
     description: "Layanan pemeliharaan sistem harian, perbaikan bug/error kode, pembaruan skrip, dan code enhancement.",
     minPrice: 50000,

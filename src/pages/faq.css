@@ -124,3 +124,10 @@
 .help-note > span {min-width:0}
 
 .help-match {display:block; font-size:.8rem; font-weight:500; color:#466185; margin-bottom:var(--space-1)}
+
+.help-panel {display:grid; grid-template-rows:0fr; visibility:hidden}
+.help-panel[data-open=true] {grid-template-rows:1fr; visibility:visible}
+.help-panel > div {min-height:0; overflow:hidden}
+@media(prefers-reduced-motion:no-preference) {
+  .help-panel {transition:grid-template-rows .28s cubic-bezier(.22,1,.36,1), visibility .28s}
+}

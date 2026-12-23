@@ -1,11 +1,15 @@
 import { formatPriceRange as price, formatWorkdays } from "../../utils/displayFormat";
 import AnimatedPrice from "../molecules/AnimatedPrice";
-import { useRef, useEffect } from "react";
+import { Fragment, useRef, useLayoutEffect } from "react";
+import { slideIn } from "../../utils/motion";
 import { ArrowLeft, ArrowRight, Check, RotateCcw, Printer, Send, Wallet } from "../atoms/StudioIcons";
 import { useOrderForm } from "../../hooks/useOrderForm";
-import { PACKAGES, ADDONS } from "../../data/catalogData";
+import { ADDONS, PACKAGES } from "../../data/catalogData";
+import { CUSTOM_FEATURE, lacksDatabase, packageAddons } from "../../utils/packageScope";
 import { formatRupiah, terbilangRupiah } from "../../utils/documentEngine";
+import { addonTime } from "../../utils/projectEstimate";
 import AddonQuantity from "../molecules/AddonQuantity";
+import AddonScope from "../molecules/AddonScope";
 import StepIndicator from "../molecules/StepIndicator";
 import { DesignStudio } from "./DesignStudio";
 import { describeDesign, preset } from "../../data/designs";
@@ -13,31 +17,24 @@ import { describeDesign, preset } from "../../data/designs";
 const steps = [
   ["Kontak", "Kontak dan nama proyek", "Kami menggunakan data ini untuk menghubungi Anda dan menyiapkan penawaran."],
   ["Paket layanan", "Pilih paket layanan", "Bandingkan harga dan waktu pengerjaan. Estimasi biaya mengikuti pilihan Anda."],
-  ["Tujuan", "Tujuan proyek", "Pilih kategori yang paling sesuai dengan penggunaan aplikasi."],
-  ["Fitur", "Fitur yang dibutuhkan", "Pilih fitur yang Anda perlukan. Pilihan di sini tidak mengubah estimasi. Biaya tambahan dihitung pada langkah 6."],
+  ["Tujuan", "Tujuan proyek", "Pilihan di bawah mengikuti paket {paket}. Pilih yang paling sesuai dengan proyek Anda."],
+  ["Fitur", "Fitur yang dibutuhkan", "Semua fitur ini sudah termasuk dalam paket {paket}. Hapus centang fitur yang tidak Anda perlukan. Estimasi biaya tetap sama."],
   ["Materi dan desain", "Materi dan desain", "Beri tahu kami materi yang sudah tersedia dan tampilan yang Anda inginkan."],
-  ["Layanan tambahan", "Layanan tambahan", "Lewati langkah ini jika paket utama sudah cukup. Pilihan tambahan akan masuk ke estimasi biaya."],
+  ["Layanan tambahan", "Layanan tambahan", "Pilih hanya yang Anda perlukan. Harga dan tambahan waktu tertulis di setiap pilihan. Lewati jika paket utama sudah cukup."],
   ["Ringkasan", "Periksa permintaan Anda", "Pilih langkah sebelumnya untuk mengubah isian. Setelah Anda setuju, tinjau draf pesan di WhatsApp sebelum mengirimnya."]
 ];
-const categories = ["UMKM & Bisnis", "Korporat / Agensi", "Toko Online / Retail", "Tugas Kuliah", "Organisasi / Portofolio"];
 const materials = [
   "Lengkap (Logo, Teks, dan Gambar Siap)",
   "Sebagian (Hanya Logo dan Teks Kasar, butuh perapihan)",
   "Belum Ada (Butuh Dibantu Rancangkan)"
 ];
-const featureOptions = [
-  "Formulir Kontak / WA", "Etalase Katalog Produk Interaktif",
-  "Database MySQL & CRUD", "Sistem Autentikasi Login & Multi-Role",
-  "Ringkasan Dokumen Rekayasa SRS & SDD Formal", "Pemodelan UML Lengkap (Class, ERD, Use Case, Sequence)",
-  "Keranjang Belanja & Checkout WhatsApp", "Pencarian & Filter Data Real-time",
-  "Laporan & Rekapitulasi Data (Cetak / Ekspor)", "Optimasi SEO On-Page Dasar"
-];
 
+const addonGroups = [["Feature", "Fitur"], ["Document", "Dokumen"], ["Maintenance", "Pemeliharaan"]];
+const customFeature = ADDONS.find(item => item.id === CUSTOM_FEATURE);
 
-
-function Choice({ selected, onClick, children }) {
+function Choice({ selected, disabled, onClick, children }) {
   return (
-    <button type="button" className="brief-choice" aria-pressed={selected} onClick={onClick}>
+    <button type="button" className="brief-choice" aria-pressed={selected} disabled={disabled} onClick={onClick}>
       <span className="choice-mark">{selected && <Check size={15}/>}</span>
       <span>{children}</span>
     </button>
@@ -48,11 +45,11 @@ function Review({ data, pkg, addons, costs }) {
   const rows = [
     ["WhatsApp", "+62 " + data.clientPhone], ["Email", data.clientEmail],
     ["Proyek", data.projectTitle], ["Kategori", data.projectCategory], ["Tujuan", data.projectGoal],
-    ["Fitur", data.functionalFeatures.join(", ")], ["Fitur lain", data.customFeatures],
+    ["Fitur", data.functionalFeatures.join(", ")], ["Detail fitur", data.customFeatures],
     ["Materi", data.designReadiness], ["Tautan materi", data.assetDriveUrl],
     ["Preferensi desain", describeDesign(data.designPreference)],
     ["Anggaran", data.budget && formatRupiah(data.budget)],
-    ["Referensi", data.designReference], ["Modul khusus", data.customModuleRequest],
+    ["Referensi", data.designReference], ["Fitur di luar paket", data.customModuleRequest],
     ["Catatan", data.specialNotes], ["Paket", pkg.name + " · " + price(pkg.minPrice,pkg.maxPrice)],
     ...addons.map(item => [item.name,price(item.minPrice,item.maxPrice)]),
     ["Pengerjaan", formatWorkdays(costs.minDays, costs.maxDays)],
@@ -72,14 +69,19 @@ function Review({ data, pkg, addons, costs }) {
 
 export default function OrderBriefForm({ preselectedPackageId }) {
   const {
-    formData: data, currentStep, errors, selectedPackage: pkg, selectedAddons,
+    formData: data, currentStep, errors, selectedPackage: pkg, selectedAddons, excludedAddons,
     calculations, updateField, toggleArrayItem, nextStep, prevStep, goToStep, resetForm, submitToWhatsApp
   } = useOrderForm(preselectedPackageId);
+  const { common, others } = packageAddons(pkg);
   const dialog = useRef(null);
   const stepHeading = useRef(null);
+  const stepPanel = useRef(null);
   const previousStep = useRef(currentStep);
-  useEffect(()=>{
-    if (previousStep.current !== currentStep) stepHeading.current?.focus({ preventScroll:true });
+  useLayoutEffect(()=>{
+    if (previousStep.current !== currentStep) {
+      stepHeading.current?.focus({ preventScroll:true });
+      slideIn(stepPanel.current, currentStep > previousStep.current ? 28 : -28);
+    }
     previousStep.current = currentStep;
   }, [currentStep]);
   const [,title,description] = steps[currentStep-1];
@@ -127,8 +129,9 @@ export default function OrderBriefForm({ preselectedPackageId }) {
             <span>ID permintaan <b>{data.inquiryId}</b></span>
             <button type="button" onClick={() => dialog.current.showModal()}><RotateCcw size={16}/>Atur ulang</button>
           </div>
+          <div ref={stepPanel}>
           <h2 tabIndex={-1} ref={stepHeading}>{title}</h2>
-          <p>{description}</p>
+          <p>{description.replace("{paket}", pkg.shortName)}</p>
           <div key={currentStep} className="brief-fields">
             {currentStep === 1 && <>
               <label className="brief-field">Nama proyek *
@@ -168,18 +171,29 @@ export default function OrderBriefForm({ preselectedPackageId }) {
             </>}
             {currentStep === 3 && <>
               <div className="brief-grid">
-                {categories.map(item => <Choice key={item} selected={data.projectCategory===item} onClick={() => updateField("projectCategory",item)}>{item}</Choice>)}
+                {pkg.purposes.map(item => <Choice key={item} selected={data.projectCategory===item} onClick={() => updateField("projectCategory",item)}>{item}</Choice>)}
               </div>
               {errors.projectCategory && <p role="alert">{errors.projectCategory}</p>}
               {note("projectGoal","Tujuan utama","Apa yang ingin Anda capai dengan aplikasi ini?")}
             </>}
             {currentStep === 4 && <>
               <div className="brief-grid">
-                {[...new Set([...featureOptions,...data.functionalFeatures])].map(item =>
-                  <Choice key={item} selected={data.functionalFeatures.includes(item)} onClick={() => toggleArrayItem("functionalFeatures",item)}>{item}</Choice>
+                {pkg.features.map(item =>
+                  <Choice key={item} selected={data.functionalFeatures.includes(item)} onClick={() => toggleArrayItem("skippedFeatures",item)}>{item}</Choice>
                 )}
               </div>
-              {note("customFeatures","Fitur lainnya","Jelaskan alur atau fitur khusus yang Anda butuhkan.")}
+              {note("customFeatures","Detail fitur (opsional)","Contoh: kategori produk, isi formulir, atau data yang dikelola.")}
+              <h3>Butuh fitur lain?</h3>
+              <Choice selected={data.selectedAddonIds.includes(CUSTOM_FEATURE)} onClick={() => toggleArrayItem("selectedAddonIds",CUSTOM_FEATURE)}>
+                Tambah fitur di luar paket<b>Mulai {customFeature.priceDisplay}</b>
+                <small>Tulis fiturnya, lalu kami periksa. Biaya akhir dikonfirmasi lewat WhatsApp sebelum pengerjaan.</small>
+              </Choice>
+              {data.selectedAddonIds.includes(CUSTOM_FEATURE) && <label className="brief-field">Fitur yang Anda butuhkan *
+                <textarea rows={3} className="form-input" aria-required="true" aria-invalid={!!errors.customModuleRequest}
+                  placeholder="Contoh: pemesanan jadwal, laporan penjualan bulanan" {...bind("customModuleRequest")}/>
+                {errors.customModuleRequest && <small role="alert">{errors.customModuleRequest}</small>}
+              </label>}
+              <p>Tambahan umum seperti halaman baru tersedia di langkah 6.</p>
             </>}
             {currentStep === 5 && <>
               <label className="brief-field">Kesiapan materi
@@ -212,18 +226,30 @@ export default function OrderBriefForm({ preselectedPackageId }) {
               {note("designReference","Referensi desain (opsional)","Warna, gaya visual, atau situs yang Anda sukai.")}
             </>}
             {currentStep === 6 && <>
+              <AddonScope pkg={pkg}/>
+              {[...addonGroups.map(([type, label]) => [label, common.filter(item => item.type === type && item.id !== CUSTOM_FEATURE)]),
+                ["Pilihan lain", others]].filter(([, items]) => items.length > 0).map(([label, items]) => <Fragment key={label}>
+              <h3>{label}</h3>
+              {items === others && <p>Jarang dipakai di paket {pkg.shortName}, tetapi tetap bisa ditambahkan dengan harga berikut.</p>}
               <div className="brief-grid">
-                {ADDONS.map(item => (
-                  <Choice key={item.id} selected={data.selectedAddonIds.includes(item.id)} onClick={() => toggleArrayItem("selectedAddonIds",item.id)}>
-                    {item.name}<b>{item.priceDisplay}</b><small>{item.description}</small>
-                  </Choice>
-                ))}
+                {items.map(item => {
+                  const locked = lacksDatabase(pkg,item,data.selectedAddonIds);
+                  return (
+                    <Choice key={item.id} selected={data.selectedAddonIds.includes(item.id)} disabled={locked}
+                      onClick={() => toggleArrayItem("selectedAddonIds",item.id)}>
+                      {item.name}<b>{item.priceDisplay}</b>
+                      <small>{locked ? "Perlu database. Pilih Integrasi Database MySQL & CRUD dulu." : item.description + " " + addonTime(item.id)}</small>
+                    </Choice>
+                  );
+                })}
               </div>
+              </Fragment>)}
+              {excludedAddons.length > 0 && <p role="status">Tidak dihitung karena sudah termasuk dalam paket {pkg.shortName}: {excludedAddons.join(", ")}.</p>}
               {selectedAddons.map(item => (
                 <AddonQuantity key={item.id} item={item} onChange={count =>
                   updateField("addonQuantities", {...data.addonQuantities,[item.id]:count})}/>
               ))}
-              {note("customModuleRequest","Permintaan modul khusus","Jelaskan modul agar kami bisa menilai kompleksitas dan biayanya.")}
+              <p>Fitur khusus di luar paket diisi di langkah 4.</p>
               {note("specialNotes","Catatan tambahan (opsional)","Hal lain yang perlu kami ketahui.")}
             </>}
             {currentStep === 7 && <>
@@ -234,6 +260,7 @@ export default function OrderBriefForm({ preselectedPackageId }) {
               {agreement("serverExclusionAgreed","Saya memahami bahwa sewa hosting, pembelian domain, dan pemeliharaan server fisik atau cloud tidak termasuk dalam layanan Aksara Tech.")}
               {agreement("termsAgreed","Saya menyetujui ketentuan layanan Aksara Tech, termasuk maksimal 3 kali revisi, DP 50% yang tidak dapat dikembalikan setelah pengerjaan kode dimulai, dan kebijakan privasi.")}
             </>}
+          </div>
           </div>
           <div className="brief-actions">
             {currentStep > 1 ? <button data-action="secondary" type="button" onClick={prevStep}><ArrowLeft size={17}/>Kembali</button> : <small>* Wajib diisi</small>}

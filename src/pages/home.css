@@ -75,15 +75,15 @@
   height: .38em;
   overflow: visible;
 }
-.hero-mark path {fill: none; stroke: #ffca32; stroke-width: 7; stroke-linecap: round}
-.hero-mark path + path {stroke-width: 5; opacity: .7}
+.hero-mark path {fill: #ffca32}
+.hero-mark mask path {fill: none; stroke: #fff; stroke-width: 16}
 .studio-intro h1 {isolation: isolate}
 .studio-intro p strong {color: var(--ink); font-weight: 600}
 @media (prefers-reduced-motion: no-preference) {
-  .hero-mark path {stroke-dasharray: 1; animation: hero-mark .7s .35s cubic-bezier(.65,0,.35,1) both}
-  .hero-mark path + path {animation-delay: .7s; animation-duration: .5s}
+  .hero-mark mask path {stroke-dasharray: 1; animation: hero-mark .6s .35s cubic-bezier(.6,0,.3,1) both}
+  .hero-mark mask + mask path {animation-delay: .9s; animation-duration: .65s; animation-timing-function: cubic-bezier(.3,.1,.15,1)}
   /* Hold the stroke while the logo intro covers the page, so visitors see it drawn. */
-  body:has(#studio-intro:not([hidden])) .hero-mark path {animation-play-state: paused}
+  body:has(#studio-intro:not([hidden])) .hero-mark mask path {animation-play-state: paused}
   @keyframes hero-mark {from {stroke-dashoffset: 1}}
 }
 .studio-intro p {
@@ -277,23 +277,56 @@
 .story-controls button {width: 44px; border-radius: 50%}
 .story-controls button:hover {background: #244574}
 .process-line {display: grid; grid-template-columns: repeat(4,1fr); gap: var(--space-3)}
-.process-line svg {display: block; width: 100%; height: auto; padding: 14px 10px; border-radius: 18px; background: #edf3ff}
+.process-line li {position: relative; padding-top: 54px}
+.process-line {counter-reset: step}
+.process-line li::before {
+  content: counter(step);
+  counter-increment: step;
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #ffca32;
+  color: #102650;
+  font-size: .95rem;
+  font-weight: 700;
+}
+.process-line .process-link {position: absolute; top: 2px; left: 44px; width: calc(100% - 44px - 10px + var(--space-3)); height: 30px; overflow: visible}
+.process-link path {fill: none; stroke: #6f9cf5; stroke-width: 2.5; stroke-dasharray: 7 7; stroke-linecap: round; vector-effect: non-scaling-stroke}
+.process-line li:last-child .process-link {display: none}
+.process-line .process-art {display: block; width: 100%; height: auto; padding: 14px 10px; border-radius: 18px; background: #edf3ff}
 .process-line h3 {margin-top: var(--space-3); color: var(--ink)}
 .process-line p {margin-top: var(--space-1)}
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .process-line svg > g {transition: translate .3s ease-out}
-  .process-line li:hover svg > g {translate: 0 -5px}
+  .process-art > g {transition: translate .3s ease-out}
+  .process-line li:hover .process-art > g {translate: 0 -5px}
 }
 .split-band a {margin-top: var(--space-2)}
 .studio-filter {display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); margin: 28px 0; border-bottom: 1px solid var(--border-subtle)}
 .studio-filter button {border-bottom: 2px solid transparent; color: #465977; padding-inline: 4px}
 .studio-filter button[aria-pressed=true] {border-color: currentColor; color: var(--prussian-blue)}
 .questions summary {line-height: 1.5; font-size: 1.08rem}
-.questions details p {margin: 0 26px 24px 0}
+.questions details p {margin: 0; padding: 0 26px 24px 0}
+/* Older browsers without ::details-content still open and close at once. */
+@media (prefers-reduced-motion: no-preference) {
+  .questions details::details-content {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows .28s cubic-bezier(.22,1,.36,1), content-visibility .28s allow-discrete;
+  }
+  .questions details[open]::details-content {grid-template-rows: 1fr}
+  .questions details > div {min-height: 0; overflow: hidden}
+  .questions summary > svg {transition: transform .28s cubic-bezier(.22,1,.36,1)}
+}
 
 @media(max-width: 940px) {
   .split-band, .benefit-layout {gap: var(--space-4); grid-template-columns: 1fr 1.6fr}
   .process-line {grid-template-columns: repeat(2,1fr); row-gap: var(--space-5)}
+  .process-line li:nth-child(2) .process-link {display: none}
 }
 @media(max-width: 760px) {
   .split-band, .benefit-layout {grid-template-columns: 1fr; gap: var(--space-3)}
@@ -311,6 +344,16 @@
 }
 @media(max-width: 560px) {
   .process-line {grid-template-columns: 1fr; row-gap: var(--space-4)}
+  .process-line li {padding: 0 0 0 50px}
+  .process-line .process-link {display: none}
+  .process-line li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 44px;
+    bottom: calc(10px - var(--space-4));
+    left: 16px;
+    border-left: 2.5px dashed #6f9cf5;
+  }
   .process-line h3 {margin-top: var(--space-2)}
   .studio-filter {display: grid; grid-template-columns: 1fr 1fr}
 }
@@ -504,3 +547,24 @@
   .story-meter span {transition:transform .3s ease-out}
   @keyframes studio-reveal {from {opacity:0;translate:0 4px}}
 }
+
+/* Cards arrive one after another; the workflow draws its route, then each picture. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .reveal-item:not(.is-revealed), .reveal-step:not(.is-revealed) .process-art > g {opacity: 0}
+  .reveal-item.is-revealed {animation: reveal-item .55s calc(var(--reveal-order,0) * 80ms) cubic-bezier(.22,1,.36,1) backwards}
+  .reveal-step {--at: calc(var(--reveal-order,0) * 380ms)}
+  .reveal-step.is-revealed::before {animation: reveal-dot .3s var(--at) ease-out backwards}
+  .reveal-step.is-revealed .process-art > g {animation: reveal-item .5s calc(var(--at) + 60ms) cubic-bezier(.22,1,.36,1) backwards}
+  .reveal-step .process-link, .reveal-step::after {clip-path: inset(-6px calc(100% + 6px) -6px -4px)}
+  .reveal-step::after {clip-path: inset(0 0 100%)}
+  .reveal-step.is-revealed .process-link {clip-path: inset(-6px -4px); animation: draw-link .42s calc(var(--at) + 120ms) ease-in-out backwards}
+  .reveal-step.is-revealed::after {clip-path: inset(0); animation: draw-down .6s .15s ease-in-out backwards}
+  @keyframes reveal-item {from {opacity: 0; translate: 0 18px}}
+  @keyframes reveal-dot {from {opacity: 0; scale: .7}}
+  @keyframes draw-link {from {clip-path: inset(-6px calc(100% + 6px) -6px -4px)}}
+  @keyframes draw-down {from {clip-path: inset(0 0 100%)}}
+}
+
+/* Concept artwork growing into the portfolio preview. */
+::view-transition-group(konsep) {animation-duration: .48s; animation-timing-function: cubic-bezier(.22,1,.36,1); z-index: 1}
+::view-transition-old(root), ::view-transition-new(root) {animation-duration: .28s}

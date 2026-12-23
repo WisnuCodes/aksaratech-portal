@@ -1,5 +1,6 @@
 import { PACKAGES, ADDONS } from "../../data/catalogData";
 import { formatRupiah } from "../../utils/documentEngine";
+import { BUDGET } from "../../utils/estimateLink";
 import { Wallet } from "../atoms/StudioIcons";
 
 const goals = [
@@ -18,8 +19,7 @@ export function Balance({ budget, total }) {
   </span>;
 }
 
-const min = 50000;
-const max = 1500000;
+const { min, max, step } = BUDGET;
 
 export default function BudgetPlanner({ budget, setBudget, active, setActive, pkg, select, addons, total, toggle }) {
   const goal = goals.find(item=>item[1]===pkg.id);
@@ -39,7 +39,7 @@ export default function BudgetPlanner({ budget, setBudget, active, setActive, pk
       <div className="budget-inputs">
         <div>
           <output htmlFor="budget-limit">{formatRupiah(budget)}</output>
-          <input id="budget-limit" type="range" min={min} max={max} step="5000"
+          <input id="budget-limit" type="range" min={min} max={max} step={step}
             style={{"--progress":(budget-min)/(max-min)*100+"%"}} value={budget}
             aria-valuetext={formatRupiah(budget)} onChange={e=>{setBudget(Number(e.target.value));setActive(true)}}/>
           <div className="budget-scale"><span>{formatRupiah(min)}</span><span>{formatRupiah(max)}</span></div>
