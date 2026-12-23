@@ -66,7 +66,7 @@
 .term-tip[data-above=true]::before {top:auto; bottom:-5px}
 .estimate-extras > div {position:relative}
 .estimate-extras > div > label {padding-right:48px}
-.estimate-extras .tech-hint {position:absolute; top:12px; right:4px}
+.estimate-extras .tech-hint {position:absolute; top:7px; right:4px}
 .estimate-extras .tech-hint button {margin:0; padding:0; width:40px; height:40px}
 .estimate-extras > div > label span {overflow-wrap:anywhere}
 @media(max-width:1100px) {
@@ -218,6 +218,8 @@
   .studio-toast[data-error=false] > svg path:last-child {
     stroke-dasharray:90; animation:draw-check .42s ease-out both;
   }
+  /* Ticks are written like a pen stroke. */
+  .choice-mark path,.order-guide input:checked + svg path {stroke-dasharray:24; animation:copy-tick .34s cubic-bezier(.6,0,.3,1) both}
   .copy-check path {stroke-dasharray:24; animation:copy-tick .3s ease-out both}
   @keyframes copy-tick {from {stroke-dashoffset:24} to {stroke-dashoffset:0}}
   @keyframes draw-check {from {stroke-dashoffset:90} to {stroke-dashoffset:0}}

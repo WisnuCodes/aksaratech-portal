@@ -112,5 +112,5 @@ export function useScrollAnimation() {
     return () => {
       observer.disconnect();
     };
-  }, [location.pathname]);
+  }, [location.pathname, location.search]);
 }

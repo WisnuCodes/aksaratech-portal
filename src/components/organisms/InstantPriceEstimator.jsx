@@ -1,8 +1,9 @@
 import TechHint from "../molecules/TechHint";
 import { formatWorkdays } from "../../utils/displayFormat";
 import AnimatedPrice from "../molecules/AnimatedPrice";
+import { glide, lightUnlocked } from "../../utils/motion";
 import { notify } from "../../utils/notify";
-import { Fragment, useEffect, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { ArrowDown, ArrowUpRight, Printer, Check, Clock, Building, Send, ShoppingCart, Terminal, FileText, LayoutGrid, RotateCcw, X } from "../atoms/StudioIcons";
 import WhatsAppIcon from "../atoms/WhatsAppIcon";
@@ -35,6 +36,9 @@ export default function InstantPriceEstimator({
   initial, onSelectPackage, packageId, setPackageId, packageFilter, setPackageFilter
 }) {
   const navigate = useNavigate();
+  const extrasList = useRef(null);
+  const receipt = useRef(null);
+  const summary = useRef(null);
   const [chosenIds, setAddonIds] = useState(initial.addonIds);
   const [quantities, setQuantities] = useState(initial.quantities);
   const [addonFilter, setAddonFilter] = useState("all");
@@ -66,7 +70,8 @@ export default function InstantPriceEstimator({
   }, [query]);
 
   function toggle(id) {
-    setAddonIds(ids => ids.includes(id) ? ids.filter(value => value !== id) : [...ids,id]);
+    lightUnlocked(extrasList.current, () => glide([receipt.current, summary.current], () =>
+      setAddonIds(ids => ids.includes(id) ? ids.filter(value => value !== id) : [...ids,id])));
   }
 
   function reset() {
@@ -150,7 +155,7 @@ export default function InstantPriceEstimator({
             </div>
             <AddonScope pkg={pkg}/>
             {excluded.length > 0 && <p className="estimate-excluded" role="status">Tidak dihitung karena sudah termasuk dalam paket {pkg.shortName}: {excluded.join(", ")}.</p>}
-            <div className="estimate-extras">
+            <div className="estimate-extras" ref={extrasList}>
               {extras.map(item => {
                 const selected = addons.find(extra => extra.id === item.id);
                 const locked = lacksDatabase(pkg, item, addonIds);
@@ -174,7 +179,7 @@ export default function InstantPriceEstimator({
               <span>{total}<small>{duration}</small></span>Lihat rincian <ArrowDown size={17}/>
             </a>
           </div>
-          <aside id="ringkasan-biaya" className="estimate-summary" aria-label="Ringkasan simulasi">
+          <aside ref={summary} id="ringkasan-biaya" className="estimate-summary" aria-label="Ringkasan simulasi">
             <div className="paper-title">Aksara Tech / Simulasi proyek</div>
             <div className="estimate-details">
               <div className="receipt-heading">
@@ -182,6 +187,7 @@ export default function InstantPriceEstimator({
                 <button type="button" onClick={()=>window.print()}><Printer size={17}/>Cetak</button>
               </div>
               <div className="receipt-columns"><span>Layanan</span><span>Biaya</span></div>
+              <div ref={receipt}>
               <div className="estimate-item"><span>{pkg.shortName}</span><b>{formatRupiah(pkg.minPrice)}</b></div>
               {addons.map(item => (
                 <div key={item.id} className="estimate-item">
@@ -191,6 +197,7 @@ export default function InstantPriceEstimator({
                 </div>
               ))}
               {!addons.length && <p>Belum ada layanan tambahan.</p>}
+              </div>
             </div>
             <div className="estimate-total" aria-live="polite" aria-atomic="true">
 

@@ -61,7 +61,7 @@ export default function GuidePage() {
       <div className="container order-guide">
         <ol aria-label="Langkah pemesanan">
           {steps.map(([Icon,name,description,url,label],index)=>
-            <li key={url}>
+            <li key={url} className="reveal-item">
               <span className="guide-icon"><Icon size={26}/></span>
               <div>
                 <small>Langkah 0{index+1}</small>

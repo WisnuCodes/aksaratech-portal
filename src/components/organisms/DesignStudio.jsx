@@ -1,3 +1,4 @@
+import { moveFrame } from "../../utils/motion";
 import { notify } from "../../utils/notify";
 import { useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -18,6 +19,7 @@ function ink(hex) {
 export function DesignStudio({ value, onChange, children }) {
   const [device,setDevice] = useState("Desktop");
   const dialog = useRef(null);
+  const gallery = useRef(null);
   const [dialogOpen,setDialogOpen] = useState(false);
   const [explore,setExplore] = useState(false);
   const [detail, setDetail] = useState(null);
@@ -46,10 +48,11 @@ export function DesignStudio({ value, onChange, children }) {
     <div className="design-studio">
       {portfolio && (
         <>
-          <div className="concept-gallery" role="group" aria-label="Pilih konsep desain">
+          <div ref={gallery} className="concept-gallery" role="group" aria-label="Pilih konsep desain">
             {concepts.map((item,i)=>(
-              <button key={item.name} type="button" aria-pressed={i===index}
-                onClick={()=>{if (i!==index) selectConcept(i)}}>
+              <button key={item.name} type="button" className="reveal-item" aria-pressed={i===index}
+                onClick={()=>{if (i!==index) moveFrame(gallery.current, ".concept-frame", () => selectConcept(i))}}>
+                {i===index && <i className="concept-frame"/>}
                 <span className="project-thumb" style={{"--accent":item.color}}><Artwork index={i}/></span>
                 <span>{item.name}<small>{item.type}</small></span>
               </button>

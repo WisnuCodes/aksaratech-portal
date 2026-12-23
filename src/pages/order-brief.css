@@ -44,7 +44,7 @@
 .brief-heading h1 {font-size: clamp(2.1rem,3.7vw,3.25rem); letter-spacing: -.05em}
 .brief-heading span {color: var(--prussian-blue)}
 .order-brief-page p {color: var(--muted); line-height: 1.6; text-wrap: pretty}
-.brief-heading p {margin-top: var(--space-1); font-size: 1.04rem}
+.brief-heading p {margin-top: var(--space-2); font-size: 1.04rem}
 .order-brief-card {display: grid; grid-template-columns: 28% minmax(0,1fr); gap: var(--space-3); align-items: start}
 .order-brief-card aside {
   position: sticky;
@@ -57,8 +57,8 @@
 .brief-progress-title {color: #dce8ff; font-size: .82rem; font-weight: 500}
 .brief-progress-title span:first-child {font-weight: 650; color: #fbfcff}
 .brief-meter {display: flex; gap: 5px; margin: 14px 0 20px}
-.brief-meter span {height: 4px; flex: 1; background: #405782; border-radius: 4px}
-.brief-meter .filled {background: #ffce32}
+.brief-meter span {height: 4px; flex: 1; background: linear-gradient(#ffce32,#ffce32) 0/0 100% no-repeat #405782; border-radius: 4px; transition: background-size .45s cubic-bezier(.22,1,.36,1)}
+.brief-meter .filled {background-size: 100% 100%}
 .brief-progress ol {list-style: none; display: grid; gap: 2px}
 .brief-progress button {width: 100%; padding: 7px 10px; gap: var(--space-2)}
 .brief-progress button:disabled {cursor: default; color: #becee9; opacity: 1; font-weight: 450}

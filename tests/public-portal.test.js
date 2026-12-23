@@ -180,6 +180,12 @@ test('Order drafts stay inside the chosen package', () => {
   assert.equal(complete.selectedAddonIds.length, 6);
   assert.equal(complete.customModuleRequest, 'Jadwal');
   assert.ok(fitToPackage({...draft, selectedPackageId:'umkm-katalog'}).selectedAddonIds.includes('addon-uml'));
+  // On a static package the database sits directly above everything it unlocks.
+  const { common, others } = packageAddons(PACKAGES.find(pkg => pkg.id === 'landing-page'));
+  const order = [...common, ...others];
+  const database = order.findIndex(item => item.id === 'addon-mysql-crud');
+  const waiting = order.filter(item => item.needsDatabase).length;
+  assert.ok(order.slice(database + 1, database + 1 + waiting).every(item => item.needsDatabase));
   // Unusual extras stay available, but a payment gateway needs a backend on a static package.
   const chosen = (selectedPackageId, ...selectedAddonIds) => fitToPackage({...draft, selectedPackageId, selectedAddonIds}).selectedAddonIds;
   assert.deepEqual(chosen('skripsi-akademik','addon-payment-gateway'), ['addon-payment-gateway']);

@@ -1,13 +1,15 @@
 import { formatPriceRange as price, formatWorkdays } from "../../utils/displayFormat";
 import AnimatedPrice from "../molecules/AnimatedPrice";
 import { Fragment, useRef, useLayoutEffect } from "react";
-import { slideIn } from "../../utils/motion";
+import { flushSync } from "react-dom";
+import { lightUnlocked, slideIn } from "../../utils/motion";
 import { ArrowLeft, ArrowRight, Check, RotateCcw, Printer, Send, Wallet } from "../atoms/StudioIcons";
 import { useOrderForm } from "../../hooks/useOrderForm";
 import { ADDONS, PACKAGES } from "../../data/catalogData";
 import { CUSTOM_FEATURE, lacksDatabase, packageAddons } from "../../utils/packageScope";
 import { formatRupiah, terbilangRupiah } from "../../utils/documentEngine";
 import { addonTime } from "../../utils/projectEstimate";
+import PenMark from "../atoms/PenMark";
 import AddonQuantity from "../molecules/AddonQuantity";
 import AddonScope from "../molecules/AddonScope";
 import StepIndicator from "../molecules/StepIndicator";
@@ -105,7 +107,7 @@ export default function OrderBriefForm({ preselectedPackageId }) {
     <>
       <header className="brief-heading">
         <div>
-          <h1>Mulai <span>proyek Anda</span></h1>
+          <h1>Mulai <span><PenMark>proyek Anda</PenMark></span></h1>
           <p>Draf disimpan di browser ini. Tinjau isinya sebelum membuka WhatsApp dan hindari mencantumkan kata sandi.</p>
         </div>
         <img src="/project-brief.svg" width="232" height="128" alt=""/>
@@ -236,7 +238,7 @@ export default function OrderBriefForm({ preselectedPackageId }) {
                   const locked = lacksDatabase(pkg,item,data.selectedAddonIds);
                   return (
                     <Choice key={item.id} selected={data.selectedAddonIds.includes(item.id)} disabled={locked}
-                      onClick={() => toggleArrayItem("selectedAddonIds",item.id)}>
+                      onClick={() => lightUnlocked(stepPanel.current, () => flushSync(() => toggleArrayItem("selectedAddonIds",item.id)))}>
                       {item.name}<b>{item.priceDisplay}</b>
                       <small>{locked ? "Perlu database. Pilih Integrasi Database MySQL & CRUD dulu." : item.description + " " + addonTime(item.id)}</small>
                     </Choice>

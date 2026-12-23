@@ -9,14 +9,18 @@ export const lacksDatabase = (pkg, item, ids) =>
 
 /**
  * Extras sorted for a package: `common` suit it best, `others` are unusual but can still be chosen,
- * `included` are already paid for. Those that wait for a database come last in their list.
+ * `included` are already paid for. The database and the extras that wait for it
+ * sit next to each other: at the end of `common` and the start of `others`.
  */
 export function packageAddons(pkg) {
   const included = ADDONS.filter(item => pkg.includedAddonIds.includes(item.id));
-  const open = ADDONS.filter(item => !included.includes(item))
-    .sort((a, b) => lacksDatabase(pkg, a, []) - lacksDatabase(pkg, b, []));
-  const isCommon = item => pkg.addonIds.includes(item.id);
-  return { common: open.filter(isCommon), others: open.filter(item => !isCommon(item)), included };
+  const open = ADDONS.filter(item => !included.includes(item));
+  const rank = item => lacksDatabase(pkg, item, []) ? 2 : item.id === DATABASE ? 1 : 0;
+  return {
+    common: open.filter(item => pkg.addonIds.includes(item.id)).sort((a, b) => rank(a) - rank(b)),
+    others: open.filter(item => !pkg.addonIds.includes(item.id)).sort((a, b) => rank(b) - rank(a)),
+    included
+  };
 }
 
 /** The chosen extras that count towards the estimate. */

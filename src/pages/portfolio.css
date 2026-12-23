@@ -12,6 +12,7 @@
   gap:10px;
 }
 .concept-gallery button {
+  position:relative;
   text-align:left;
   justify-content:flex-start;
   gap:12px;
@@ -24,10 +25,10 @@
 }
 .concept-gallery button:hover {border-color:#91b3fc}
 .concept-gallery button[aria-pressed=true] {
-  border-color:var(--prussian-blue);
-  box-shadow:inset 0 0 0 1px var(--prussian-blue);
+  z-index:1;
   background:#edf4ff;
 }
+.concept-frame {position:absolute;inset:-1px;border:2px solid var(--prussian-blue);border-radius:12px;pointer-events:none}
 .project-thumb {width:32%;max-width:56px;flex:none}
 .project-thumb .concept-art {display:block;border-radius:6px}
 .concept-gallery small {display:block;font-size:.8rem;font-weight:450;color:var(--muted);margin-top:3px}

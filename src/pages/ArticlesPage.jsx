@@ -1,6 +1,8 @@
+import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "../components/atoms/StudioIcons";
 import { ARTICLES, formatArticleDate } from "../data/articles";
+import { glide } from "../utils/motion";
 import ServiceGuide from "./ServiceGuide";
 import "./articles.css";
 
@@ -30,9 +32,9 @@ function ArticlesArtwork() {
   );
 }
 
-export function ArticleCard({ article }) {
+export function ArticleCard({ article, reveal = true }) {
   return (
-    <li className="article-card reveal-item">
+    <li className={reveal ? "article-card reveal-item" : "article-card"}>
       <small>{article.category}</small>
       <h3><Link to={"/artikel/" + article.slug}>{article.title}</Link></h3>
       <p>{article.description}</p>
@@ -44,7 +46,13 @@ export function ArticleCard({ article }) {
   );
 }
 
+const categories = ["Semua", ...new Set(ARTICLES.map(article => article.category))];
+
 export default function ArticlesPage() {
+  const list = useRef(null);
+  // Cards enter one by one on the first view; after that, the filter moves them instead.
+  const [category, setCategory] = useState(null);
+  const shown = ARTICLES.filter(article => !category || category === "Semua" || article.category === category);
   return (
     <ServiceGuide breadcrumb="Artikel" title={<>Artikel dan <span>tips</span></>}
       intro={<>Panduan singkat untuk menyusun anggaran, memilih jenis website, dan menyiapkan proyek sebelum <Link to="/pesan">mengisi brief</Link>.</>}
@@ -52,10 +60,14 @@ export default function ArticlesPage() {
       <section className="container article-index" aria-labelledby="daftar-artikel">
         <div className="article-heading">
           <h2 id="daftar-artikel">Semua artikel</h2>
-          <span>{ARTICLES.length} artikel</span>
+          <span role="status">{shown.length} artikel</span>
         </div>
-        <ul className="article-grid">
-          {ARTICLES.map(article => <ArticleCard key={article.slug} article={article}/>)}
+        <div className="studio-filter" role="group" aria-label="Kategori artikel">
+          {categories.map(name => <button key={name} type="button" aria-pressed={name === (category ?? "Semua")}
+            onClick={() => glide(list.current, () => setCategory(name))}>{name}</button>)}
+        </div>
+        <ul className="article-grid" ref={list}>
+          {shown.map(article => <ArticleCard key={article.slug} article={article} reveal={!category}/>)}
         </ul>
       </section>
     </ServiceGuide>

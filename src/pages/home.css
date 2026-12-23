@@ -77,13 +77,14 @@
 }
 .hero-mark path {fill: #ffca32}
 .hero-mark mask path {fill: none; stroke: #fff; stroke-width: 16}
-.studio-intro h1 {isolation: isolate}
+:is(h1,h2):has(.hero-mark) {isolation: isolate}
 .studio-intro p strong {color: var(--ink); font-weight: 600}
 @media (prefers-reduced-motion: no-preference) {
   .hero-mark mask path {stroke-dasharray: 1; animation: hero-mark .6s .35s cubic-bezier(.6,0,.3,1) both}
   .hero-mark mask + mask path {animation-delay: .9s; animation-duration: .65s; animation-timing-function: cubic-bezier(.3,.1,.15,1)}
-  /* Hold the stroke while the logo intro covers the page, so visitors see it drawn. */
-  body:has(#studio-intro:not([hidden])) .hero-mark mask path {animation-play-state: paused}
+  /* Hold the stroke while the logo intro covers the page, or the heading is still below the screen, so visitors see it drawn. */
+  body:has(#studio-intro:not([hidden])) .hero-mark mask path,
+  .concept-strip > .container:not(.is-revealed) .hero-mark mask path {animation-play-state: paused}
   @keyframes hero-mark {from {stroke-dashoffset: 1}}
 }
 .studio-intro p {

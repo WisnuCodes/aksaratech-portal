@@ -95,13 +95,13 @@ export default function AboutPage() {
       intro="Aksara Tech adalah studio pengembangan web yang berdiri pada Oktober 2026. Kami membantu pelaku usaha, organisasi, dan mahasiswa membangun aplikasi yang bisa mereka kelola sendiri."
       artwork={<StudioArt/>}>
       <section className="container about-story">
-        <div>
+        <div className="reveal-item">
           <h2>Tujuan kami</h2>
           <p>Kami membantu Anda menentukan fitur yang paling penting bagi pengguna dan tim Anda. Sebelum pengembangan dimulai, kami menjelaskan manfaat setiap pilihan, biaya yang diperlukan, dan waktu pengerjaannya.</p>
           <p>Untuk usaha yang menerima pesanan melalui WhatsApp, katalog digital dapat memudahkan pelanggan memilih produk dan menghubungi penjual. Jika pelanggan perlu menyelesaikan transaksi langsung di situs, kami merancang alur belanja dari pemilihan produk hingga konfirmasi pembayaran.</p>
           <p>Setelah proyek selesai, Anda tetap memegang kendali atas aplikasi. Kami menyerahkan kode sumber dan seluruh berkas yang disepakati agar tim Anda dapat memelihara aplikasi secara mandiri atau melanjutkan pengembangannya bersama mitra pilihan Anda.</p>
         </div>
-        <aside aria-label="Profil singkat Aksara Tech">
+        <aside className="reveal-item" aria-label="Profil singkat Aksara Tech">
           <h3>Profil singkat</h3>
           <dl>
             <div><dt><Calendar size={18}/>Berdiri</dt><dd><time dateTime="2026-10">Oktober 2026</time></dd></div>
@@ -118,7 +118,7 @@ export default function AboutPage() {
           <p>Kebutuhan setiap proyek berbeda. Anda bisa memilih paket berdasarkan fungsi aplikasi, cara mengelola data, dan dokumen yang diperlukan.</p>
           <Link data-action="secondary" to="/paket">Bandingkan paket <ArrowUpRight size={17}/></Link>
         </div>
-        <div>{services.map(([Icon,title,copy])=><article key={title}>
+        <div>{services.map(([Icon,title,copy])=><article key={title} className="reveal-item">
           <Icon size={27}/><div><h3>{title}</h3><p>{copy}</p></div>
         </article>)}
           <Link to="/glosarium">Kenali istilah teknis <ArrowUpRight size={17}/></Link>
@@ -131,7 +131,7 @@ export default function AboutPage() {
         </div>
         <div>
           {Object.entries({frontend:"Antarmuka web", backend:"Server dan API", database:"Basis data", modeling:"Dokumentasi dan kode"}).map(([key,label]) => (
-            <details key={key} open={key === "frontend"}>
+            <details key={key} className="reveal-item" open={key === "frontend"}>
               <summary>{label}<ChevronDown size={18}/></summary>
               <dl>
                 {TECH_STACKS[key].map(item => (
@@ -150,15 +150,15 @@ export default function AboutPage() {
             <Link to="/alur-sop">Lihat alur kerja <ArrowUpRight size={17}/></Link>
           </div>
           <div>
-            <article><div>
+            <article className="reveal-item"><div>
               <h3>Kesepakatan sebelum pengerjaan</h3>
               <p>Ceritakan tujuan, calon pengguna, fitur utama, dan jadwal yang Anda inginkan melalui formulir. Kami meninjau kebutuhan tersebut dan mengirim penawaran melalui WhatsApp. Pengerjaan dimulai setelah Anda menyetujui rincian dan uang muka {BUSINESS_INFO.dpPercent}% terverifikasi.</p>
             </div></article>
-            <article><div>
+            <article className="reveal-item"><div>
               <h3>Pratinjau dan revisi</h3>
               <p>Coba alur utama aplikasi, lalu kumpulkan catatan dalam satu daftar per putaran. Setiap proyek mencakup hingga {BUSINESS_INFO.revisionMax} putaran revisi sesuai kesepakatan. Kami membahas biaya dan waktu untuk fitur baru secara terpisah.</p>
             </div></article>
-            <article><div>
+            <article className="reveal-item"><div>
               <h3>Serah terima dan garansi</h3>
               <p>Setelah pelunasan, Anda menerima kode sumber, berkas basis data, dan dokumentasi sesuai paket. Simpan salinan berkas tersebut. Anda bebas memilih penyedia hosting dan domain. Garansi perbaikan bug berlaku tujuh hari kalender setelah serah terima.</p>
               <Link to="/eksklusi-server">Ketentuan hosting <ArrowUpRight size={17}/></Link>

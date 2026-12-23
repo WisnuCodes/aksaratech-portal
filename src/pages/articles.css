@@ -5,6 +5,10 @@
 .article-heading > a {display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: .95rem; font-weight: 600; color: var(--prussian-blue)}
 .article-heading > a:hover {text-decoration: underline; text-underline-offset: 4px}
 
+.article-index .article-heading {padding-bottom: var(--space-1)}
+.article-index .studio-filter {display: flex; margin: 0 0 var(--space-3)}
+.article-index .studio-filter button {min-height: 44px; font-weight: 600; border-bottom: 2px solid transparent}
+.article-index .studio-filter button[aria-pressed=true] {border-color: currentColor}
 .article-grid {list-style: none; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: var(--space-3)}
 .article-card {
   position: relative;

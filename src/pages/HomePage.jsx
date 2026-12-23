@@ -1,5 +1,6 @@
 import WhatsAppIcon from "../components/atoms/WhatsAppIcon";
 import "./home.css";
+import PenMark from "../components/atoms/PenMark";
 import { Link, useNavigate } from "react-router-dom";
 import { warmPortfolio, openConcept } from "../utils/openConcept";
 import HeroSection from "../components/organisms/HeroSection";
@@ -43,7 +44,7 @@ export default function HomePage({ onSelectPackage }) {
       <section className="studio-band concept-strip">
         <div className="container">
           <div className="band-heading">
-            <h2>Contoh <span>desain web</span></h2>
+            <h2>Contoh <span><PenMark>desain web</PenMark></span></h2>
             <Link to="/portofolio">Lihat semua konsep <ArrowUpRight size={18}/></Link>
           </div>
           <div className="concept-samples">

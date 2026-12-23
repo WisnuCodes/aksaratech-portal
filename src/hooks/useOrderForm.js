@@ -5,6 +5,7 @@ import { estimateProject } from '../utils/projectEstimate';
 import { CUSTOM_FEATURE, coveredAddons, fitToPackage } from '../utils/packageScope';
 import { PACKAGES } from '../data/catalogData';
 import { generateInquiryId, createWhatsAppPayload } from '../utils/documentEngine';
+import { nudge } from '../utils/motion';
 import { useLocalStorage } from './useLocalStorage';
 const INITIAL_FORM_STATE = {
   inquiryId: '',
@@ -168,6 +169,15 @@ export function useOrderForm(initialPackageId = null) {
     setTimeout(performScroll, 50);
   };
 
+  // Wait for the messages to render, then point at every field that needs attention.
+  const showErrors = () => setTimeout(() => {
+    const fields = [...document.querySelectorAll('.order-brief-card [role="alert"]')].map(alert => alert.parentElement);
+    fields.forEach(nudge);
+    const input = fields[0]?.querySelector('input, textarea');
+    input?.scrollIntoView({ behavior: 'auto', block: 'center' });
+    input?.focus();
+  }, 60);
+
   const nextStep = () => {
     if (validateStep(currentStep)) {
       if (currentStep < 7) {
@@ -175,15 +185,7 @@ export function useOrderForm(initialPackageId = null) {
         scrollToFormTop();
       }
     } else {
-      setTimeout(() => {
-        const errorInput = document.querySelector('.form-input[aria-invalid="true"], [data-has-error="true"] input, [data-has-error="true"]');
-        if (errorInput) {
-          errorInput.scrollIntoView({ behavior: 'auto', block: 'center' });
-          if (typeof errorInput.focus === 'function') {
-            errorInput.focus();
-          }
-        }
-      }, 60);
+      showErrors();
     }
   };
 
@@ -212,7 +214,10 @@ export function useOrderForm(initialPackageId = null) {
   };
 
   const submitToWhatsApp = () => {
-    if (!validateStep(7)) return;
+    if (!validateStep(7)) {
+      showErrors();
+      return;
+    }
 
     // 1. Real-time Offline network check (HTTP 503)
     if (typeof navigator !== 'undefined' && !navigator.onLine) {
